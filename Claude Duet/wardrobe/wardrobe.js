@@ -26,7 +26,7 @@
   const add = (id, x, y, w, h, align, place) => SPOTS.push({ id, x, y, w, h, align, place });
   // Section A — hat shelves (3 shelves) + ear cubbies
   const A = { x: 196, w: 384 };
-  [['nightcap', 'partyhat', 'grad'], ['cap', 'beanie', 'flowercrown'], ['crown', 'headset', null]].forEach((row, r) => {
+  [['nightcap', 'partyhat', 'grad'], ['cap', 'beanie', 'flowercrown'], ['crown', 'headset', 'hoodie']].forEach((row, r) => {
     row.forEach((id, i) => { if (id) add(id, A.x + 8 + i * 124, 150 + r * 200, 120, 166, 'bottom', 'shelf'); });
   });
   add('earmuffs', A.x + 14, 770, 170, 230, 'center', 'cubby');
@@ -72,6 +72,7 @@
   // ------------------------------------------------------------ ready-made looks (أطقم جاهزة)
   const LOOKS = {
     sleep: { title_ar: 'النوم', when_ar: 'بعد منتصف الليل', acc: ['nightcap'], pose: { eye: 'closed', screenDim: 0.35, ringGlow: 0.5, mouth: 'small' } },
+    cozy: { title_ar: 'الدفا', when_ar: 'يوم هادي في البيت', acc: ['hoodie', 'headphones'], ear: 'copper', pose: { eye: 'happy', mouth: 'cat' } },
     winter: { title_ar: 'الشتا', when_ar: 'الحرارة أقل من ١٥°', acc: ['beanie', 'scarf', 'earmuffs'], pose: { eye: 'happy', mouth: 'grin' } },
     meeting: { title_ar: 'الاجتماع', when_ar: 'في الكالندر اجتماع دلوقتي', acc: ['suit', 'glasses', 'headset'], pose: { mouth: 'smile' } },
     summer: { title_ar: 'الصيف', when_ar: 'مشمس وحر', acc: ['cap', 'sunglasses'], pose: { mouth: 'grin' } },
@@ -86,6 +87,8 @@
   };
 
   const SLOTS = ['head', 'ears', 'face', 'body', 'charm'];
+  const EAR_STYLES = ['silver', 'gold', 'copper', 'ice'];
+  const EAR_AR = { silver: 'فضي ساتان', gold: 'ذهبي مطفي', copper: 'نحاسي دافي', ice: 'زجاج ثلجي' };
   const SLOT_AR = { head: 'الراس', ears: 'الودان', face: 'الوش', body: 'الجسم', charm: 'تعليقة' };
 
   /** Put on an item: one item per slot, the same item again takes it off. */
@@ -179,8 +182,6 @@
       s += `<rect x="196" y="${y}" width="384" height="18" fill="${paintD}"/><rect x="196" y="${y + 18}" width="384" height="8" fill="${paintDD}" opacity=".18"/>`;
     }
     s += `<rect x="378" y="734" width="14" height="290" fill="${paintD}"/>`;
-    // "+" slot for future items
-    s += `<g opacity=".55"><rect x="${196 + 8 + 2 * 124 + 14}" y="${550 + 30}" width="92" height="110" rx="14" fill="none" stroke="${paintDD}" stroke-width="4" stroke-dasharray="10 10"/><path d="M${196 + 8 + 2 * 124 + 60},${605} v60 M${196 + 8 + 2 * 124 + 30},${635} h60" stroke="${paintDD}" stroke-width="6" stroke-linecap="round"/></g>`;
 
     // Section B rail + hangers
     s += `<rect x="606" y="172" width="416" height="14" rx="7" fill="url(#${id}-gold)"/>`;
@@ -198,8 +199,19 @@
     s += `<path d="M604,744 L1024,744 L1034,800 L594,800 Z" fill="${paintD}"/>`;
     s += `<rect x="776" y="762" width="76" height="16" rx="8" fill="url(#${id}-gold)"/>`;
     s += `<rect x="610" y="822" width="408" height="190" rx="8" fill="${paint}" stroke="${paintD}" stroke-width="6"/>`;
-    s += `<rect x="776" y="908" width="76" height="16" rx="8" fill="url(#${id}-gold)"/>`;
-    s += `<rect x="760" y="850" width="108" height="34" rx="6" fill="${back}" stroke="${goldD}" stroke-width="3"/>`;
+    s += `<rect x="776" y="992" width="76" height="12" rx="6" fill="url(#${id}-gold)"/>`;
+    // closed drawer front: the ear-colour tray (هاردوير الودان)
+    s += `<rect x="742" y="832" width="144" height="30" rx="6" fill="${back}" stroke="${goldD}" stroke-width="3"/>`;
+    const earGr = { silver: ['#fbfbfd', '#c3c3cc', '#8d8d99'], gold: ['#f3dfa6', '#c9a453', '#9c7a34'], copper: ['#f4c3a0', '#c0703f', '#8a4a24'], ice: ['#ffffff', '#d8f0ff', '#a9d6f5'] };
+    EAR_STYLES.forEach((k, i) => {
+      const cx = 660 + i * 102, cy = 932, on = (state.ear || 'silver') === k;
+      s += `<defs><linearGradient id="${id}-eg-${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${earGr[k][0]}"/><stop offset=".5" stop-color="${earGr[k][1]}"/><stop offset="1" stop-color="${earGr[k][2]}"/></linearGradient></defs>`;
+      s += `<g class="vee-ear${on ? ' worn' : ''}" data-ear="${k}" style="cursor:pointer">`;
+      s += `<rect class="hit" x="${cx - 44}" y="${cy - 54}" width="88" height="108" rx="16" fill="${on ? mix(accent, '#ffffff', 0.6) : '#fff'}" opacity="${on ? 0.8 : 0}"${on ? ` stroke="${accent}" stroke-width="4"` : ''}/>`;
+      s += `<ellipse cx="${cx}" cy="${cy}" rx="20" ry="44" fill="url(#${id}-eg-${k})"${k === 'ice' ? ' opacity=".75" stroke="#ffffff" stroke-width="3"' : ''}/>`;
+      s += `<ellipse cx="${cx - 6}" cy="${cy - 14}" rx="4" ry="14" fill="#fff" opacity="${k === 'gold' ? 0.25 : 0.8}"/>`;
+      s += `</g>`;
+    });
 
     // Section C mirror
     s += `<path d="M1074,800 L1074,300 A152,152 0 0 1 1378,300 L1378,800 Z" fill="url(#${id}-glass)" stroke="url(#${id}-gold)" stroke-width="16"/>`;
@@ -234,10 +246,10 @@
 
   /** Vee standing in the mirror, wearing what is worn. */
   function mirrorVee(V, state, id) {
-    const pose = Object.assign({}, state.pose || {}, { accent: state.accent || V.SPEC.accent, acc: wornList(state.worn || {}) });
+    const pose = Object.assign({}, state.pose || {}, { accent: state.accent || V.SPEC.accent, acc: wornList(state.worn || {}), earStyle: state.ear || 'silver' });
     const art = inner(V.render(pose, { id: `${id}-m` }));
     return `<svg x="1072" y="330" width="310" height="330" viewBox="-40 -20 1080 1100" overflow="visible">${art}</svg>`;
   }
 
-  return { W, H, SPOTS, HANG_ART, LOOKS, SLOTS, SLOT_AR, toggle, wornList, lookToWorn, closetSVG, mirrorVee };
+  return { W, H, SPOTS, HANG_ART, LOOKS, SLOTS, SLOT_AR, EAR_STYLES, EAR_AR, toggle, wornList, lookToWorn, closetSVG, mirrorVee };
 });

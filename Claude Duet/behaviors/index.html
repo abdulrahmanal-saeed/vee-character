@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر Vee — Claude Duet</title>
+<style>
+  :root { --ink:#241a4d; --muted:#5d5480; --accent:#614FAF; --line:rgba(97,79,175,.16); }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif; color:var(--ink);
+    background:linear-gradient(180deg,#fffdf9,#f4efff 70%,#eee7ff); min-height:100vh; }
+  .wrap { max-width:1200px; margin:0 auto; padding:24px 16px 60px; }
+  .eyebrow { color:var(--accent); font-weight:700; font-size:13px; margin:0; }
+  h1 { font-size:clamp(28px,4.4vw,46px); margin:4px 0 6px; }
+  .lead { color:var(--muted); line-height:1.8; margin:0 0 16px; max-width:85ch; }
+  .lab { display:grid; grid-template-columns:minmax(300px,380px) 1fr; gap:22px; align-items:start; }
+  @media (max-width:860px) { .lab { grid-template-columns:1fr; } }
+  .phone { position:sticky; top:12px; width:100%; max-width:360px; aspect-ratio:9/19; margin:0 auto; border-radius:46px; padding:12px;
+    background:#15121f; box-shadow:0 30px 60px rgba(30,20,70,.35), inset 0 0 0 2px #3a3550; }
+  .screen { position:relative; width:100%; height:100%; border-radius:36px; overflow:hidden; touch-action:none; user-select:none;
+    background:linear-gradient(170deg,#efe9ff,#d9d0f5 55%,#c9bdf0); transition:background 1s; }
+  .screen.sun { background:linear-gradient(170deg,#fff4dc,#ffd9a0 55%,#f7b778); }
+  .screen.rain { background:linear-gradient(170deg,#dfe8f2,#b9c8da 55%,#94a7c0); }
+  .screen.cloud { background:linear-gradient(170deg,#f1f2f6,#d8dbe4 55%,#bfc3cf); }
+  .screen.night { background:linear-gradient(170deg,#2a2550,#1a1638 55%,#0f0c24); }
+  .notch { position:absolute; top:10px; left:50%; width:90px; height:22px; margin-left:-45px; border-radius:12px; background:#15121f; z-index:5; }
+  .clock { position:absolute; top:46px; width:100%; text-align:center; font-size:44px; font-weight:300; color:rgba(36,26,77,.75); letter-spacing:1px; }
+  .screen.night .clock { color:rgba(230,228,255,.8); }
+  .apps { position:absolute; bottom:26px; left:22px; right:22px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .apps i { aspect-ratio:1; border-radius:16px; background:rgba(255,255,255,.45); }
+  #vee { position:absolute; width:170px; height:170px; left:0; top:0; cursor:grab; will-change:transform; }
+  #vee svg { width:100%; height:100%; display:block; pointer-events:none; }
+  #dim { position:absolute; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .5s; }
+  #toast { position:absolute; left:50%; top:110px; transform:translateX(-50%); background:rgba(20,16,40,.82); color:#fff; padding:8px 14px; border-radius:999px;
+    font-size:13px; opacity:0; transition:opacity .3s; white-space:nowrap; pointer-events:none; z-index:6; }
+  .cards { display:grid; gap:12px; }
+  .card { background:rgba(255,255,255,.85); border:1px solid #fff; border-radius:20px; padding:14px 16px; box-shadow:0 10px 26px rgba(64,46,140,.07); }
+  .card h3 { margin:0 0 4px; font-size:18px; }
+  .card p { margin:4px 0; color:var(--muted); line-height:1.75; font-size:14px; }
+  .card .android { font-size:13px; background:#f5f2ff; border-radius:12px; padding:8px 10px; margin-top:8px; color:#3b3366; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center; }
+  button.chip { font:inherit; font-size:14px; font-weight:600; cursor:pointer; border:1px solid var(--line); background:#fff; padding:7px 13px; border-radius:999px; color:var(--ink); }
+  button.chip.on, button.chip.primary { background:var(--accent); color:#fff; border-color:transparent; }
+  .meter { flex:1; min-width:120px; height:10px; border-radius:5px; background:#ece8f7; overflow:hidden; }
+  .meter b { display:block; height:100%; width:0; background:linear-gradient(90deg,#9a8cf0,var(--accent)); transition:width .05s; }
+  .status { font-size:13px; color:var(--muted); }
+  footer { margin-top:30px; color:var(--muted); font-size:13px; line-height:1.8; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Claude Duet · Vee Behaviours Lab</p>
+  <h1>مختبر Vee</h1>
+  <p class="lead">Vee عايشة جوه شاشة الموبايل هنا، وكل سلوك شغال بجد: على الموبايل بيستخدم الحساسات الحقيقية (الميل، الهزّة، المايك)، وعلى الكمبيوتر بتجربه بالماوس والكيبورد. تحت كل سلوك مكتوب هيتنفذ إزاي على أندرويد.</p>
+
+  <div class="lab">
+    <div class="phone"><div class="screen" id="screen">
+      <div class="notch"></div><div class="clock" id="clock">9:41</div>
+      <div class="apps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="vee" title="اسحبها واحدفها، أو دوس دوستين"></div>
+      <div id="dim"></div><div id="toast"></div>
+    </div></div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>١. إحساس الجيروسكوب (Gyro Parallax)</h3>
+        <p>لما تميل الموبايل Vee بتتحرك بنعومة مع الميل، والحلقات الضوئية بتلف عكس الاتجاه كأنها طايفة جوه زجاج حقيقي.</p>
+        <div class="row"><button class="chip on" id="gyroBtn">الميل شغال</button><span class="status" id="gyroStatus">على الكمبيوتر: حرّك الماوس فوق الموبايل أو الأسهم.</span></div>
+        <div class="android"><b>أندرويد:</b> <code>TYPE_GAME_ROTATION_VECTOR</code> (من غير بوصلة) → زاوية الميل → إزاحة لحد ±١٢dp بـ spring ناعم، والحلقة تلف عكسها. يقف لما الشاشة تتقفل عشان البطارية.</div>
+      </div>
+
+      <div class="card">
+        <h3>٢. التفاعل مع شدة صوتك (Live Voice Ring)</h3>
+        <p>بدل أنيميشن ثابت أثناء الكلام، الفم بيتمدد والحلقات بتتسع على قد ارتفاع صوتك الحقيقي.</p>
+        <div class="row"><button class="chip" id="micBtn">شغّل المايك</button><button class="chip" id="fakeVoiceBtn">محاكاة صوت</button><span class="meter"><b id="meter"></b></span></div>
+        <p class="status" id="micStatus">الصوت بيتحلل في المتصفح بس، مفيش تسجيل ولا إرسال لأي مكان.</p>
+        <div class="android"><b>أندرويد:</b> نفس الصوت اللي Vee بتسمعه للأوامر → <code>AudioRecord</code> → RMS كل ٥٠ms → <code>mouth_open</code> و <code>ring_scale</code> في الريج. ولما Vee هي اللي بتتكلم: <code>Visualizer</code> على صوت الرد.</div>
+      </div>
+
+      <div class="card">
+        <h3>٣. الهزّة الخفيفة (Shake to Wake)</h3>
+        <p>هزّة سريعة للموبايل بتصحّيها فورًا من النعاس، وبترجعها لنص الشاشة لو كانت بعيد.</p>
+        <div class="row"><button class="chip" id="sleepBtn">نوّم Vee</button><span class="status">للصحيان: هز الموبايل، أو هز الماوس بسرعة فوق الشاشة، أو دوس <b>S</b>.</span></div>
+        <div class="android"><b>أندرويد:</b> <code>TYPE_ACCELEROMETER</code>: لو (|a| − g) عدّت ١٢ م/ث² مرتين في أقل من ٥٠٠ms = هزّة → حركة «الصحيان» + رجوع للمكان.</div>
+      </div>
+
+      <div class="card">
+        <h3>٤. الدوخة (احدفها)</h3>
+        <p>اسحب Vee واحدفها من أقصى اليمين لأقصى الشمال (أو العكس): بتطير وتخبط في الحيطة، تدوخ بعيون لولب ونجوم فوق راسها، وبعدين تفوق وترجع مكانها عادي.</p>
+        <div class="row"><button class="chip" id="flingBtn">احدفها انت</button><span class="status" id="flingStatus">اسحبها بالماوس أو بصباعك.</span></div>
+        <div class="android"><b>أندرويد:</b> Compose <code>pointerInput</code> + <code>VelocityTracker</code> → فيزيا بسيطة وارتداد من حواف الشاشة → لو عدّت ٦٠٪ من عرض الشاشة بسرعة = حركة «الدوخة» → <code>Animatable</code> spring يرجعها لمكانها.</div>
+      </div>
+
+      <div class="card">
+        <h3>٥. رد فعل مع الطقس</h3>
+        <p>الحلقات وخلفيتها بتتأثر بالطقس: لمعة دافية ونجوم صغيرة على الحلقة لو مشمس، قطرات ضوء ناعمة لو مطر.</p>
+        <div class="row" id="weatherRow">
+          <button class="chip" data-w="sun">مشمس</button><button class="chip" data-w="rain">مطر</button><button class="chip" data-w="cloud">غيم</button><button class="chip" data-w="night">ليل</button><button class="chip on" data-w="">عادي</button>
+          <button class="chip" id="realWeather">الطقس الحقيقي عندي</button>
+        </div>
+        <p class="status" id="weatherStatus">«الطقس الحقيقي» بيطلب مكانك من المتصفح ويسأل Open-Meteo (مجاني ومن غير حساب).</p>
+        <div class="android"><b>أندرويد:</b> من مصدر الطقس اللي في اللانشر كل ٣٠ دقيقة → <code>weather</code> input في الريج (sun / rain / cloud / night).</div>
+      </div>
+
+      <div class="card">
+        <h3>٦. اختصار اللمسة المزدوجة (Double-Tap)</h3>
+        <p>دوستين سريعين على Vee بينفذوا أكتر أمر بتستخدمه، من غير صوت. Vee بتعمل إيماءة صغيرة وتظهر علامة.</p>
+        <div class="row" id="cmdRow"></div>
+        <p class="status" id="cmdStatus"></p>
+        <div class="android"><b>أندرويد:</b> <code>detectTapGestures(onDoubleTap)</code> → أكتر أمر اتنفذ من عداد محلي على الجهاز → تنفيذ صامت + اهتزاز خفيف (haptic) بدل الصوت.</div>
+      </div>
+
+      <div class="card">
+        <h3>٧. من الدولاب: لبس تلقائي</h3>
+        <p>النضارة الشفافة بتتلبس لوحدها وقت البحث أو القراءة أو التركيز، والسماعة بتنبض مع الإيقاع وقت المزيكا.</p>
+        <div class="row"><button class="chip" data-act="search">دوّري على حاجة</button><button class="chip" data-act="read">اقري الملف</button><button class="chip" data-act="focus">وضع التركيز</button><button class="chip" data-act="music">شغّل مزيكا</button></div>
+        <div class="row" id="earRow"><span class="status">لون الودان:</span></div>
+        <div class="android"><b>أندرويد:</b> كل وضع في التطبيق ليه قطعة دولاب تلقائية (<code>auto</code> في <code>claude-duet.json</code>)، والسماعة بتاخد <code>beat</code> من <code>Visualizer</code> على المزيكا الشغالة.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>كل الحركات من <code>rig/vee-rig.js</code>. <a href="../preview/index.html">المعاينة</a> · <a href="../wardrobe/index.html">الدولاب</a> · <a href="../README.md">README</a></footer>
+</div>
+
+<script src="../rig/vee-rig.js"></script>
+<script>
+(function () {
+  const V = window.VeeRig;
+  const $ = id => document.getElementById(id);
+  const screen = $('screen'), vee = $('vee');
+  const SIZE = 170;
+  const S = {
+    x: 0, y: 0, vx: 0, vy: 0, home: { x: 0, y: 0 }, drag: null, flying: false, travelMin: 0, travelMax: 0,
+    tiltX: 0, tiltY: 0, tTiltX: 0, tTiltY: 0, gyro: true, usingSensor: false,
+    mode: 'idle', gesture: null, gStart: 0, gDur: 3000,
+    voice: 0, mic: null, fakeVoice: false,
+    weather: '', ear: 'silver', worn: {}, music: false, autoAcc: null, autoUntil: 0
+  };
+  function bounds() { const r = screen.getBoundingClientRect(); return { w: r.width, h: r.height }; }
+  function setHome() { const b = bounds(); S.home = { x: b.w / 2 - SIZE / 2, y: b.h * 0.42 - SIZE / 2 }; }
+  setHome(); S.x = S.home.x; S.y = S.home.y;
+  addEventListener('resize', setHome);
+
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.opacity = 1; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.opacity = 0, 1800); }
+  function play(name, dur, from) { S.gesture = name; S.gStart = performance.now() - (from || 0) * (dur || 3000); S.gDur = dur || 3000; }
+
+  // ---------------------------------------------------------------- 1. gyro (real sensor on phones, mouse on desktop)
+  function onOrient(e) {
+    if (e.gamma == null) return; S.usingSensor = true;
+    S.tTiltX = Math.max(-1, Math.min(1, e.gamma / 30)); S.tTiltY = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+    $('gyroStatus').textContent = 'بيقرا الميل من حساس الموبايل.';
+  }
+  function enableSensors() {
+    const ask = (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) ? DeviceOrientationEvent.requestPermission() : Promise.resolve('granted');
+    ask.then(r => { if (r === 'granted') { addEventListener('deviceorientation', onOrient); addEventListener('devicemotion', onMotion); } }).catch(() => {});
+  }
+  enableSensors();
+  screen.addEventListener('pointermove', e => {
+    if (S.usingSensor || S.drag) return;
+    const r = screen.getBoundingClientRect();
+    S.tTiltX = ((e.clientX - r.left) / r.width - 0.5) * 2; S.tTiltY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    shakeDetect(e.clientX);
+  });
+  screen.addEventListener('pointerleave', () => { if (!S.usingSensor) { S.tTiltX = 0; S.tTiltY = 0; } });
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') S.tTiltX = Math.max(-1, S.tTiltX - 0.25);
+    if (e.key === 'ArrowRight') S.tTiltX = Math.min(1, S.tTiltX + 0.25);
+    if (e.key === 'ArrowUp') S.tTiltY = Math.max(-1, S.tTiltY - 0.25);
+    if (e.key === 'ArrowDown') S.tTiltY = Math.min(1, S.tTiltY + 0.25);
+    if (e.key === 's' || e.key === 'S' || e.key === 'س') wake('الكيبورد');
+  });
+  $('gyroBtn').onclick = function () { S.gyro = !S.gyro; this.classList.toggle('on', S.gyro); this.textContent = S.gyro ? 'الميل شغال' : 'الميل مقفول'; enableSensors(); };
+
+  // ---------------------------------------------------------------- 2. voice ring
+  $('micBtn').onclick = async function () {
+    if (S.mic) { S.mic.stream.getTracks().forEach(t => t.stop()); S.mic.ctx.close(); S.mic = null; this.textContent = 'شغّل المايك'; this.classList.remove('on'); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const an = ctx.createAnalyser(); an.fftSize = 1024; ctx.createMediaStreamSource(stream).connect(an);
+      S.mic = { stream, ctx, an, buf: new Float32Array(an.fftSize) };
+      this.textContent = 'اقفل المايك'; this.classList.add('on'); $('micStatus').textContent = 'اتكلم… Vee بتسمعك (في المتصفح بس).';
+    } catch (e) { $('micStatus').textContent = 'المتصفح ما سمحش بالمايك. جرّب «محاكاة صوت».'; }
+  };
+  $('fakeVoiceBtn').onclick = function () { S.fakeVoice = !S.fakeVoice; this.classList.toggle('on', S.fakeVoice); };
+  function voiceLevel(now) {
+    let lv = 0;
+    if (S.mic) {
+      S.mic.an.getFloatTimeDomainData(S.mic.buf);
+      let sum = 0; for (const v of S.mic.buf) sum += v * v;
+      lv = Math.min(1, Math.sqrt(sum / S.mic.buf.length) * 9);
+    } else if (S.fakeVoice) {
+      const t = now / 1000; lv = Math.max(0, 0.55 * Math.sin(t * 9) * Math.sin(t * 2.3) + 0.25 * Math.sin(t * 23) + 0.1);
+    }
+    S.voice += (lv - S.voice) * (lv > S.voice ? 0.5 : 0.15);
+    $('meter').style.width = Math.round(S.voice * 100) + '%';
+  }
+
+  // ---------------------------------------------------------------- 3. shake to wake
+  $('sleepBtn').onclick = () => { S.mode = 'sleep'; S.gesture = null; toast('Vee نامت… هزّها عشان تصحى'); };
+  function wake(how) {
+    if (S.mode !== 'sleep') return;
+    S.mode = 'idle'; play('WakeUp', 3000, 0.42); S.flying = false; S.returning = true; toast('صحيت بالهزّة (' + how + ')');
+  }
+  let lastMag = 0, peaks = [];
+  function onMotion(e) {
+    const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return;
+    const mag = Math.abs(Math.sqrt((a.x || 0) ** 2 + (a.y || 0) ** 2 + (a.z || 0) ** 2) - 9.8);
+    const now = performance.now();
+    if (mag > 12 && lastMag <= 12) { peaks = peaks.filter(t => now - t < 500); peaks.push(now); if (peaks.length >= 2) wake('حساس الحركة'); }
+    lastMag = mag;
+  }
+  let lastX = null, lastDir = 0, flips = [];
+  function shakeDetect(x) {
+    if (lastX == null) { lastX = x; return; }
+    const dx = x - lastX; lastX = x;
+    if (Math.abs(dx) < 6) return;
+    const dir = Math.sign(dx); const now = performance.now();
+    if (dir !== lastDir) { flips = flips.filter(t => now - t < 700); flips.push(now); lastDir = dir; if (flips.length >= 5) { flips = []; wake('الماوس'); } }
+  }
+
+  // ---------------------------------------------------------------- 4. drag, fling and dizzy
+  let taps = [];
+  vee.addEventListener('pointerdown', e => {
+    e.preventDefault(); vee.setPointerCapture(e.pointerId); vee.style.cursor = 'grabbing';
+    S.drag = { ox: e.clientX - S.x, oy: e.clientY - S.y, hist: [[performance.now(), e.clientX, e.clientY]], moved: 0 };
+    S.flying = false; S.returning = false;
+  });
+  vee.addEventListener('pointermove', e => {
+    if (!S.drag) return;
+    const nx = e.clientX - S.drag.ox, ny = e.clientY - S.drag.oy;
+    S.drag.moved += Math.abs(nx - S.x) + Math.abs(ny - S.y);
+    S.x = nx; S.y = ny;
+    S.drag.hist.push([performance.now(), e.clientX, e.clientY]); if (S.drag.hist.length > 6) S.drag.hist.shift();
+  });
+  vee.addEventListener('pointerup', e => {
+    if (!S.drag) return;
+    const h = S.drag.hist, a = h[0], b = h[h.length - 1], dt = Math.max(16, b[0] - a[0]);
+    const moved = S.drag.moved; S.drag = null; vee.style.cursor = 'grab';
+    if (moved < 8) { // a tap: check for double-tap
+      const now = performance.now(); taps = taps.filter(t => now - t < 320); taps.push(now);
+      if (taps.length >= 2) { taps = []; doubleTap(); }
+      else if (S.mode === 'sleep') wake('اللمس');
+      return;
+    }
+    S.vx = (b[1] - a[1]) / dt * 16; S.vy = (b[2] - a[2]) / dt * 16;
+    S.flying = true; S.flyStart = S.x; S.travelMin = S.x; S.travelMax = S.x; S.hits = 0;
+  });
+  $('flingBtn').onclick = () => {
+    const bw = bounds().w; S.x = bw - SIZE * 0.7; S.y = S.home.y; S.vx = -34; S.vy = -6;
+    S.flying = true; S.flyStart = S.x; S.travelMin = S.x; S.travelMax = S.x; S.hits = 0; S.returning = false;
+  };
+  function physics() {
+    const b = bounds();
+    if (S.flying) {
+      S.x += S.vx; S.y += S.vy; S.vy += 0.6; S.vx *= 0.985; S.vy *= 0.985;
+      const minX = -SIZE * 0.15, maxX = b.w - SIZE * 0.85, minY = 20, maxY = b.h - SIZE - 10;
+      if (S.x < minX) { S.x = minX; S.vx = -S.vx * 0.6; S.hits++; }
+      if (S.x > maxX) { S.x = maxX; S.vx = -S.vx * 0.6; S.hits++; }
+      if (S.y < minY) { S.y = minY; S.vy = -S.vy * 0.6; }
+      if (S.y > maxY) { S.y = maxY; S.vy = -S.vy * 0.55; S.vx *= 0.9; }
+      S.travelMin = Math.min(S.travelMin, S.x); S.travelMax = Math.max(S.travelMax, S.x);
+      if (Math.abs(S.vx) < 0.6 && Math.abs(S.vy) < 1.2 && S.y >= maxY - 2) {
+        S.flying = false;
+        const across = (S.travelMax - S.travelMin) / b.w;
+        if (across > 0.6 || S.hits >= 2) { play('Dizzy', 3000); $('flingStatus').textContent = 'داخت! عدّت ' + Math.round(across * 100) + '٪ من عرض الشاشة.'; S.returnAt = performance.now() + 2300; }
+        else { S.returning = true; $('flingStatus').textContent = 'الحدفة كانت خفيفة، مدختش.'; }
+      }
+    }
+    if (S.returnAt && performance.now() > S.returnAt) { S.returnAt = 0; S.returning = true; }
+    if (S.returning && !S.drag) {
+      S.x += (S.home.x - S.x) * 0.08; S.y += (S.home.y - S.y) * 0.08;
+      if (Math.abs(S.home.x - S.x) < 1 && Math.abs(S.home.y - S.y) < 1) S.returning = false;
+    }
+  }
+
+  // ---------------------------------------------------------------- 5. weather
+  function setWeather(w) {
+    S.weather = w; screen.className = 'screen' + (w ? ' ' + w : '');
+    document.querySelectorAll('#weatherRow [data-w]').forEach(b => b.classList.toggle('on', b.dataset.w === w));
+  }
+  document.querySelectorAll('#weatherRow [data-w]').forEach(b => b.onclick = () => setWeather(b.dataset.w));
+  $('realWeather').onclick = () => {
+    if (!navigator.geolocation) { $('weatherStatus').textContent = 'المتصفح مش بيدعم تحديد المكان.'; return; }
+    $('weatherStatus').textContent = 'بجيب الطقس…';
+    navigator.geolocation.getCurrentPosition(async pos => {
+      try {
+        const u = `https://api.open-meteo.com/v1/forecast?latitude=${pos.coords.latitude.toFixed(2)}&longitude=${pos.coords.longitude.toFixed(2)}&current=weather_code,is_day,temperature_2m`;
+        const j = await (await fetch(u)).json(), c = j.current;
+        const code = c.weather_code;
+        let w = code <= 1 ? 'sun' : code <= 48 ? 'cloud' : 'rain';
+        if (!c.is_day && w !== 'rain') w = 'night';
+        setWeather(w);
+        $('weatherStatus').textContent = `الطقس دلوقتي: ${Math.round(c.temperature_2m)}° (كود ${code}) → ${({ sun: 'مشمس', cloud: 'غيم', rain: 'مطر', night: 'ليل' })[w]}`;
+      } catch (e) { $('weatherStatus').textContent = 'مقدرتش أجيب الطقس دلوقتي.'; }
+    }, () => { $('weatherStatus').textContent = 'محتاج إذن المكان عشان أجيب الطقس.'; });
+  };
+
+  // ---------------------------------------------------------------- 6. double-tap = most used command, silently
+  const CMDS = {
+    vault: { t: 'قفل الخزنة', run: () => { S.autoAcc = 'visor'; S.autoUntil = performance.now() + 2200; toast('الخزنة اتقفلت'); } },
+    dim: { t: 'تعتيم الشاشة', run: () => { const d = $('dim'); d.style.opacity = d.style.opacity > 0 ? 0 : 0.45; toast(d.style.opacity > 0 ? 'الشاشة اتعتمت' : 'الإضاءة رجعت'); } },
+    dnd: { t: 'عدم الإزعاج', run: () => { play('Nod', 2000); toast('عدم الإزعاج اشتغل'); } },
+    torch: { t: 'الكشاف', run: () => { const d = $('dim'); d.style.background = '#fff'; d.style.opacity = 0.85; setTimeout(() => { d.style.opacity = 0; setTimeout(() => d.style.background = '#000', 500); }, 500); toast('الكشاف'); } }
+  };
+  const UKEY = 'vee-lab-usage';
+  let usage = (() => { try { return JSON.parse(localStorage.getItem(UKEY)) || { vault: 3, dim: 1, dnd: 0, torch: 0 }; } catch (e) { return { vault: 3, dim: 1, dnd: 0, torch: 0 }; } })();
+  function topCmd() { return Object.keys(CMDS).sort((a, b) => usage[b] - usage[a])[0]; }
+  function drawCmds() {
+    $('cmdRow').innerHTML = '';
+    Object.entries(CMDS).forEach(([k, c]) => {
+      const b = document.createElement('button'); b.className = 'chip' + (k === topCmd() ? ' on' : '');
+      b.textContent = `${c.t} (${usage[k]})`;
+      b.onclick = () => { usage[k]++; try { localStorage.setItem(UKEY, JSON.stringify(usage)); } catch (e) {} c.run(); drawCmds(); };
+      $('cmdRow').appendChild(b);
+    });
+    $('cmdStatus').textContent = `الدوستين على Vee هينفذوا: «${CMDS[topCmd()].t}» (الأكتر استخدامًا). استخدم أي أمر من الأزرار عشان العداد يتغير.`;
+  }
+  function doubleTap() { const k = topCmd(); play('Nod', 1600); CMDS[k].run(); if (navigator.vibrate) navigator.vibrate(15); }
+  drawCmds();
+
+  // ---------------------------------------------------------------- 7. automatic wardrobe pieces + ear colours
+  document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+    const a = b.dataset.act;
+    if (a === 'search') { play('Searching', 3000); toast('بتدوّر… والنضارة اتلبست لوحدها'); }
+    if (a === 'read') { S.autoAcc = 'glasses'; S.autoUntil = performance.now() + 3500; play('Waiting', 3000); toast('بتقرا الملف'); }
+    if (a === 'focus') { S.mode = S.mode === 'focus' ? 'idle' : 'focus'; toast(S.mode === 'focus' ? 'وضع التركيز' : 'خرجت من التركيز'); }
+    if (a === 'music') { S.music = !S.music; b.classList.toggle('on', S.music); toast(S.music ? 'المزيكا شغالة — السماعة بتنبض' : 'المزيكا وقفت'); }
+  });
+  const EARS = { silver: 'فضي ساتان', gold: 'ذهبي مطفي', copper: 'نحاسي دافي', ice: 'زجاج ثلجي' };
+  Object.entries(EARS).forEach(([k, t]) => {
+    const b = document.createElement('button'); b.className = 'chip' + (k === 'silver' ? ' on' : ''); b.textContent = t; b.dataset.ear = k;
+    b.onclick = () => { S.ear = k; document.querySelectorAll('#earRow [data-ear]').forEach(x => x.classList.toggle('on', x.dataset.ear === k)); };
+    $('earRow').appendChild(b);
+  });
+
+  // ---------------------------------------------------------------- frame
+  let last = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (now - last < 33) return; last = now;
+    physics(); voiceLevel(now);
+    const sec = now / 1000;
+    S.tiltX += ((S.gyro ? S.tTiltX : 0) - S.tiltX) * 0.08; S.tiltY += ((S.gyro ? S.tTiltY : 0) - S.tiltY) * 0.08;
+
+    let p;
+    if (S.gesture) {
+      const t = (now - S.gStart) / S.gDur;
+      if (t >= 1) { S.gesture = null; p = V.idleAt(sec); }
+      else p = V.GESTURES[S.gesture].at(t);
+    } else if (S.mode === 'sleep') {
+      p = Object.assign(V.idleAt(sec), { eye: 'closed', mouth: 'small', screenDim: 0.4, ringGlow: 0.45, y: 10, fx: { zzz: (sec / 3) % 1 } });
+    } else if (S.mode === 'focus') {
+      p = Object.assign(V.idleAt(sec), V.EXPRESSIONS.Focus.pose);
+    } else {
+      p = V.idleAt(sec);
+    }
+    p = Object.assign({}, p, { fx: Object.assign({}, p.fx || {}), acc: (p.acc || []).slice() });
+    // gyro: Vee leans with the tilt, the rings turn the other way
+    p.lookX = (p.lookX || 0) + S.tiltX * 0.45; p.lookY = (p.lookY || 0) + S.tiltY * 0.3;
+    p.tilt = (p.tilt || 0) + S.tiltX * 6; p.ringTilt = (p.ringTilt || 0) - S.tiltX * 18;
+    // voice ring
+    if (S.voice > 0.04 && !S.gesture && S.mode !== 'sleep') {
+      p.mouth = 'open'; p.mouthOpen = Math.min(1.4, S.voice * 1.6); p.mouthW = 0.9 + S.voice * 0.4;
+      p.ringScale = 1 + 0.14 * S.voice; p.ringGlow = 0.85 + 0.8 * S.voice;
+    }
+    // flying / dragging look
+    if (S.drag) { p.eye = 'wide'; p.mouth = 'o'; }
+    if (S.flying) { p.eye = 'wide'; p.mouth = 'o'; p.tilt = (p.tilt || 0) + S.vx * 1.2; }
+    // weather
+    p.weather = S.weather || null; p.fx.rain = sec * 0.6; p.fx.sun = sec * 0.15;
+    if (S.weather === 'cloud') { p.ringColor = '#d5dbe6'; p.ringGlow = (p.ringGlow || 1) * 0.75; }
+    if (S.weather === 'night') { p.ringColor = '#b8b2ff'; p.screenDim = Math.max(p.screenDim || 0, 0.1); }
+    // wardrobe: ear colour, auto pieces, music
+    p.earStyle = S.ear;
+    if (S.autoAcc && now < S.autoUntil) p.acc.push(S.autoAcc);
+    if (S.music) { p.acc.push('headphones'); p.beat = Math.pow(Math.abs(Math.cos(sec * Math.PI * 1.7)), 8); p.y = (p.y || 0) - 10 * p.beat; p.fx.notes = (sec / 3) % 1; }
+
+    vee.style.transform = `translate(${S.x.toFixed(1)}px, ${S.y.toFixed(1)}px) translate(${(S.tiltX * 14).toFixed(1)}px, ${(S.tiltY * 10).toFixed(1)}px)`;
+    vee.innerHTML = V.render(p, { id: 'lab', viewBox: '-120 -120 1240 1240' });
+    const d = new Date(); $('clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

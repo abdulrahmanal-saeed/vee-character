@@ -99,6 +99,16 @@ sheet(accNames.map((a, i) => V.render({ acc: [a], eye: a === 'nightcap' ? 'close
 const themeNames = Object.keys(V.SPEC.themes);
 sheet(themeNames.map((k, i) => V.render({ accent: V.SPEC.themes[k] }, { id: 't' + i })), 7, 'concepts/05-themes.png', 2100);
 
+// ---------------------------------------------------------------- concept 10: ear colours, soft fabric, clear glasses, weather
+sheet([
+  V.render({ earStyle: 'silver' }, { id: 'h0' }), V.render({ earStyle: 'gold' }, { id: 'h1' }),
+  V.render({ earStyle: 'copper' }, { id: 'h2' }), V.render({ earStyle: 'ice' }, { id: 'h3' }),
+  V.render({ acc: ['hoodie'], earStyle: 'copper', eye: 'happy', mouth: 'cat' }, { id: 'h4', viewBox: '-80 -40 1160 1100' }),
+  V.render({ acc: ['beanie', 'sunglasses'], mouth: 'grin' }, { id: 'h5', viewBox: '-80 -40 1160 1100' }),
+  V.render({ weather: 'sun', fx: { sun: 0.1 }, eye: 'happy', mouth: 'grin' }, { id: 'h6', viewBox: '-80 -40 1160 1100' }),
+  V.render({ weather: 'rain', fx: { rain: 0.35 }, mouth: 'small' }, { id: 'h7', viewBox: '-80 -40 1160 1100' })
+], 4, 'concepts/10-hardware-fabric-weather.png', 1800);
+
 // ---------------------------------------------------------------- new gestures -> GIF
 const G = V.GESTURE_FRAME;
 const vb = V.gestureViewBox(G.face_diameter);

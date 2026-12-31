@@ -1,7 +1,7 @@
 {
   "name": "Vee — Claude Duet concepts",
   "author": "Claude (Anthropic) via Claude Duet",
-  "version": "0.2",
+  "version": "0.3",
   "updated": "2026-12-31",
   "based_on": "Main Character/character.json v0.5 (assets quoted read-only, not modified)",
   "rig": {
@@ -108,6 +108,105 @@
         "y_min": -2,
         "y_max": 2
       }
+    },
+    "WakeUp": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -5.3,
+        "y_max": 3.3
+      }
+    },
+    "Dizzy": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -3.2,
+        "y_max": 3.2
+      }
+    },
+    "Giggle": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -5.3,
+        "y_max": 0
+      }
+    },
+    "Peek": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -2,
+        "y_max": 2
+      }
+    },
+    "Spin": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -16.6,
+        "y_max": 2.7
+      }
+    },
+    "Shy": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -2,
+        "y_max": 2
+      }
+    },
+    "Dance": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -6,
+        "y_max": 0
+      }
+    },
+    "LowBattery": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": 1.7,
+        "y_max": 5.3
+      }
+    },
+    "Waiting": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -2,
+        "y_max": 2
+      }
     }
   },
   "gestures": [
@@ -177,6 +276,114 @@
       "role_ar": "لما المستخدم يقول شكرًا أو يمدحها",
       "description_ar": "العيون تصغر وتتحول لقلوب، خدود وردي خفيف، قلوب صغيرة تطلع لفوق، وتتمايل يمين وشمال.",
       "file": "assets/gestures/Thanks.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "WakeUp",
+      "title_ar": "الصحيان",
+      "role_ar": "أول ما الموبايل يتفتح الصبح، أو بعد هزّة تصحّيها",
+      "description_ar": "نايمة وشاشتها باهتة، تتمطع لفوق وتتاوب بفم مفتوح، ترمش وتفتح عينيها بالراحة، وتبتسم بلمعة صغيرة.",
+      "file": "assets/gestures/WakeUp.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Dizzy",
+      "title_ar": "الدوخة",
+      "role_ar": "لما المستخدم يحدفها من طرف الشاشة للطرف التاني أو يهز الموبايل جامد",
+      "description_ar": "جسمها بيلف في دواير صغيرة ويتمايل، عيونها لولب بيلف، فمها متموج، ونجوم صغيرة بتلف فوق راسها، وبعدين تفوق وترجع مكانها.",
+      "file": "assets/gestures/Dizzy.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Giggle",
+      "title_ar": "الضحك",
+      "role_ar": "نكتة، أو رد ظريف من المستخدم",
+      "description_ar": "نطات صغيرة سريعة مع ضحكة، عيون فرحانة ^^، الفم بيفتح ويقفل، وبتتهز يمين وشمال من الضحك.",
+      "file": "assets/gestures/Giggle.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Peek",
+      "title_ar": "البصبصة",
+      "role_ar": "إشعار جديد وصل — Vee بتبص عليه بفضول",
+      "description_ar": "تميل على جنب كأنها بتبص من ورا حيطة، عيونها تضيق بفضول، ترمش، وبعدين تتعدل وتبتسم.",
+      "file": "assets/gestures/Peek.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Spin",
+      "title_ar": "اللفة",
+      "role_ar": "احتفال كبير: هدف اتحقق، أو أول مرة تلبس طقم جديد",
+      "description_ar": "تنط ولفة كاملة حوالين نفسها (الشاشة تختفي ورا وترجع من الناحية التانية)، والحلقات بتميل معاها، وتنزل بلمعة.",
+      "file": "assets/gestures/Spin.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Shy",
+      "title_ar": "الكسوف",
+      "role_ar": "لما المستخدم يمدحها جامد أو يقولها بحبك",
+      "description_ar": "تبص لتحت وعلى جنب، خدود وردي، تتمايل بخجل، تبص بصة سريعة لفوق وترجع تتكسف تاني.",
+      "file": "assets/gestures/Shy.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Dance",
+      "title_ar": "الرقص",
+      "role_ar": "وأنت بتشغل مزيكا (ولو لابسة السماعة بتنبض مع الإيقاع)",
+      "description_ar": "٤ نبضات على الإيقاع: تنط وتميل يمين وشمال، عيون فرحانة، نوتات مزيكا بتطلع، والحلقة بتنور مع كل نبضة.",
+      "file": "assets/gestures/Dance.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "LowBattery",
+      "title_ar": "البطارية الضعيفة",
+      "role_ar": "البطارية أقل من ١٥٪",
+      "description_ar": "تعبانة ومهدلة لتحت، عيون نص مقفولة، بطارية حمرا بتنبض على الشاشة، الحلقة بترعش، وتاخد نفس طويل.",
+      "file": "assets/gestures/LowBattery.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Waiting",
+      "title_ar": "الانتظار",
+      "role_ar": "مستنية رد المستخدم أو تأكيده",
+      "description_ar": "تبص للمستخدم، وبدل الفم تلات نقط بتنط زي «بيكتب…»، وتلف عينيها لفوق وترجع، وترمش بصبر.",
+      "file": "assets/gestures/Waiting.gif",
       "width": 640,
       "height": 360,
       "frames": 30,
@@ -343,14 +550,25 @@
     "glasses": {
       "slot": "face",
       "title_ar": "نضارة القراءة",
-      "when_ar": "وضع القراءة / الملخصات",
-      "behind_body": false
+      "when_ar": "بتلبسها لوحدها وقت البحث والقراءة والتركيز",
+      "behind_body": false,
+      "auto_wear_in": [
+        "Searching",
+        "Focus",
+        "Reading"
+      ]
     },
     "visor": {
       "slot": "face",
       "title_ar": "قناع الخصوصية",
       "when_ar": "وضع الحماية — Vee مش بتسمع ولا بتشوف",
       "behind_body": false
+    },
+    "hoodie": {
+      "slot": "head",
+      "title_ar": "هودي قطن",
+      "when_ar": "يوم هادي / برد خفيف — قماش ناعم قصاد لمعة الزجاج",
+      "behind_body": true
     },
     "beanie": {
       "slot": "head",
@@ -372,8 +590,8 @@
     },
     "sunglasses": {
       "slot": "face",
-      "title_ar": "نضارة شمس",
-      "when_ar": "صيف / شمس قوية",
+      "title_ar": "نضارة شمس شفافة",
+      "when_ar": "صيف / شمس قوية — العيون بتبان من وراها",
       "behind_body": false
     },
     "earmuffs": {
@@ -385,7 +603,7 @@
     "headphones": {
       "slot": "ears",
       "title_ar": "سماعة مزيكا",
-      "when_ar": "بتشغل مزيكا أو بودكاست",
+      "when_ar": "بتشغل مزيكا أو بودكاست — بتنبض مع الإيقاع",
       "behind_body": false
     },
     "bowtie": {
@@ -493,6 +711,10 @@
         "place": "shelf"
       },
       {
+        "id": "hoodie",
+        "place": "shelf"
+      },
+      {
         "id": "earmuffs",
         "place": "cubby"
       },
@@ -554,6 +776,19 @@
           "ringGlow": 0.5,
           "mouth": "small"
         }
+      },
+      "cozy": {
+        "title_ar": "الدفا",
+        "when_ar": "يوم هادي في البيت",
+        "items": [
+          "hoodie",
+          "headphones"
+        ],
+        "pose": {
+          "eye": "happy",
+          "mouth": "cat"
+        },
+        "ear": "copper"
       },
       "winter": {
         "title_ar": "الشتا",
@@ -692,11 +927,93 @@
     },
     "saved_look_format": {
       "accent": "#614FAF",
+      "ear": "silver",
       "worn": {
         "head": "beanie",
         "ears": "earmuffs",
         "body": "scarf"
       }
     }
+  },
+  "ear_styles": [
+    {
+      "id": "silver",
+      "title_ar": "فضي ساتان",
+      "default": true
+    },
+    {
+      "id": "gold",
+      "title_ar": "ذهبي مطفي",
+      "default": false
+    },
+    {
+      "id": "copper",
+      "title_ar": "نحاسي دافي",
+      "default": false
+    },
+    {
+      "id": "ice",
+      "title_ar": "زجاج ثلجي",
+      "default": false
+    }
+  ],
+  "behaviors": {
+    "page": "behaviors/index.html",
+    "list": [
+      {
+        "id": "gyro_parallax",
+        "title_ar": "إحساس الجيروسكوب",
+        "android": "TYPE_GAME_ROTATION_VECTOR -> offset up to 12dp with spring; rings rotate opposite; paused when screen off",
+        "rig_inputs": [
+          "lookX",
+          "lookY",
+          "tilt",
+          "ringTilt"
+        ]
+      },
+      {
+        "id": "live_voice_ring",
+        "title_ar": "التفاعل مع شدة الصوت",
+        "android": "AudioRecord RMS every 50ms while listening; Visualizer on Vee reply audio",
+        "rig_inputs": [
+          "mouth=open",
+          "mouthOpen",
+          "ringScale",
+          "ringGlow"
+        ]
+      },
+      {
+        "id": "shake_to_wake",
+        "title_ar": "الهزة الخفيفة",
+        "android": "TYPE_ACCELEROMETER: (|a|-g) > 12 m/s2 twice within 500ms -> WakeUp gesture + spring back home"
+      },
+      {
+        "id": "fling_dizzy",
+        "title_ar": "الدوخة بالحدف",
+        "android": "pointerInput + VelocityTracker; bounce on screen edges; travel > 60% of width or 2 wall hits -> Dizzy gesture, then Animatable spring home"
+      },
+      {
+        "id": "weather",
+        "title_ar": "رد فعل الطقس",
+        "android": "launcher weather source every 30 min -> weather input: sun | rain | cloud | night",
+        "rig_inputs": [
+          "weather"
+        ]
+      },
+      {
+        "id": "double_tap",
+        "title_ar": "اختصار اللمسة المزدوجة",
+        "android": "detectTapGestures(onDoubleTap) -> most used action from a local usage counter; silent, haptic tick"
+      },
+      {
+        "id": "auto_wardrobe",
+        "title_ar": "لبس تلقائي",
+        "android": "glasses during Searching / Reading / Focus; headphones get beat from Visualizer while music plays",
+        "rig_inputs": [
+          "acc",
+          "beat"
+        ]
+      }
+    ]
   }
 }

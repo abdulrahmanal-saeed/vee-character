@@ -17,7 +17,7 @@
   .room { position:relative; width:100%; aspect-ratio:1600/1150; perspective:2400px; border-radius:22px; overflow:hidden;
     box-shadow:0 20px 50px rgba(64,46,140,.12); background:#fbf8ff; }
   #closet, #closet svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
-  #closet .vee-item:hover .hit { opacity:.16; fill:var(--accent); }
+  #closet .vee-item:hover .hit, #closet .vee-ear:hover .hit { opacity:.16; fill:var(--accent); }
   #closet .vee-item:focus { outline:none; }
   .door { position:absolute; top:9.565%; height:81.74%; width:39.375%; transition:transform 1.15s cubic-bezier(.3,.7,.2,1); transform-style:preserve-3d;
     background:linear-gradient(90deg,var(--paintD),var(--paint) 8%,var(--paint) 92%,var(--paintD)); border-radius:8px; box-shadow:0 10px 30px rgba(40,30,90,.18); cursor:pointer; }
@@ -54,7 +54,7 @@
 <div class="wrap">
   <p class="eyebrow">Claude Duet · Vee's Wardrobe</p>
   <h1>دولاب Vee</h1>
-  <p class="lead">دولاب حقيقي لـ Vee: افتح الضلفتين، القبعات على الرفوف، اللبس على الشماعات، النضارات في الدرج، أغطية الودان في الخانات، والتعليقات على الشماعة الصغيرة. دوس على أي حاجة عشان Vee تلبسها وتشوف نفسها في المراية. حاجة واحدة بس في كل مكان (راس، ودان، وش، جسم، تعليقة)، ودوسة تانية تقلعها.</p>
+  <p class="lead">دولاب حقيقي لـ Vee: افتح الضلفتين، القبعات على الرفوف، اللبس على الشماعات، النضارات في الدرج، أغطية الودان في الخانات، والتعليقات على الشماعة الصغيرة، ودرج الهاردوير فيه ٤ ألوان للودان (فضي ساتان، ذهبي مطفي، نحاسي دافي، زجاج ثلجي). دوس على أي حاجة عشان Vee تلبسها وتشوف نفسها في المراية. حاجة واحدة بس في كل مكان (راس، ودان، وش، جسم، تعليقة)، ودوسة تانية تقلعها.</p>
 
   <div class="room" id="room">
     <div id="closet" aria-label="دولاب Vee"></div>
@@ -98,11 +98,11 @@
   const V = window.VeeRig, WD = window.VeeWardrobe, BOXES = window.VeeItemBoxes;
   const KEY = 'vee-wardrobe-v1';
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })();
-  const st = { accent: saved.accent || V.SPEC.accent, worn: saved.worn || {}, pose: {}, mine: saved.mine || [], hop: 0 };
+  const st = { accent: saved.accent || V.SPEC.accent, worn: saved.worn || {}, ear: saved.ear || 'silver', pose: {}, mine: saved.mine || [], hop: 0 };
   const $ = id => document.getElementById(id);
   const room = $('room'), closet = $('closet'), info = $('info');
 
-  function persist() { try { localStorage.setItem(KEY, JSON.stringify({ accent: st.accent, worn: st.worn, mine: st.mine })); } catch (e) {} }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify({ accent: st.accent, worn: st.worn, ear: st.ear, mine: st.mine })); } catch (e) {} }
   function paintVars() {
     document.documentElement.style.setProperty('--accent', st.accent);
     document.documentElement.style.setProperty('--paint', V.mix(st.accent, '#ffffff', 0.8));
@@ -111,13 +111,15 @@
   function drawCloset() {
     closet.innerHTML = WD.closetSVG(V, BOXES, st, { id: 'wd', mirror: false });
     const list = WD.wornList(st.worn);
-    $('worn').innerHTML = list.length ? list.map(id => `<span>${WD.SLOT_AR[V.ACCESSORIES[id].slot]}: ${V.ACCESSORIES[id].title_ar}</span>`).join('') : '<span>Vee مش لابسة حاجة</span>';
-    $('json').value = JSON.stringify({ accent: st.accent, worn: st.worn }, null, 0);
+    $('worn').innerHTML = (list.length ? list.map(id => `<span>${WD.SLOT_AR[V.ACCESSORIES[id].slot]}: ${V.ACCESSORIES[id].title_ar}</span>`).join('') : '<span>Vee مش لابسة حاجة</span>') + `<span>لون الودان: ${WD.EAR_AR[st.ear]}</span>`;
+    $('json').value = JSON.stringify({ accent: st.accent, ear: st.ear, worn: st.worn }, null, 0);
     persist();
   }
   function wearChanged() { st.hop = performance.now(); drawCloset(); }
 
   closet.addEventListener('click', e => {
+    const ea = e.target.closest('[data-ear]');
+    if (ea) { st.ear = ea.dataset.ear; info.innerHTML = `<b>لون الودان: ${WD.EAR_AR[st.ear]}</b> — من درج الهاردوير.`; wearChanged(); return; }
     const g = e.target.closest('[data-id]'); if (!g) return;
     const id = g.dataset.id, a = V.ACCESSORIES[id];
     const was = st.worn[a.slot] === id;
@@ -147,12 +149,12 @@
   function markThemes() { $('themes').querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.hex === st.accent)); }
 
   // looks
-  function applyLook(look) { st.worn = WD.lookToWorn(V, look); st.pose = look.pose || {}; info.innerHTML = `<b>طقم ${look.title_ar}</b> — ${look.when_ar}`; wearChanged(); }
+  function applyLook(look) { st.worn = WD.lookToWorn(V, look); st.pose = look.pose || {}; if (look.ear) st.ear = look.ear; info.innerHTML = `<b>طقم ${look.title_ar}</b> — ${look.when_ar}`; wearChanged(); }
   function drawLooks() {
     $('looks').innerHTML = '';
     Object.entries(WD.LOOKS).forEach(([k, look], i) => {
       const b = document.createElement('button'); b.className = 'look';
-      b.innerHTML = `<div class="art">${V.render(Object.assign({}, look.pose, { accent: st.accent, acc: look.acc }), { id: 'lk' + i, viewBox: '-80 -40 1160 1100' })}</div><b>${look.title_ar}</b><small>${look.when_ar}</small>`;
+      b.innerHTML = `<div class="art">${V.render(Object.assign({}, look.pose, { accent: st.accent, acc: look.acc, earStyle: look.ear || st.ear }), { id: 'lk' + i, viewBox: '-80 -40 1160 1100' })}</div><b>${look.title_ar}</b><small>${look.when_ar}</small>`;
       b.onclick = () => applyLook(look);
       $('looks').appendChild(b);
     });
@@ -184,13 +186,13 @@
     st.mine.forEach((m, i) => {
       const b = document.createElement('button'); b.className = 'chip';
       b.textContent = 'طقمي ' + (i + 1) + ' (' + WD.wornList(m.worn).map(id => V.ACCESSORIES[id].title_ar).join('، ') + ')';
-      b.onclick = () => { st.worn = Object.assign({}, m.worn); st.accent = m.accent || st.accent; st.pose = {}; markThemes(); paintVars(); wearChanged(); drawLooks(); };
+      b.onclick = () => { st.worn = Object.assign({}, m.worn); st.accent = m.accent || st.accent; st.ear = m.ear || 'silver'; st.pose = {}; markThemes(); paintVars(); wearChanged(); drawLooks(); };
       $('mine').appendChild(b);
     });
   }
   $('btnSave').onclick = () => {
     if (!WD.wornList(st.worn).length) { info.textContent = 'لبّس Vee حاجة الأول.'; return; }
-    st.mine = [{ accent: st.accent, worn: Object.assign({}, st.worn) }].concat(st.mine).slice(0, 6);
+    st.mine = [{ accent: st.accent, ear: st.ear, worn: Object.assign({}, st.worn) }].concat(st.mine).slice(0, 6);
     persist(); drawMine(); info.textContent = 'اتحفظ الطقم في المتصفح ده.';
   };
 
@@ -205,7 +207,8 @@
     const p = Object.assign(V.idleAt(now / 1000), base, { fx: Object.assign({}, base.fx || {}) });
     if (hop > 0) { p.y = (p.y || 0) - Math.sin(hop * Math.PI) * 40; p.fx.sparkle = 1 - hop; if (!base.eye) p.eye = 'happy'; if (!base.mouth) p.mouth = 'grin'; }
     if (base.eye === 'closed') p.fx.zzz = (now / 3000) % 1;
-    m.innerHTML = WD.mirrorVee(V, { accent: st.accent, worn: st.worn, pose: p }, 'wd');
+    if (st.worn.ears === 'headphones') p.beat = Math.pow(Math.abs(Math.cos(now / 1000 * Math.PI * 1.7)), 8);
+    m.innerHTML = WD.mirrorVee(V, { accent: st.accent, worn: st.worn, ear: st.ear, pose: p }, 'wd');
   }
 
   markThemes(); paintVars(); drawCloset(); drawLooks(); drawMine();
