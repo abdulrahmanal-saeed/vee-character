@@ -1,0 +1,56 @@
+{
+  "owner": "Instinct",
+  "version": "1.0",
+  "updated": "2026-12-31",
+  "note": "New gestures proposed on top of Main Character's 10. Same frame size, timing and pose convention so they can register in Face.kt exactly like the existing ones.",
+  "gestures": [
+    {
+      "id": "Executing",
+      "title_ar": "بتنفّذ",
+      "role_ar": "مهمة طويلة شغالة: إرسال دفعة رسايل، مراجعة ملفات، تغيير إعدادات",
+      "role_en": "A long task is running",
+      "distinct_from": "Thinking — Thinking looks up and ponders; Executing looks at the work and carries a progress spark on the ring",
+      "file_apng": "assets/gestures/Executing.png",
+      "file_gif": "assets/gestures/Executing.gif",
+      "poster": "assets/gestures/Executing-poster.png",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "pose": { "cx": 320, "cy": 178, "diameter": 240, "source_height": 360 }
+    },
+    {
+      "id": "Asking",
+      "title_ar": "بتسأل",
+      "role_ar": "محتاجة موافقتك قبل حاجة توصل لحد تاني أو تتغير على جهازك",
+      "role_en": "Needs your yes before acting",
+      "distinct_from": "Confused — Confused means 'I did not understand'; Asking means 'I understood, I am waiting for your yes'. The eyes never enlarge, only the brows lift, so it never reads as Surprised",
+      "file_apng": "assets/gestures/Asking.png",
+      "file_gif": "assets/gestures/Asking.gif",
+      "poster": "assets/gestures/Asking-poster.png",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "pose": { "cx": 320, "cy": 178, "diameter": 240, "source_height": 360 }
+    },
+    {
+      "id": "Failed",
+      "title_ar": "ما حصلش",
+      "role_ar": "حاجة فشلت — Vee نفسها بتقول إنها ما عرفتش، مش رسالة خطأ",
+      "role_en": "The action failed",
+      "distinct_from": "No existing gesture — one dim ring left, desaturated shell, body drops. No exclamation mark, no red",
+      "file_apng": "assets/gestures/Failed.png",
+      "file_gif": "assets/gestures/Failed.gif",
+      "poster": "assets/gestures/Failed-poster.png",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "pose": { "cx": 320, "cy": 178, "diameter": 240, "source_height": 360 }
+    }
+  ]
+}
