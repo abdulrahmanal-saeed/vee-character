@@ -1,0 +1,658 @@
+{
+  "source": "Claude Duet/rive/svg",
+  "output": "Open Code/rive-ready/svg",
+  "files": {
+    "00-vee-base.svg": {
+      "shadow-layer": {
+        "pivot": [
+          500.0,
+          930.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          251.0,
+          896.0,
+          749.0,
+          964.0
+        ]
+      },
+      "body": {
+        "pivot": [
+          500.0,
+          500.0
+        ],
+        "rule": "fixed (500,500)",
+        "bbox": null
+      },
+      "ring-back": {
+        "pivot": [
+          500.0,
+          500.0
+        ],
+        "rule": "fixed (500,500)",
+        "bbox": null
+      },
+      "ear-L": {
+        "pivot": [
+          228.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          176.0,
+          366.0,
+          280.0,
+          634.0
+        ]
+      },
+      "ear-R": {
+        "pivot": [
+          772.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          720.0,
+          366.0,
+          824.0,
+          634.0
+        ]
+      },
+      "screen": {
+        "pivot": [
+          500.0,
+          500.0
+        ],
+        "rule": "fixed (500,500)",
+        "bbox": null
+      },
+      "face": {
+        "pivot": [
+          500.0,
+          500.0
+        ],
+        "rule": "fixed (500,500)",
+        "bbox": null
+      },
+      "eye-L": {
+        "pivot": [
+          388.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          350.0,
+          426.0,
+          426.0,
+          522.0
+        ]
+      },
+      "eye-R": {
+        "pivot": [
+          612.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          574.0,
+          426.0,
+          650.0,
+          522.0
+        ]
+      },
+      "mouth": {
+        "pivot": [
+          500.0,
+          571.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          470.0,
+          556.0,
+          530.0,
+          586.0
+        ]
+      },
+      "ring-front": {
+        "pivot": [
+          500.0,
+          500.0
+        ],
+        "rule": "fixed (500,500)",
+        "bbox": null
+      },
+      "highlight": {
+        "pivot": [
+          392.0,
+          318.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          311.5,
+          254.5,
+          472.5,
+          381.5
+        ]
+      }
+    },
+    "01-eyes.svg": {
+      "eye-L-variants": {
+        "pivot": [
+          389.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          341.5,
+          417.0,
+          436.5,
+          531.0
+        ]
+      },
+      "eye-L-oval": {
+        "pivot": [
+          388.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          350.0,
+          426.0,
+          426.0,
+          522.0
+        ]
+      },
+      "eye-L-wide": {
+        "pivot": [
+          388.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          343.0,
+          417.0,
+          433.0,
+          531.0
+        ]
+      },
+      "eye-L-happy": {
+        "pivot": [
+          388.0,
+          473.5
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          346.5,
+          451.5,
+          429.5,
+          495.5
+        ]
+      },
+      "eye-L-closed": {
+        "pivot": [
+          388.0,
+          475.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          347.5,
+          459.5,
+          428.5,
+          490.5
+        ]
+      },
+      "eye-L-line": {
+        "pivot": [
+          388.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          352.0,
+          466.0,
+          424.0,
+          482.0
+        ]
+      },
+      "eye-L-heart": {
+        "pivot": [
+          388.0,
+          467.5
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          341.5,
+          429.5,
+          434.5,
+          505.5
+        ]
+      },
+      "eye-L-star": {
+        "pivot": [
+          388.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          342.0,
+          424.0,
+          434.0,
+          524.0
+        ]
+      },
+      "eye-L-spiral": {
+        "pivot": [
+          392.75,
+          469.25
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          349.0,
+          430.5,
+          436.5,
+          508.0
+        ]
+      },
+      "eye-R-variants": {
+        "pivot": [
+          613.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          565.5,
+          417.0,
+          660.5,
+          531.0
+        ]
+      },
+      "eye-R-oval": {
+        "pivot": [
+          612.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          574.0,
+          426.0,
+          650.0,
+          522.0
+        ]
+      },
+      "eye-R-wide": {
+        "pivot": [
+          612.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          567.0,
+          417.0,
+          657.0,
+          531.0
+        ]
+      },
+      "eye-R-happy": {
+        "pivot": [
+          612.0,
+          473.5
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          570.5,
+          451.5,
+          653.5,
+          495.5
+        ]
+      },
+      "eye-R-closed": {
+        "pivot": [
+          612.0,
+          475.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          571.5,
+          459.5,
+          652.5,
+          490.5
+        ]
+      },
+      "eye-R-line": {
+        "pivot": [
+          612.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          576.0,
+          466.0,
+          648.0,
+          482.0
+        ]
+      },
+      "eye-R-heart": {
+        "pivot": [
+          612.0,
+          467.5
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          565.5,
+          429.5,
+          658.5,
+          505.5
+        ]
+      },
+      "eye-R-star": {
+        "pivot": [
+          612.0,
+          474.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          566.0,
+          424.0,
+          658.0,
+          524.0
+        ]
+      },
+      "eye-R-spiral": {
+        "pivot": [
+          616.75,
+          469.25
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          573.0,
+          430.5,
+          660.5,
+          508.0
+        ]
+      }
+    },
+    "02-mouths.svg": {
+      "mouth-variants": {
+        "pivot": [
+          500.0,
+          570.75
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          460.0,
+          545.5,
+          540.0,
+          596.0
+        ]
+      },
+      "mouth-smile": {
+        "pivot": [
+          500.0,
+          571.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          470.0,
+          556.0,
+          530.0,
+          586.0
+        ]
+      },
+      "mouth-grin": {
+        "pivot": [
+          500.0,
+          574.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          460.0,
+          552.0,
+          540.0,
+          596.0
+        ]
+      },
+      "mouth-open": {
+        "pivot": [
+          500.0,
+          565.75
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          478.0,
+          545.5,
+          522.0,
+          586.0
+        ]
+      },
+      "mouth-o": {
+        "pivot": [
+          500.0,
+          564.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          489.0,
+          551.0,
+          511.0,
+          577.0
+        ]
+      },
+      "mouth-flat": {
+        "pivot": [
+          500.0,
+          565.5
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          474.0,
+          560.0,
+          526.0,
+          571.0
+        ]
+      },
+      "mouth-small": {
+        "pivot": [
+          500.0,
+          563.25
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          479.5,
+          555.5,
+          520.5,
+          571.0
+        ]
+      },
+      "mouth-wavy": {
+        "pivot": [
+          500.0,
+          566.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          465.5,
+          555.5,
+          534.5,
+          576.5
+        ]
+      },
+      "mouth-cat": {
+        "pivot": [
+          500.0,
+          564.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          469.5,
+          555.5,
+          530.5,
+          572.5
+        ]
+      }
+    },
+    "03-ear-colours.svg": {
+      "ears-silver": {
+        "pivot": [
+          500.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          176.0,
+          366.0,
+          824.0,
+          634.0
+        ]
+      },
+      "ear-L-silver": {
+        "pivot": [
+          228.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          176.0,
+          366.0,
+          280.0,
+          634.0
+        ]
+      },
+      "ear-R-silver": {
+        "pivot": [
+          772.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          720.0,
+          366.0,
+          824.0,
+          634.0
+        ]
+      },
+      "ears-gold": {
+        "pivot": [
+          500.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          176.0,
+          366.0,
+          824.0,
+          634.0
+        ]
+      },
+      "ear-L-gold": {
+        "pivot": [
+          228.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          176.0,
+          366.0,
+          280.0,
+          634.0
+        ]
+      },
+      "ear-R-gold": {
+        "pivot": [
+          772.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          720.0,
+          366.0,
+          824.0,
+          634.0
+        ]
+      },
+      "ears-copper": {
+        "pivot": [
+          500.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          176.0,
+          366.0,
+          824.0,
+          634.0
+        ]
+      },
+      "ear-L-copper": {
+        "pivot": [
+          228.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          176.0,
+          366.0,
+          280.0,
+          634.0
+        ]
+      },
+      "ear-R-copper": {
+        "pivot": [
+          772.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          720.0,
+          366.0,
+          824.0,
+          634.0
+        ]
+      },
+      "ears-ice": {
+        "pivot": [
+          500.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          174.0,
+          364.0,
+          826.0,
+          636.0
+        ]
+      },
+      "ear-L-ice": {
+        "pivot": [
+          228.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          174.0,
+          364.0,
+          282.0,
+          636.0
+        ]
+      },
+      "ear-R-ice": {
+        "pivot": [
+          772.0,
+          500.0
+        ],
+        "rule": "bbox-centre",
+        "bbox": [
+          718.0,
+          364.0,
+          826.0,
+          636.0
+        ]
+      }
+    },
+    "04-wardrobe-body.svg": {},
+    "04-wardrobe-charm.svg": {},
+    "04-wardrobe-ears.svg": {},
+    "04-wardrobe-face.svg": {},
+    "04-wardrobe-head.svg": {},
+    "05-effects.svg": {}
+  }
+}
