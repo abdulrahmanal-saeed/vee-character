@@ -1,0 +1,147 @@
+{
+  "name": "Vee Modular",
+  "author_folder": "Open Code",
+  "version": "1.0",
+  "based_on": "Main Character/character.json (v0.5) — read-only reference, not modified",
+  "units": "All geometry is in R units (R = ball radius) relative to the ball centre. The screen / app anchor of any pose is the ball circle: (cx, cy, diameter = 2R) in frame pixels.",
+  "palette": {
+    "themes": {
+      "lavender": "#614FAF",
+      "mint": "#08786F",
+      "pink": "#A53D66",
+      "blue": "#315BB0",
+      "copper": "#9B531B"
+    },
+    "screen_dark": "#201E36",
+    "eye_glow": "#E6E4FF",
+    "charge_green": "#166D55",
+    "ring_glow_green": "#3ED3A8",
+    "confetti": ["#FF6FA5", "#FFC857", "#6FD6C2", "#8C7BFF", "#FF8F6B", "#FFFFFF"],
+    "wardrobe_fixed": {
+      "scarf_cream": "#F7EFE2",
+      "scarf_cream_shadow": "#D9CCBA",
+      "shades_gold": "#F1D08A",
+      "party_gold": "#FFC857",
+      "cream": "#FFF3E0",
+      "sleepmask_silk": "#2E2C5E",
+      "sleepmask_silk_hi": "#4E4B8C",
+      "pin_rim": "#FBF6EC"
+    }
+  },
+  "geometry": {
+    "ball": { "radius": 1.0 },
+    "screen": {
+      "shape": "superellipse",
+      "center": [0.0, 0.005],
+      "half_width": 0.775,
+      "half_height": 0.560,
+      "n": 3.05,
+      "bezel_extra": [0.031, 0.027],
+      "fill": {"top": "#35324F", "mid": "#1C1B30", "low": "#18172B", "edge_bounce": "#47447E"}
+    },
+    "eyes": {
+      "centers": [[-0.385, -0.070], [0.385, -0.070]],
+      "oval_half_size": [0.140, 0.155],
+      "oval_superellipse_p": 2.3,
+      "vertical_taper_below_center": 0.10,
+      "happy_arc": { "radius": 0.150, "thickness": 0.078, "half_angle_deg": 58 },
+      "calm_arc": { "radius": 0.205, "thickness": 0.072, "half_angle_deg": 40 },
+      "heart_half_size": 0.138,
+      "look_range": [0.055, 0.045]
+    },
+    "brows": { "center_y": -0.365, "length": 0.165, "thickness": 0.052, "presets": ["flat", "raised", "low", "furrow", "worry"] },
+    "mouth": {
+      "smile": { "outer_center_v": 0.175, "outer_half_size": [0.152, 0.116], "inner_shift": 0.0455, "inner_scale": [0.99, 0.985] },
+      "grin": { "half_width": 0.190, "half_height": 0.185 },
+      "open": { "half_size": [0.078, 0.088], "center_v": 0.205 },
+      "flat": { "half_size": [0.108, 0.030], "center_v": 0.215 },
+      "wave": { "half_width": 0.170, "amplitude": 0.040, "thickness": 0.026, "center_v": 0.205 },
+      "bbox_center_v": 0.205
+    },
+    "blush": { "centers": [[-0.575, 0.165], [0.575, 0.165]], "half_size": [0.105, 0.060], "color": "#FF9BC2" },
+    "ears": { "centers": [[-0.895, 0.0], [0.895, 0.0]], "half_size": [0.195, 0.455], "z": "behind shell" },
+    "rings": {
+      "A": { "rx": 1.255, "ry": 0.300, "rot_deg": -17, "offset_v": 0.170, "stroke": 0.0285, "alpha": 0.97 },
+      "B": { "rx": 1.140, "ry": 0.360, "rot_deg": 24, "offset_v": 0.235, "stroke": 0.0235, "alpha": 0.84 }
+    },
+    "shadow": { "center_v": 1.60, "half_size": [0.93, 0.155] }
+  },
+  "z_order_back_to_front": [
+    "background", "floor_shadow", "ring_back_halves", "ears", "shell", "screen_glass", "face_core_and_glow",
+    "accessories", "ring_front_halves", "fx"
+  ],
+  "stage": {
+    "note": "Fixed frame used by every PNG layer in assets/layers/ (640x360 RGBA/RGB).",
+    "width": 640, "height": 360, "cx": 320.0, "cy": 188.0, "R": 97.0
+  },
+  "finishes": {
+    "gloss": "default glassy finish",
+    "frost": "matte / frosted shell and softer screen gloss (implemented in vee_rig.Look.finish)"
+  },
+  "accessories": [
+    {
+      "id": "cap", "name_ar": "كاب V", "slot": "head", "conflicts": ["shades", "partyhat"],
+      "layer": "assets/layers/layer_cap.png", "theme_aware": true,
+      "zone": { "crown_u": [-0.58, 0.60], "crown_v": [-1.24, -0.60], "visor_tip_u": 0.86, "visor_v": [-0.70, -0.50] },
+      "rules": ["Never lower than v = -0.60R (screen bezel top).", "Sits between the ears, ears stay visible.", "Drawn under the front ring halves."],
+      "allowed_states": ["Idle", "Listening", "Speaking", "Wink", "Greeting", "Laughing", "Confused", "Thinking", "Grateful"]
+    },
+    {
+      "id": "shades", "name_ar": "نظارة Vee", "slot": "head", "conflicts": ["cap", "partyhat"],
+      "layer": "assets/layers/layer_shades.png", "theme_aware": false,
+      "zone": { "lens_centers": [[-0.285, -0.795], [0.285, -0.795]], "lens_radius": 0.178, "frame_thickness": 0.040 },
+      "rules": ["Worn pushed up on the forehead; never covers the eyes.", "Temples hug the shell toward the ears."],
+      "allowed_states": ["Idle", "Listening", "Speaking", "Wink", "Delight", "Greeting", "Scanning"]
+    },
+    {
+      "id": "scarf", "name_ar": "سكارف Vee", "slot": "neck", "conflicts": [],
+      "layer": "assets/layers/layer_scarf.png", "theme_aware": true,
+      "zone": { "band_center_v": 0.712, "band_curve": 0.130, "band_half_height": 0.112, "band_half_width": 0.82, "knot": [-0.475, 0.800], "knot_radius": 0.118, "tail_length": 0.62, "tail_end_v_max": 1.50 },
+      "rules": ["Band stays below v = 0.585R so the screen and smile stay clear.", "Tail flutters with phase fx.scarf_wave (0..1 loop).", "Front ring passes over the cloth."],
+      "allowed_states": ["Idle", "Listening", "Speaking", "Wink", "Greeting", "Sleepy"]
+    },
+    {
+      "id": "sleepmask", "name_ar": "قناع النوم", "slot": "eyes", "conflicts": [],
+      "layer": "assets/layers/layer_sleepmask.png", "theme_aware": false,
+      "zone": { "body_u": [-0.70, 0.70], "body_v": [-0.47, 0.10], "strap_to_ears": true },
+      "rules": ["Covers the eyes area only; mouth (v >= +0.12R) stays visible.", "Night / bedtime overlay only — never a default look."],
+      "allowed_states": ["Sleepy", "Goodnight", "Charging (night)"]
+    },
+    {
+      "id": "partyhat", "name_ar": "قبعة الحفلة", "slot": "head", "conflicts": ["cap", "shades"],
+      "layer": "assets/layers/layer_partyhat.png", "theme_aware": true,
+      "zone": { "apex": [0.14, -1.70], "base_center": [0.01, -1.00], "base_radius": 0.335, "pompom_radius": 0.092 },
+      "rules": ["Paired with the confetti FX layer and a happy/grin face.", "Occasion only (birthday, celebration, New Year)."],
+      "allowed_states": ["Delight", "Laughing", "Grateful"]
+    },
+    {
+      "id": "pins", "name_ar": "بِنّات Vee", "slot": "chin", "conflicts": [],
+      "layer": "assets/layers/layer_pins.png", "theme_aware": false,
+      "zone": { "slots": [{ "u": 0.405, "v": 0.690, "radius": 0.082 }, { "u": 0.225, "v": 0.800, "radius": 0.072 }] },
+      "rules": ["Max 2 pins equipped at once.", "Pins live on the lower-right chin shell and never touch the screen."],
+      "kinds": {
+        "star": "First launch / first hello",
+        "bolt": "Charging streak (3 nights in a row)",
+        "flame": "7-day streak",
+        "shield": "Privacy check used",
+        "moon": "Night-owl session after midnight",
+        "heart": "10 thank-you moments",
+        "leaf": "A week of mindful breaks",
+        "mic": "First voice command"
+      },
+      "allowed_states": ["all"]
+    }
+  ],
+  "fx_layers": [
+    { "id": "confetti", "layer": "assets/layers/layer_confetti.png", "pairs_with": ["partyhat"], "loop": "deterministic, phase 0..1" },
+    { "id": "sparkles", "used_by": ["Greeting", "Laughing"], "color": "#FFFFFF", "glow": "accent lightened 55%" },
+    { "id": "hearts", "used_by": ["Grateful"], "color": "#FF6FA5 → #FFC2D8", "spawn": "sides of Vee, kept inside the frame" },
+    { "id": "charge_sparks", "used_by": ["Charging"], "colors": ["#1E9C7A", "#E4FFF4"], "count": "8 bolts + 7 dots" },
+    { "id": "mute_badge", "used_by": ["Muted"], "anchor": [0.985, 0.700], "radius": 0.215 }
+  ],
+  "gestures_pack": {
+    "file": "assets/gestures/gestures.json",
+    "format": { "width": 640, "height": 360, "frames": 30, "frame_duration_ms": 100, "loop": true },
+    "poses_note": "Add each gesture's pose row to the app's pose table (Face.kt) and mood list; files use the same naming as Main Character/assets/gestures."
+  }
+}

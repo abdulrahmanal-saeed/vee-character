@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Code — Vee Modular · معاينة التطوير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d1745; --muted:#5f5785; --accent:#614FAF; --accent-2:#8C7BFF; --accent-soft:#efeaff;
+    --pink:#E0559A; --mint:#1E9C7A; --amber:#E0962B; --blue:#3F7BD8;
+    --card:rgba(255,255,255,.82); --line:rgba(97,79,175,.14); --shadow:0 18px 44px rgba(64,46,140,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Cairo","Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 520px at 88% -6%, #e8e1ff 0%, transparent 60%),
+      radial-gradient(760px 480px at 4% 12%, #f4ecff 0%, transparent 55%),
+      linear-gradient(180deg,#fffdf9 0%,#f8f4ff 46%,#efe8ff 100%);
+    min-height:100vh; line-height:1.8;
+  }
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px 80px}
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+  .brand i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;
+    background:linear-gradient(135deg,#6E5BC9,#3B2F86);box-shadow:0 8px 18px rgba(97,79,175,.35);font-family:Consolas,monospace;font-size:14px}
+  .brand small{font-weight:600;color:var(--muted);font-size:12.5px;background:#fff;border:1px solid var(--line);padding:2px 9px;border-radius:999px}
+  nav.links{display:flex;gap:6px;flex-wrap:wrap}
+  nav.links a{text-decoration:none;font-size:13.5px;font-weight:700;color:var(--muted);padding:7px 13px;border-radius:999px;transition:.2s}
+  nav.links a:hover{background:#fff;color:var(--accent);box-shadow:0 6px 16px rgba(64,46,140,.08)}
+  /* ---------- hero ---------- */
+  header.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:22px 0 34px}
+  @media (max-width:880px){header.hero{grid-template-columns:1fr}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--accent);
+    background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin:0 0 14px}
+  .eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--pink)}
+  h1{font-size:clamp(32px,4.6vw,52px);line-height:1.25;margin:0 0 14px;font-weight:900;letter-spacing:-.01em}
+  h1 span{background:linear-gradient(120deg,#614FAF,#B44BC2 60%,#E0559A);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:16.5px;color:var(--muted);margin:0 0 20px;max-width:60ch}
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.8);transition:.2s}
+  .chip:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(64,46,140,.12)}
+  .chip.primary{background:linear-gradient(135deg,#6B58C8,#4C3D9C);color:#fff;border-color:transparent;box-shadow:0 12px 26px rgba(97,79,175,.34)}
+  .hero-art{position:relative;border-radius:34px;padding:22px;background:
+      radial-gradient(circle at 50% 40%,#ffffff 0%,#ece5ff 58%,#ddd2ff 100%);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
+  .hero-art img{width:100%;display:block;border-radius:22px;mix-blend-mode:multiply}
+  .hero-art .tag{position:absolute;top:26px;right:26px;background:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:800;color:var(--accent);box-shadow:0 8px 18px rgba(64,46,140,.14)}
+  .hero-art .tag.l{right:auto;left:26px;color:var(--pink)}
+  /* ---------- sections ---------- */
+  section{margin-top:46px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  h2{font-size:clamp(24px,3vw,32px);margin:0;font-weight:900;line-height:1.35}
+  .sec-head p{margin:0;color:var(--muted);font-size:14.5px;max-width:62ch}
+  .kicker{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.03em;margin:0 0 4px;display:block}
+  /* ---------- studio ---------- */
+  .studio{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+  @media (max-width:900px){.studio{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid rgba(255,255,255,.95);border-radius:28px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+  .stage-wrap{padding:16px}
+  .stage{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#f1f1f4}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .22s ease}
+  .stage img.off{opacity:0;visibility:hidden}
+  .controls{padding:20px 22px 22px;display:flex;flex-direction:column;gap:16px}
+  .controls h3{margin:0;font-size:20px;font-weight:900}
+  .controls p.hint{margin:-8px 0 0;color:var(--muted);font-size:13.5px}
+  .group-label{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:7px;display:block}
+  .swatches{display:flex;gap:9px;flex-wrap:wrap}
+  .sw{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line),0 6px 14px rgba(64,46,140,.12);cursor:pointer;transition:.18s;position:relative}
+  .sw:hover{transform:translateY(-2px)}
+  .sw[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--accent),0 8px 18px rgba(97,79,175,.25)}
+  .toggles{display:flex;gap:8px;flex-wrap:wrap}
+  .toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-family:inherit;
+    font-size:13.5px;font-weight:800;color:var(--ink);cursor:pointer;transition:.18s}
+  .toggle:hover{transform:translateY(-1px);border-color:rgba(97,79,175,.35)}
+  .toggle[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 10px 20px rgba(97,79,175,.28)}
+  .toggle .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.6}
+  .summary{margin-top:auto;background:#f7f4ff;border:1px dashed rgba(97,79,175,.3);border-radius:18px;padding:12px 16px;font-size:13.5px;color:var(--muted);line-height:1.9}
+  .summary b{color:var(--ink)}
+  .summary code{font-family:ui-monospace,Consolas,monospace;font-size:12px;direction:ltr;display:inline-block;background:#fff;border-radius:6px;padding:1px 6px;border:1px solid var(--line)}
+  /* ---------- gesture cards ---------- */
+  .grid-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+  .gcard{border-radius:26px;background:var(--card);border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .gcard:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(64,46,140,.16)}
+  .gcard .frame{aspect-ratio:16/9;background:#f1f1f4}
+  .gcard .frame img{width:100%;height:100%;display:block;object-fit:cover}
+  .gcard .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px}
+  .gcard .title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
+  .gcard .title h3{margin:0;font-size:19px;font-weight:900}
+  .gcard .title span{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 11px;direction:ltr;font-family:ui-monospace,Consolas,monospace}
+  .gcard p{margin:0;color:var(--muted);font-size:13.8px;line-height:1.8}
+  .meta-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .meta{font-size:11.5px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;direction:ltr;font-family:ui-monospace,Consolas,monospace}
+  .meta.ar{direction:rtl;font-family:inherit}
+  .meta.hot{background:#fff1f7;color:#b33a75;border-color:rgba(224,85,154,.25)}
+  /* ---------- concept gallery ---------- */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  @media (max-width:860px){.gallery{grid-template-columns:1fr}}
+  .shot{border-radius:26px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .shot.wide{grid-column:1/-1}
+  .shot a.img{display:block;background:#f4f2f9;line-height:0}
+  .shot img{width:100%;display:block}
+  .shot .cap{padding:14px 18px 16px}
+  .shot .cap h3{margin:0 0 2px;font-size:17px;font-weight:900}
+  .shot .cap p{margin:0;color:var(--muted);font-size:13.5px}
+  /* ---------- roadmap ---------- */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  @media (max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid rgba(255,255,255,.95);border-radius:22px;padding:16px 16px 18px;box-shadow:0 12px 28px rgba(64,46,140,.07)}
+  .step .n{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;margin-bottom:10px;
+    background:linear-gradient(135deg,#6B58C8,#4C3D9C)}
+  .step h3{margin:0 0 4px;font-size:15.5px;font-weight:900}
+  .step p{margin:0;font-size:12.8px;color:var(--muted);line-height:1.75}
+  .step small{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+  /* ---------- files table ---------- */
+  .files{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.95);font-size:14px}
+  .files th,.files td{padding:11px 16px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+  .files th{background:#f6f2ff;font-weight:800;font-size:13px;color:var(--muted)}
+  .files tr:last-child td{border-bottom:none}
+  .files code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;direction:ltr;display:inline-block;color:#4b3f8f}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .note{margin-top:16px;border-radius:20px;padding:14px 18px;background:#fff;border:1px dashed rgba(97,79,175,.32);color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="#top"><i>{ }</i> Open Code <small>Vee Modular 1.0</small></a>
+    <nav class="links">
+      <a href="#studio">الخزانة التفاعلية</a>
+      <a href="#gestures">الإيماءات الجديدة</a>
+      <a href="#concepts">الكونسبتات</a>
+      <a href="#rig">خطة الريج</a>
+      <a href="../README.md">README</a>
+    </nav>
+  </div>
+
+  <header class="hero" id="top">
+    <div>
+      <p class="eyebrow"><b></b> OPEN CODE · مقترح تطوير شخصية Vee</p>
+      <h1>Vee تفضل Vee…<br>بس <span>بنظام طبقات</span> يخلّيها تعبير أكثر وتتلبّس وتتحرك</h1>
+      <p class="lead">
+        رؤيتي: نحوّل Vee من صور جاهزة (PNG/GIF) لشخصية مبنية على <strong>ريج إجرائي بطبقات</strong> — قشرة بلون الثيم، شاشة زجاجية،
+        وجه واحد بيتشكّل من (عينين × حواجب × فم × خدود)، أذنان فضيتان، مدارين، وفوقهم خزانة إكسسوارات ومؤثرات.
+        الهوية الأصلية ثابتة: الكرة اللامعة، الشاشة الداكنة، العينان المتوهجتان، الابتسامة، الأذنان، والحلقة.
+      </p>
+      <div class="chips">
+        <a class="chip primary" href="#studio">جرّب الخزانة ↓</a>
+        <a class="chip" href="#gestures">٦ إيماءات جديدة</a>
+        <a class="chip" href="../concepts/anatomy.svg">تشريح الشبكة</a>
+        <a class="chip" href="../README.md">اقرأ الخطة كاملة</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="tag">Vee 2.0 — Refined</span>
+      <span class="tag l">1600×1600</span>
+      <img src="../concepts/concept-01-vee-refined.png" alt="Vee 2.0 — الشكل المطوّر">
+    </div>
+  </header>
+
+  <!-- ================= STUDIO ================= -->
+  <section id="studio">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">01 — VEE WARDROBE</span>
+        <h2>الخزانة: ركّب الطبقات بنفسك</h2>
+      </div>
+      <p>كل حاجة هنا صورة PNG شفافة بمقاس واحد (640×360) ومرساة واحدة (مركز الكرة 320/188، نصف القطر 97) — نفس فكرة الطبقات اللي هتشتغل في التطبيق.</p>
+    </div>
+    <div class="studio">
+      <div class="panel stage-wrap">
+        <div class="stage" id="stage">
+          <img id="layerBase" src="../assets/layers/layer_base_lavender.png" alt="Vee">
+          <img class="off" data-layer="cap"      src="../assets/layers/layer_cap.png" alt="">
+          <img class="off" data-layer="shades"   src="../assets/layers/layer_shades.png" alt="">
+          <img class="off" data-layer="scarf"    src="../assets/layers/layer_scarf.png" alt="">
+          <img class="off" data-layer="sleepmask" src="../assets/layers/layer_sleepmask.png" alt="">
+          <img class="off" data-layer="partyhat" src="../assets/layers/layer_partyhat.png" alt="">
+          <img class="off" data-layer="pins"     src="../assets/layers/layer_pins.png" alt="">
+          <img class="off" data-layer="confetti" src="../assets/layers/layer_confetti.png" alt="">
+        </div>
+      </div>
+      <div class="panel controls">
+        <h3>استوديو Vee</h3>
+        <p class="hint">غيّر الثيم، ولبّس Vee إكسسوارات — القواعد: رأس واحد بس (كاب / نظارة / قبعة حفلة)، والسكارف والبِنّات وقناع النوم مع بعض عادي.</p>
+        <div>
+          <span class="group-label">ثيم القشرة — ٥ ألوان رسمية</span>
+          <div class="swatches" id="swatches">
+            <button class="sw" data-theme="lavender" style="background:#614FAF" aria-label="لافندر" aria-pressed="true" title="لافندر #614FAF"></button>
+            <button class="sw" data-theme="mint" style="background:#08786F" aria-label="نعناعي" aria-pressed="false" title="نعناعي #08786F"></button>
+            <button class="sw" data-theme="pink" style="background:#A53D66" aria-label="وردي" aria-pressed="false" title="وردي #A53D66"></button>
+            <button class="sw" data-theme="blue" style="background:#315BB0" aria-label="أزرق" aria-pressed="false" title="أزرق #315BB0"></button>
+            <button class="sw" data-theme="copper" style="background:#9B531B" aria-label="نحاسي" aria-pressed="false" title="نحاسي #9B531B"></button>
+          </div>
+        </div>
+        <div>
+          <span class="group-label">الإكسسوارات — طبقات مستقلة</span>
+          <div class="toggles" id="toggles">
+            <button class="toggle" data-acc="cap" aria-pressed="false"><span class="dot"></span>كاب V</button>
+            <button class="toggle" data-acc="shades" aria-pressed="false"><span class="dot"></span>نظارة Vee</button>
+            <button class="toggle" data-acc="scarf" aria-pressed="false"><span class="dot"></span>سكارف</button>
+            <button class="toggle" data-acc="pins" aria-pressed="false"><span class="dot"></span>بِنّات</button>
+            <button class="toggle" data-acc="partyhat" aria-pressed="false"><span class="dot"></span>قبعة حفلة</button>
+            <button class="toggle" data-acc="sleepmask" aria-pressed="false"><span class="dot"></span>قناع نوم</button>
+          </div>
+        </div>
+        <div class="summary" id="summary"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GESTURES ================= -->
+  <section id="gestures">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">02 — VEE EVERYDAY</span>
+        <h2>٦ إيماءات جديدة بنفس نظام الـGIF الحالي</h2>
+      </div>
+      <p>كلها 640×360، ٣٠ فريم، ١٠٠ms للفريم (٣ ثوانٍ)، حلقة لا نهائية — وكل واحدة ليها مركز وقطر مرجعي للوجه جاهزين لجدول <code>pose</code>.</p>
+    </div>
+    <div class="grid-g" id="gestureGrid"></div>
+    <div class="note">
+      <strong>ملاحظة أمانة:</strong> الإيماءات دي مرسومة بمحرك <code>Vee Rig 2.0</code> الإجرائي (Vector-Gloss) ومتسقة مع بعضها في الحجم والإضاءة والخلفية،
+      لكنها مش نفس خط الرندر ثلاثي الأبعاد اللي بيطلع بيه الـ١٠ إيماءات الحالية. لما الريج النهائي (Rive) يتبني، نفس التوقيتات دي بتتحول مباشرة لـTimeline وتتصدّر بنفس ستايل الأصول الأصلية.
+    </div>
+  </section>
+
+  <!-- ================= CONCEPTS ================= -->
+  <section id="concepts">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">03 — CONCEPT SHEETS</span>
+        <h2>الكونسبتات والمواصفات البصرية</h2>
+      </div>
+      <p>اضغط على أي صورة تفتحها بالحجم الكامل. الصور كلها مولّدة من نفس الكود الموجود في <code>tools/</code>.</p>
+    </div>
+    <div class="gallery">
+      <article class="shot wide">
+        <a class="img" href="../concepts/anatomy.png"><img src="../concepts/anatomy.png" alt="تشريح Vee 2.0"></a>
+        <div class="cap"><h3>تشريح الشبكة والمراسي — Anatomy</h3><p>كل المقاسات بوحدة R (نصف قطر الكرة) + مناطق الإكسسوارات وترتيب الرسم. نسخة متجهية: <a href="../concepts/anatomy.svg">anatomy.svg</a></p></div>
+      </article>
+      <article class="shot">
+        <a class="img" href="../concepts/concept-03-face-grammar.png"><img src="../concepts/concept-03-face-grammar.png" alt="Face grammar"></a>
+        <div class="cap"><h3>قواعد الوجه — ١٢ تعبير من ريج واحد</h3><p>العينين (شكل/فتح/نظرة) × الحواجب × الفم × الخدود × شريط المسح.</p></div>
+      </article>
+      <article class="shot">
+        <a class="img" href="../concepts/concept-04-wardrobe.png"><img src="../concepts/concept-04-wardrobe.png" alt="Wardrobe"></a>
+        <div class="cap"><h3>خزانة Vee — ٦ إكسسوارات</h3><p>كاب V، نظارة على الجبهة، سكارف محبوك، قناع نوم، قبعة حفلة بكونفيتي، وبِنّات على الذقن.</p></div>
+      </article>
+      <article class="shot">
+        <a class="img" href="../concepts/concept-05-pins.png"><img src="../concepts/concept-05-pins.png" alt="Vee Pins"></a>
+        <div class="cap"><h3>Vee Pins — ٨ بِنّات تُجمع</h3><p>كل بِن مرتبط بلحظة: أول تشغيل، سلسلة شحن، ٧ أيام، الخصوصية… إلخ.</p></div>
+      </article>
+      <article class="shot">
+        <a class="img" href="../concepts/concept-02-vee-orb-fixed.png"><img src="../concepts/concept-02-vee-orb-fixed.png" alt="Fixed orb cutout" style="background:repeating-conic-gradient(#f1edff 0% 25%, #ffffff 0% 50%) 50%/24px 24px"></a>
+        <div class="cap"><h3>قناع الكرة العايمة — نسخة مُصلَّحة</h3><p>نسخة 512×512 RGBA بقناة شفافة سليمة (الأصل الحالي في Main Character طالع شفاف بالكامل تقريبًا — التفاصيل في الـREADME).</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= RIG ROADMAP ================= -->
+  <section id="rig">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">04 — FROM GIF TO RIG</span>
+        <h2>خطة الانتقال: من GIF جاهز لريج بطبقات</h2>
+      </div>
+      <p>مش لازم نقلب التطبيق مرة واحدة — كل خطوة بتسلّم قيمة لوحدها والتطبيق الحالي يفضل شغال.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">١</div><h3>أرشيف ومصدر واحد</h3><p>الاحتفاظ بالـPNG/GIF الحالية كمرجع، وتحويل الرسم لطبقات SVG/PNG مستقلة بنفس شبكة الـR الموثقة في anatomy.</p><small>جاهز هنا</small></div>
+      <div class="step"><div class="n">٢</div><h3>ريج Rive</h3><p>بناء State Machine واحدة: Face (Eyes/Brows/Mouth) + Rings + Wardrobe slots + FX. Rive أخف من Live2D على أندرويد وبيشتغل Native.</p><small>الخطوة الجاية</small></div>
+      <div class="step"><div class="n">٣</div><h3>تصدير مزدوج</h3><p>تصدير نفس الحالات كـGIF/WebP 640×360 (للتطبيق الحالي) وكملف <code>.riv</code> (للمشغل الجديد) من نفس الريج.</p><small>توافق كامل</small></div>
+      <div class="step"><div class="n">٤</div><h3>مشغل على الجهاز</h3><p>إضافة Rive Android وتجربة على Galaxy A15: قياس الذاكرة والبطارية ووقت الإقلاع، مع رجوع تلقائي للـGIF لو حصل أي عطل.</p><small>اختبار A15</small></div>
+      <div class="step"><div class="n">٥</div><h3>تحرير بدون كود</h3><p>بعد كده أي إكسسوار أو إيماءة = طبقة/State جديدة في الريج، بدون إعادة توليد ٣٠ فريم ولا تحديث جدول pose في الكود.</p><small>الهدف النهائي</small></div>
+    </div>
+  </section>
+
+  <!-- ================= FILES ================= -->
+  <section id="files">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">05 — FILES</span>
+        <h2>إيه اللي في الفولدر؟</h2>
+      </div>
+    </div>
+    <table class="files">
+      <tr><th>المسار</th><th>المحتوى</th></tr>
+      <tr><td><code>README.md</code></td><td>الرؤية، ٥ أفكار مرتبة بالأولوية، مواصفات الإكسسوارات والإيماءات، وخطة الريج.</td></tr>
+      <tr><td><code>preview/index.html</code></td><td>الصفحة دي — معاينة تفاعلية لكل حاجة.</td></tr>
+      <tr><td><code>concepts/</code></td><td>٦ كونسبتات + <code>anatomy.svg</code>: الشكل المطوّر، القناع المُصلَّح، قواعد الوجه، الخزانة، البِنّات، التشريح.</td></tr>
+      <tr><td><code>assets/gestures/</code></td><td>٦ إيماءات GIF جديدة + <code>gestures.json</code> بالمراكز والأقطار.</td></tr>
+      <tr><td><code>assets/layers/</code></td><td>طبقات الخزانة: ٥ ثيمات أساسية + ٥ نسخ «حفلة» + ٧ طبقات إكسسوار/مؤثرات شفافة (640×360).</td></tr>
+      <tr><td><code>assets/sheets/</code></td><td>ورقة عرض سريعة لكل الإيماءات الجديدة (٤ فريمات لكل إيماءة).</td></tr>
+      <tr><td><code>assets/open-code-spec.json</code></td><td>مواصفات مكتوبة بصيغة يقرأها أي كود: إيماءات، مراسي، إكسسوارات، ألوان، طبقات.</td></tr>
+      <tr><td><code>tools/</code></td><td><code>vee_rig.py</code> (المحرك)، <code>vee_gestures.py</code> (الكوريوجرافيا)، <code>build_all.py</code> (بيبني كل حاجة).</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    <span>Open Code · Vee Modular 1.0 · تصميم الشخصية فقط — من غير كود التطبيق أو أي بيانات شخصية.</span>
+    <span>أصول <code>Main Character</code> لم تُعدَّل؛ الاقتباس منها (الألوان والمقاسات) مذكور في الـREADME.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const THEMES = {lavender:"#614FAF", mint:"#08786F", pink:"#A53D66", blue:"#315BB0", copper:"#9B531B"};
+  const NAMES = {lavender:"لافندر", mint:"نعناعي", pink:"وردي", blue:"أزرق", copper:"نحاسي"};
+  const ACC = {
+    cap:{name:"كاب V", layer:"cap"},
+    shades:{name:"نظارة Vee", layer:"shades"},
+    scarf:{name:"سكارف", layer:"scarf"},
+    pins:{name:"بِنّات", layer:"pins"},
+    partyhat:{name:"قبعة حفلة", layer:"partyhat"},
+    sleepmask:{name:"قناع نوم", layer:"sleepmask"}
+  };
+  const HEAD = ["cap","shades","partyhat"];
+  const state = {theme:"lavender", acc:new Set()};
+  const baseImg = document.getElementById("layerBase");
+  const layerImgs = Array.from(document.querySelectorAll("#stage img[data-layer]"));
+  const summary = document.getElementById("summary");
+
+  function render(){
+    const party = state.acc.has("partyhat");
+    baseImg.src = "../assets/layers/layer_" + (party ? "party_" : "base_") + state.theme + ".png";
+    layerImgs.forEach(img=>{
+      const k = img.dataset.layer;
+      let on = false;
+      if(k === "confetti") on = party;
+      else on = state.acc.has(k);
+      img.classList.toggle("off", !on);
+    });
+    document.querySelectorAll("#swatches .sw").forEach(b=>b.setAttribute("aria-pressed", b.dataset.theme === state.theme));
+    document.querySelectorAll("#toggles .toggle").forEach(b=>b.setAttribute("aria-pressed", state.acc.has(b.dataset.acc)));
+    const list = Array.from(state.acc).map(k=>ACC[k].name);
+    if(party) list.push("كونفيتي");
+    summary.innerHTML = "<b>التركيب الحالي:</b> " + NAMES[state.theme] + " <code>" + THEMES[state.theme] + "</code><br>" +
+      "<b>الطبقات الظاهرة فوق الأساس:</b> " + (list.length ? list.join(" + ") : "مفيش — Vee في شكلها الأساسي") +
+      "<br><b>الأساس:</b> <code>layer_" + (party ? "party_" : "base_") + state.theme + ".png</code>";
+  }
+
+  document.querySelectorAll("#swatches .sw").forEach(b=>{
+    b.addEventListener("click", ()=>{ state.theme = b.dataset.theme; render(); });
+  });
+  document.querySelectorAll("#toggles .toggle").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const k = b.dataset.acc;
+      if(state.acc.has(k)){ state.acc.delete(k); }
+      else {
+        if(HEAD.includes(k)) HEAD.forEach(h=>state.acc.delete(h));
+        state.acc.add(k);
+      }
+      render();
+    });
+  });
+
+  // ----- gesture cards (rendered from metadata so the page has a single source) -----
+  const GESTURES = [
+    {id:"Charging", ar:"الشحن", file:"Charging.gif", cx:320, cy:177, d:196, trig:"الشاحن اتوصل / البطارية بتتشحن",
+     desc:"عينان مغمضتان بامتنان، المدار بيتوهج أخضر زمردي ويلف أسرع، وشرارات برق صغيرة بتلف حواليه."},
+    {id:"Greeting", ar:"الترحيب", file:"Greeting.gif", cx:320, cy:176, d:196, trig:"أول ما التطبيق يفتح أو بعد كلمة التنبيه",
+     desc:"ميلة خفيفة، عينان مبتسمتان على شكل قوسين، نطّتان صغيرتان ووميض نجوم — «أهلًا!»."},
+    {id:"Laughing", ar:"الضحك", file:"Laughing.gif", cx:320, cy:176, d:196, trig:"رد مضحك أو نجاح كبير",
+     desc:"٣ نطّات «ها-ها-ها» مع فم مفتوح بيعلّى ويقفل، عيون مضغوطة من الضحك وخدود وردية."},
+    {id:"Grateful", ar:"الامتنان", file:"Grateful.gif", cx:320, cy:176, d:196, trig:"ردًا على شكر أو مهمة خلصت",
+     desc:"عينان على شكل قلبين متوهجين بينبضوا مع القلب، خدود وردية، وقلوب صغيرة طايرة على الجانبين."},
+    {id:"Scanning", ar:"المسح", file:"Scanning.gif", cx:320, cy:176, d:198, trig:"قراءة شاشة / باركود / مستند",
+     desc:"شريط مسح مضيء بيمسح الشاشة من فوق لتحت، والعينان بتتبعانه، والمدار بيضيق شوية ويلف أسرع."},
+    {id:"Muted", ar:"كتم الميكروفون", file:"Muted.gif", cx:320, cy:176, d:196, trig:"الميكروفون مقفول أو Vee مش بتسمع",
+     desc:"عيون نص مغمضة ونظرة جانبية، فم خط مستقيم، المدار بقى متقطع وخافت، وشارة «مايك مكتوم» حمراء."}
+  ];
+  const grid = document.getElementById("gestureGrid");
+  grid.innerHTML = GESTURES.map(g=>`
+    <article class="gcard">
+      <div class="frame"><img src="../assets/gestures/${g.file}" alt="${g.id} — ${g.ar}" loading="lazy"></div>
+      <div class="body">
+        <div class="title"><h3>${g.ar}</h3><span>${g.id}.gif</span></div>
+        <p>${g.desc}</p>
+        <div class="meta-row">
+          <span class="meta">cx ${g.cx} · cy ${g.cy} · Ø ${g.d}</span>
+          <span class="meta">30f × 100ms</span>
+          <span class="meta hot ar">${g.trig}</span>
+        </div>
+      </div>
+    </article>`).join("");
+
+  render();
+})();
+</script>
+</body>
+</html>

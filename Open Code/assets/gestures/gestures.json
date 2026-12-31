@@ -1,0 +1,112 @@
+{
+  "pack": "Vee Everyday",
+  "author_folder": "Open Code",
+  "version": "1.0",
+  "format": {
+    "width": 640,
+    "height": 360,
+    "frames": 30,
+    "frame_duration_ms": 100,
+    "duration_ms": 3000,
+    "loop": true
+  },
+  "face_anchor_note": "cx, cy and diameter are in 640x360 frame pixels; the app crops around this circle so Vee keeps one on-screen size.",
+  "gestures": [
+    {
+      "id": "Charging",
+      "title_ar": "الشحن",
+      "file": "Charging.gif",
+      "role_ar": "أثناء توصيل الشاحن أو امتلاء البطارية",
+      "description_ar": "عينان مغمضتان بامتنان، مدار أخضر زمردي يتوهج ويلف أسرع، وشرارات برق صغيرة تطلع حواليه.",
+      "trigger_suggestion": "ACTION_POWER_CONNECTED / BATTERY_LOW→CHARGING",
+      "mood": "Charging",
+      "pose": {
+        "cx": 320.0,
+        "cy": 177.0,
+        "diameter": 196.0,
+        "source_height": 360,
+        "animated": true
+      }
+    },
+    {
+      "id": "Greeting",
+      "title_ar": "الترحيب",
+      "file": "Greeting.gif",
+      "role_ar": "أول ما يفتح التطبيق أو بعد كلمة التنبيه",
+      "description_ar": "ميلة خفيفة، عينان مبتسمتان على شكل قوسين، نطّتان صغيرتان ووميض نجوم — «أهلًا!».",
+      "trigger_suggestion": "APP_OPEN / WAKE_WORD (first 3 s)",
+      "mood": "Happy",
+      "pose": {
+        "cx": 320.0,
+        "cy": 176.0,
+        "diameter": 196.0,
+        "source_height": 360,
+        "animated": true
+      }
+    },
+    {
+      "id": "Laughing",
+      "title_ar": "الضحك",
+      "file": "Laughing.gif",
+      "role_ar": "بعد نكتة أو رد مضحك أو نجاح كبير",
+      "description_ar": "٣ نطّات «ها-ها-ها» مع فم مفتوح يعلّى ويقفل، عيون مضغوطة من الضحك وخدود وردية.",
+      "trigger_suggestion": "INTENT_FUNNY / BIG_WIN",
+      "mood": "Happy",
+      "pose": {
+        "cx": 320.0,
+        "cy": 176.0,
+        "diameter": 196.0,
+        "source_height": 360,
+        "animated": true
+      }
+    },
+    {
+      "id": "Grateful",
+      "title_ar": "الامتنان",
+      "file": "Grateful.gif",
+      "role_ar": "ردًا على شكر أو مجاملة أو مهمة خلصت",
+      "description_ar": "عينان بشكل قلبين متوهجين ينبضان مع القلب، خدود وردية، وقلوب صغيرة طايرة حواليه.",
+      "trigger_suggestion": "USER_THANKS / TASK_DONE",
+      "mood": "Love",
+      "pose": {
+        "cx": 320.0,
+        "cy": 176.0,
+        "diameter": 196.0,
+        "source_height": 360,
+        "animated": true
+      }
+    },
+    {
+      "id": "Scanning",
+      "title_ar": "المسح",
+      "file": "Scanning.gif",
+      "role_ar": "قراءة شاشة/باركود/مستند أو بحث بصري",
+      "description_ar": "شريط مسح مضيء يمسح الشاشة من فوق لتحت، والعينان تتبعانه، والمدار بيضيق شوية ويلف أسرع.",
+      "trigger_suggestion": "SCAN_START / READING_SCREEN",
+      "mood": "Focus",
+      "pose": {
+        "cx": 320.0,
+        "cy": 176.0,
+        "diameter": 198.0,
+        "source_height": 360,
+        "animated": true
+      }
+    },
+    {
+      "id": "Muted",
+      "title_ar": "كتم الميكروفون",
+      "file": "Muted.gif",
+      "role_ar": "لما الميكروفون مقفول أو Vee مش بتسمع",
+      "description_ar": "عيون نص مغمضة ونظرة جانبية، فم خط مستقيم، المدار بقى متقطع وخافت، وشارة «مايك مكتوم» حمراء.",
+      "trigger_suggestion": "MIC_MUTED / LISTENING_OFF",
+      "mood": "Calm",
+      "pose": {
+        "cx": 320.0,
+        "cy": 176.0,
+        "diameter": 196.0,
+        "source_height": 360,
+        "animated": true
+      }
+    }
+  ]
+}
