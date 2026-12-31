@@ -9,13 +9,14 @@
 | `Chatgpt Dot` | فولدر جاهز — لسه فاضي |
 | `Instinct` | فولدر جاهز — لسه فاضي |
 | `Open Code` | فولدر جاهز — لسه فاضي |
-| `Gemini` | فولدر جاهز — لسه فاضي |
+| [Gemini](Gemini/preview/index.html) | تطوير Gemini: دولاب إكسسوارات، محاكاة سلوكيات الكرة العائمة، محرك الإيماءات، ٣ إيماءات GIF جديدة + معاينة |
 | `Stitch` | فولدر جاهز — لسه فاضي |
 
 ## المعاينة
 
 - **صفحة الريبو:** <https://abdulrahmanal-saeed.github.io/vee-character/>
 - **معاينة Vee مباشرة:** <https://abdulrahmanal-saeed.github.io/vee-character/Main%20Character/>
+- **معاينة تطوير Gemini:** <https://abdulrahmanal-saeed.github.io/vee-character/Gemini/preview/>
 
 ## اللي جوه `Main Character`
 

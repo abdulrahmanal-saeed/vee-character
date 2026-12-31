@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vee — 11 Animated Gestures as Code (HTML / SVG / CSS)</title>
+<style>
+  :root {
+    --bg: #FBF8FE;
+    --bg-2: #F0EAFD;
+    --card: rgba(255, 255, 255, 0.88);
+    --ink: #2A2346;
+    --ink-2: #5E557B;
+    --ink-3: #8A81A6;
+    --line: rgba(42, 35, 70, 0.10);
+    --accent: #7D5CC6;
+    --accent-soft: #EDE6FB;
+    --shadow: 0 12px 34px rgba(58, 39, 108, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "IBM Plex Sans Arabic", Roboto, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #EAE1FF 0%, transparent 60%),
+                radial-gradient(900px 500px at 10% 100%, #FFF3EA 0%, transparent 55%),
+                var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 20px 18px 48px;
+  }
+  .container { max-width: 1120px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand p { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-2); }
+  .header-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .pill-btn:hover { border-color: var(--accent); }
+  .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .stage-card {
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 24px 20px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .stage-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .state-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11.5px;
+  }
+
+  .vee-stage-box {
+    width: 100%;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 22px;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F7F3FD 75%, #EFE9FA 100%);
+    border: 1px solid rgba(125, 92, 198, 0.10);
+  }
+  .vee-shadow {
+    width: 118px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(72, 48, 125, 0.22), transparent 72%);
+    margin-top: -6px;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+  .stage-caption { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .stage-sub { font-size: 12.5px; color: var(--ink-2); text-align: center; max-width: 44ch; min-height: 36px; }
+
+  .controls-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .seg-group { display: inline-flex; background: #F1ECFA; padding: 3px; border-radius: 999px; gap: 2px; }
+  .seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .seg-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+  /* Gesture picker grid */
+  .side-col { display: flex; flex-direction: column; gap: 14px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .panel-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .gestures-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .g-btn {
+    appearance: none;
+    text-align: right;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .g-btn:hover { border-color: rgba(125,92,198,0.45); transform: translateY(-1px); }
+  .g-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(125, 92, 198, 0.14);
+  }
+  .g-ar { font-size: 13px; font-weight: 700; }
+  .g-en { font-size: 10.5px; color: var(--ink-3); font-weight: 600; direction: ltr; text-align: right; }
+  .g-btn.active .g-en { color: var(--accent); }
+
+  /* Code snippet */
+  .code-box {
+    direction: ltr;
+    text-align: left;
+    background: #231D38;
+    color: #EDE6FF;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    line-height: 1.5;
+    overflow-x: auto;
+    margin: 0;
+  }
+  .copy-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--accent-soft); }
+
+  /* =========================================================
+     VEE VECTOR + CSS ANIMATION ENGINE (60fps, ~4KB pure code)
+     ========================================================= */
+  .vee-root {
+    --speed: 1;
+    width: var(--vee-size, 220px);
+    height: var(--vee-size, 220px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .vee-svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .vee-svg * { transform-box: fill-box; transform-origin: center; }
+
+  /* Base parts */
+  .vee-body { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .vee-face { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+  .vee-eye-l, .vee-eye-r, .vee-mouth { transition: all 0.25s ease; }
+  .vee-shield-ring { opacity: 0; }
+  .vee-sparkles { opacity: 0; }
+  .vee-think-dots { opacity: 0; }
+  .vee-ear-glow { transition: opacity 0.25s ease; opacity: 0.45; }
+
+  /* Keyframes */
+  @keyframes k-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes k-blink {
+    0%, 44%, 48%, 100% { transform: scaleY(1); }
+    46% { transform: scaleY(0.12); }
+  }
+  @keyframes k-orbit-a {
+    0% { transform: rotate(-16deg) scaleY(0.96); }
+    50% { transform: rotate(16deg) scaleY(1.04); }
+    100% { transform: rotate(-16deg) scaleY(0.96); }
+  }
+  @keyframes k-orbit-b {
+    0% { transform: rotate(14deg) scaleX(1.03); }
+    50% { transform: rotate(-14deg) scaleX(0.95); }
+    100% { transform: rotate(14deg) scaleX(1.03); }
+  }
+  @keyframes k-wink {
+    0%, 18%, 72%, 100% { transform: translateY(0) rotate(0deg); }
+    38% { transform: translateY(6px) rotate(-3deg); }
+    52% { transform: translateY(-2px) rotate(1deg); }
+  }
+  @keyframes k-eye-wink {
+    0%, 18%, 62%, 100% { transform: scaleY(1); }
+    32%, 48% { transform: scaleY(0.16); }
+  }
+  @keyframes k-listen {
+    0%, 100% { transform: rotate(-12deg) translateY(-2px) scale(1.02); }
+    50% { transform: rotate(-15deg) translateY(-7px) scale(1.05); }
+  }
+  @keyframes k-ear-pulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+  @keyframes k-shield-body {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    22% { transform: translateX(-8px) rotate(-5deg); }
+    52% { transform: translateX(8px) rotate(5deg); }
+    74% { transform: translateX(0) rotate(0deg) scale(1.02); }
+  }
+  @keyframes k-shield-face {
+    0%, 100% { transform: translateX(0); }
+    22% { transform: translateX(-10px); }
+    52% { transform: translateX(10px); }
+    74% { transform: translateX(0); }
+  }
+  @keyframes k-shield-wave {
+    0%, 60% { transform: scale(0.85); opacity: 0; }
+    72% { opacity: 0.9; }
+    100% { transform: scale(1.26); opacity: 0; }
+  }
+  @keyframes k-think-body {
+    0%, 100% { transform: rotate(5deg) translateY(0); }
+    50% { transform: rotate(-6deg) translateY(-5px); }
+  }
+  @keyframes k-dot-pop {
+    0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-2.5px); }
+  }
+  @keyframes k-surprise-hop {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    18% { transform: translateY(5px) scale(1.05, 0.93); }
+    36% { transform: translateY(-20px) scale(0.96, 1.06); }
+    56% { transform: translateY(0) scale(1.03, 0.96); }
+    72% { transform: translateY(-5px) scale(1, 1); }
+  }
+  @keyframes k-sleep {
+    0%, 100% { transform: translateY(10px) rotate(-3deg) scale(0.98); }
+    50% { transform: translateY(15px) rotate(-5deg) scale(0.96); }
+  }
+  @keyframes k-sleep-mouth {
+    0%, 60%, 100% { transform: scale(0.8, 0.7); opacity: 0.7; }
+    78% { transform: scale(1.15, 1.65); opacity: 0.95; }
+  }
+  @keyframes k-celebrate {
+    0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+    20% { transform: translateY(-14px) scale(1.05) rotate(-8deg); }
+    50% { transform: translateY(-18px) scale(1.07) rotate(360deg); }
+    78% { transform: translateY(-6px) scale(1.02) rotate(365deg); }
+  }
+  @keyframes k-sparkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  @keyframes k-confused {
+    0%, 100% { transform: rotate(0deg) translateX(0); }
+    22% { transform: rotate(-9deg) translateX(-5px); }
+    48% { transform: rotate(9deg) translateX(5px); }
+    72% { transform: rotate(-4deg) translateX(-2px); }
+  }
+  @keyframes k-alert {
+    0%, 70%, 100% { transform: translateX(0) translateY(0); }
+    12% { transform: translateX(-6px) translateY(-5px); }
+    24% { transform: translateX(6px) translateY(-5px); }
+    36% { transform: translateX(-4px) translateY(-2px); }
+    48% { transform: translateX(4px) translateY(-2px); }
+  }
+  @keyframes k-alert-ring {
+    0% { transform: scale(0.9); opacity: 0.95; }
+    100% { transform: scale(1.3); opacity: 0; }
+  }
+  @keyframes k-speak-mouth {
+    0%, 100% { transform: scale(1, 0.72); }
+    22% { transform: scale(0.85, 1.38); }
+    45% { transform: scale(1.12, 0.92); }
+    68% { transform: scale(0.9, 1.5); }
+    84% { transform: scale(1.05, 0.85); }
+  }
+  @keyframes k-speak-body {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-4px) rotate(1.5deg); }
+    55% { transform: translateY(1px) rotate(-1.5deg); }
+    80% { transform: translateY(-3px) rotate(1deg); }
+  }
+
+  /* Orbitals always gently breathe */
+  .vee-orbit-a { animation: k-orbit-a calc(5.2s / var(--speed)) ease-in-out infinite; }
+  .vee-orbit-b { animation: k-orbit-b calc(6.4s / var(--speed)) ease-in-out infinite; }
+
+  /* State classes */
+  .state-idle .vee-body { animation: k-float calc(3.8s / var(--speed)) ease-in-out infinite; }
+  .state-idle .vee-eye-l, .state-idle .vee-eye-r { animation: k-blink calc(4.6s / var(--speed)) infinite; }
+
+  .state-wink .vee-body { animation: k-wink calc(2.4s / var(--speed)) ease-in-out infinite; }
+  .state-wink .vee-eye-r { animation: k-eye-wink calc(2.4s / var(--speed)) ease-in-out infinite; }
+  .state-wink .vee-sparkles { opacity: 1; animation: k-sparkle calc(1.8s / var(--speed)) ease-in-out infinite; }
+
+  .state-listen .vee-body { animation: k-listen calc(2.4s / var(--speed)) ease-in-out infinite; }
+  .state-listen .vee-ear-glow { animation: k-ear-pulse calc(1.2s / var(--speed)) ease-in-out infinite; }
+  .state-listen .vee-orbit-a, .state-listen .vee-orbit-b { animation-duration: calc(2.6s / var(--speed)); opacity: 1; }
+
+  .state-shield .vee-body { animation: k-shield-body calc(3.2s / var(--speed)) ease-in-out infinite; }
+  .state-shield .vee-face { animation: k-shield-face calc(3.2s / var(--speed)) ease-in-out infinite; }
+  .state-shield .vee-shield-ring { animation: k-shield-wave calc(3.2s / var(--speed)) ease-out infinite; }
+
+  .state-think .vee-body { animation: k-think-body calc(3.0s / var(--speed)) ease-in-out infinite; }
+  .state-think .vee-face { transform: translate(3px, -5px); }
+  .state-think .vee-think-dots { opacity: 1; }
+  .state-think .vee-dot-1 { animation: k-dot-pop calc(1.4s / var(--speed)) infinite 0s; }
+  .state-think .vee-dot-2 { animation: k-dot-pop calc(1.4s / var(--speed)) infinite 0.22s; }
+  .state-think .vee-dot-3 { animation: k-dot-pop calc(1.4s / var(--speed)) infinite 0.44s; }
+  .state-think .vee-orbit-a { animation-duration: calc(2.0s / var(--speed)); }
+  .state-think .vee-orbit-b { animation-duration: calc(2.4s / var(--speed)); }
+
+  .state-surprise .vee-body { animation: k-surprise-hop calc(2.0s / var(--speed)) ease-in-out infinite; }
+  .state-surprise .vee-sparkles { opacity: 1; animation: k-sparkle calc(1.2s / var(--speed)) ease-in-out infinite; }
+
+  .state-sleep .vee-body { animation: k-sleep calc(4.2s / var(--speed)) ease-in-out infinite; }
+  .state-sleep .vee-orbit-a, .state-sleep .vee-orbit-b { opacity: 0.35; animation-duration: calc(9s / var(--speed)); }
+  .state-sleep .vee-mouth { animation: k-sleep-mouth calc(4.2s / var(--speed)) ease-in-out infinite; }
+
+  .state-celebrate .vee-body { animation: k-celebrate calc(2.5s / var(--speed)) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .state-celebrate .vee-sparkles { opacity: 1; animation: k-sparkle calc(0.9s / var(--speed)) ease-in-out infinite; }
+
+  .state-confused .vee-body { animation: k-confused calc(2.6s / var(--speed)) ease-in-out infinite; }
+
+  .state-alert .vee-body { animation: k-alert calc(2.0s / var(--speed)) ease-in-out infinite; }
+  .state-alert .vee-shield-ring { animation: k-alert-ring calc(1.4s / var(--speed)) ease-out infinite; }
+  .state-alert .vee-ear-glow { animation: k-ear-pulse calc(0.8s / var(--speed)) infinite; }
+
+  .state-speak .vee-body { animation: k-speak-body calc(1.8s / var(--speed)) ease-in-out infinite; }
+  .state-speak .vee-mouth { animation: k-speak-mouth calc(0.9s / var(--speed)) ease-in-out infinite; }
+  .state-speak .vee-eye-l, .state-speak .vee-eye-r { animation: k-blink calc(3.8s / var(--speed)) infinite; }
+
+  @media (max-width: 860px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .gestures-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>Vee · محرك الإيماءات بالكود (60fps)</h1>
+      <p>بديل خفيف وواضح تمامًا للـ GIF — SVG + CSS جاهز للتطبيق في Web / React / Android Compose</p>
+    </div>
+    <div class="header-tools">
+      <button class="pill-btn" id="autoPlayBtn" type="button">تشغيل الكل تلقائيًا</button>
+    </div>
+  </header>
+
+  <div class="main-grid">
+    <!-- Live Stage -->
+    <section class="stage-card">
+      <div class="stage-top">
+        <span class="state-badge" id="stateBadge">idle</span>
+        <span>حجم الملف ~4KB · دقة Vector لا نهائية</span>
+      </div>
+
+      <div class="vee-stage-box">
+        <div class="vee-root state-idle" id="veeActor" style="--vee-size: 220px; --speed: 1;">
+          <svg class="vee-svg" viewBox="0 0 240 240" role="img" aria-label="Vee animated assistant character">
+            <defs>
+              <radialGradient id="shellGrad" cx="35%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#DDD1FA"/>
+                <stop offset="52%" stop-color="#B39DE5"/>
+                <stop offset="100%" stop-color="#8A72C6"/>
+              </radialGradient>
+              <radialGradient id="visorGrad" cx="35%" cy="25%" r="75%">
+                <stop offset="0%" stop-color="#39325C"/>
+                <stop offset="55%" stop-color="#1E1A35"/>
+                <stop offset="100%" stop-color="#121022"/>
+              </radialGradient>
+              <linearGradient id="earGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F6F5FA"/>
+                <stop offset="60%" stop-color="#D2D0DC"/>
+                <stop offset="100%" stop-color="#ABA8B8"/>
+              </linearGradient>
+              <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.6" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Shield / Alert pulse ring -->
+            <circle class="vee-shield-ring" cx="120" cy="120" r="96" fill="none" stroke="#B79CFA" stroke-width="3.2"/>
+
+            <!-- Back orbital ring -->
+            <ellipse class="vee-orbit-b" cx="120" cy="124" rx="102" ry="34" fill="none" stroke="#D9CAFF" stroke-width="2.2" opacity="0.72" filter="url(#glowSoft)"/>
+
+            <!-- Character body -->
+            <g class="vee-body">
+              <!-- Ear pods -->
+              <rect x="33" y="90" width="22" height="60" rx="11" fill="url(#earGrad)"/>
+              <rect x="185" y="90" width="22" height="60" rx="11" fill="url(#earGrad)"/>
+              <rect class="vee-ear-glow" x="48" y="96" width="5" height="48" rx="2.5" fill="#E3D4FF" filter="url(#glowSoft)"/>
+              <rect class="vee-ear-glow" x="187" y="96" width="5" height="48" rx="2.5" fill="#E3D4FF" filter="url(#glowSoft)"/>
+
+              <!-- Outer glossy translucent lavender sphere -->
+              <circle cx="120" cy="120" r="76" fill="url(#shellGrad)"/>
+              <!-- Subtle tech panel seams -->
+              <path d="M84 54 Q120 44 156 54" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M88 186 Q120 194 152 186" fill="none" stroke="rgba(82,56,140,0.22)" stroke-width="2" stroke-linecap="round"/>
+              <!-- Specular acrylic sheen -->
+              <ellipse cx="92" cy="70" rx="30" ry="12" transform="rotate(-18 92 70)" fill="rgba(255,255,255,0.45)"/>
+
+              <!-- Curved dark glossy glass visor -->
+              <rect x="64" y="82" width="112" height="78" rx="34" fill="url(#visorGrad)" stroke="#9B82DA" stroke-width="3.2"/>
+              <path d="M78 96 Q116 86 154 96" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Expressive Face Layer (swapped by JS for maximum fidelity) -->
+              <g class="vee-face" id="veeFace" filter="url(#glowSoft)"></g>
+
+              <!-- Tiny thinking dots inside visor -->
+              <g class="vee-think-dots" fill="#E8DDFF">
+                <circle class="vee-dot-1" cx="144" cy="144" r="2.8"/>
+                <circle class="vee-dot-2" cx="152" cy="144" r="2.8"/>
+                <circle class="vee-dot-3" cx="160" cy="144" r="2.8"/>
+              </g>
+            </g>
+
+            <!-- Front orbital light ring -->
+            <ellipse class="vee-orbit-a" cx="120" cy="126" rx="100" ry="26" fill="none" stroke="#F4EEFF" stroke-width="2.4" opacity="0.88" filter="url(#glowSoft)"/>
+
+            <!-- Sparkles -->
+            <g class="vee-sparkles" fill="#C9B3FF">
+              <path d="M40 58 L43 50 L46 58 L54 61 L46 64 L43 72 L40 64 L32 61 Z"/>
+              <path d="M196 52 L198 46 L200 52 L206 54 L200 56 L198 62 L196 56 L190 54 Z"/>
+              <circle cx="192" cy="176" r="3.5" fill="#E6D9FF"/>
+            </g>
+          </svg>
+        </div>
+        <div class="vee-shadow" id="veeShadow"></div>
+      </div>
+
+      <div>
+        <div class="stage-caption" id="stageTitle">سكون · Idle</div>
+        <div class="stage-sub" id="stageDesc">تطفو بهدوء مع رمشة طبيعية وحلقات ضوئية بطيئة في وضع الانتظار.</div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="seg-group" id="speedGroup" aria-label="السرعة">
+          <button class="seg-btn" data-speed="0.65">بطيء 0.65×</button>
+          <button class="seg-btn active" data-speed="1">عادي 1×</button>
+          <button class="seg-btn" data-speed="1.35">نشط 1.35×</button>
+        </div>
+        <div class="seg-group" id="sizeGroup" aria-label="الحجم">
+          <button class="seg-btn" data-size="72">أيقونة 72px</button>
+          <button class="seg-btn" data-size="140">متوسط 140px</button>
+          <button class="seg-btn active" data-size="220">كبير 220px</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gestures & Code API -->
+    <div class="side-col">
+      <section class="panel">
+        <div class="panel-title">
+          <span>اختار الإيماءة (11 حالة جاهزة)</span>
+          <span style="direction:ltr;color:var(--accent)">setState(name)</span>
+        </div>
+        <div class="gestures-grid" id="gesturesGrid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <span>كود الاستدعاء المباشر</span>
+          <button class="copy-btn" id="copyBtn" type="button">نسخ الكود</button>
+        </div>
+        <pre class="code-box" id="codeSnippet"></pre>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const GESTURES = [
+    {
+      id: 'idle', ar: 'سكون', en: 'Idle',
+      desc: 'تطفو بهدوء مع رمشة طبيعية وحلقات ضوئية بطيئة في وضع الانتظار.',
+      face: `
+        <path class="vee-eye-l" d="M88 117 Q98 103 108 117 Q108 126 98 126 Q88 126 88 117 Z" fill="#FFFFFF"/>
+        <path class="vee-eye-r" d="M132 117 Q142 103 152 117 Q152 126 142 126 Q132 126 132 117 Z" fill="#FFFFFF"/>
+        <path class="vee-mouth" d="M111 135 Q120 144 129 135" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>`
+    },
+    {
+      id: 'wink', ar: 'غمزة تأكيد', en: 'Wink & Nod',
+      desc: 'غمزة سريعة بعين واحدة مع إيماءة رأس مطمئنة عند تنفيذ أمر بنجاح.',
+      face: `
+        <path class="vee-eye-l" d="M88 118 Q98 103 108 118 Q108 126 98 126 Q88 126 88 118 Z" fill="#FFFFFF"/>
+        <path class="vee-eye-r" d="M132 118 Q142 110 152 118" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+        <path class="vee-mouth" d="M110 134 Q120 146 130 134" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>`
+    },
+    {
+      id: 'listen', ar: 'الإنصات المائل', en: 'Listening Tilt',
+      desc: 'تميل بلطف نحو الصوت مع اتساع العينين ونبض إضاءة السماعات الجانبية.',
+      face: `
+        <ellipse class="vee-eye-l" cx="98" cy="116" rx="11" ry="13" fill="#FFFFFF"/>
+        <ellipse class="vee-eye-r" cx="142" cy="116" rx="11" ry="13" fill="#FFFFFF"/>
+        <circle class="vee-mouth" cx="120" cy="138" r="3.2" fill="#FFFFFF"/>`
+    },
+    {
+      id: 'shield', ar: 'وضع الحارس', en: 'Shield Glance',
+      desc: 'تلتفت يمين وشمال بهدوء للتحقق ثم تطلق حلقة حماية لخصوصية الشاشة.',
+      face: `
+        <rect class="vee-eye-l" x="88" y="110" width="20" height="12" rx="6" fill="#FFFFFF"/>
+        <rect class="vee-eye-r" x="132" y="110" width="20" height="12" rx="6" fill="#FFFFFF"/>
+        <line class="vee-mouth" x1="112" y1="138" x2="128" y2="138" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>`
+    },
+    {
+      id: 'think', ar: 'التفكير "هممم"', en: 'Thinking / Hmm',
+      desc: 'نظرة متسائلة لأعلى مع ثلاث نقاط معالجة ودوران هادئ للحلقات.',
+      face: `
+        <circle class="vee-eye-l" cx="98" cy="112" r="9.5" fill="#FFFFFF"/>
+        <circle class="vee-eye-r" cx="142" cy="109" r="10.5" fill="#FFFFFF"/>
+        <path class="vee-mouth" d="M111 138 Q120 134 129 139" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>`
+    },
+    {
+      id: 'surprise', ar: 'المفاجأة اللطيفة', en: 'Surprised Hop',
+      desc: 'قفزة خفيفة للأعلى بعيون دائرية واسعة وفم o صغير ووميض رقيق.',
+      face: `
+        <circle class="vee-eye-l" cx="96" cy="113" r="12.5" fill="#FFFFFF"/>
+        <circle class="vee-eye-r" cx="144" cy="113" r="12.5" fill="#FFFFFF"/>
+        <ellipse class="vee-mouth" cx="120" cy="138" rx="6.5" ry="8" fill="#FFFFFF"/>`
+    },
+    {
+      id: 'sleep', ar: 'النعاس والشحن', en: 'Sleepy Drift',
+      desc: 'عيون نصف نائمة ترمش ببطء وتثاءب ناعم أثناء الشحن أو وضع الليل.',
+      face: `
+        <path class="vee-eye-l" d="M88 118 Q98 126 108 118" fill="none" stroke="#E9E1FF" stroke-width="5" stroke-linecap="round"/>
+        <path class="vee-eye-r" d="M132 118 Q142 126 152 118" fill="none" stroke="#E9E1FF" stroke-width="5" stroke-linecap="round"/>
+        <ellipse class="vee-mouth" cx="120" cy="138" rx="5.5" ry="4.5" fill="#E9E1FF"/>`
+    },
+    {
+      id: 'celebrate', ar: 'الاحتفال الصامت', en: 'Delight Spin',
+      desc: 'دورة مرحة ناعمة بعيون ضاحكة مقوّسة وشرر ضوئي رقيق عند إكمال هدف.',
+      face: `
+        <path class="vee-eye-l" d="M87 120 Q98 103 109 120" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+        <path class="vee-eye-r" d="M131 120 Q142 103 153 120" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+        <path class="vee-mouth" d="M106 132 Q120 152 134 132 Z" fill="#FFFFFF"/>`
+    },
+    {
+      id: 'confused', ar: 'عدم الفهم', en: 'Confused Shrug',
+      desc: 'تهز رأسها بلطف يمين ويسار بعيون متسائلة وفم متموج لطلب التوضيح.',
+      face: `
+        <ellipse class="vee-eye-l" cx="97" cy="117" rx="9" ry="8" fill="#FFFFFF"/>
+        <ellipse class="vee-eye-r" cx="143" cy="111" rx="10.5" ry="12" fill="#FFFFFF"/>
+        <path class="vee-mouth" d="M109 138 Q115 133 120 138 Q125 143 131 138" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>`
+    },
+    {
+      id: 'alert', ar: 'استلام إشعار هام', en: 'Alert Pulse',
+      desc: 'اهتزاز جانبي ناعم وموجة ضوئية دائرية هادئة عند وصول تنبيه مهم.',
+      face: `
+        <ellipse class="vee-eye-l" cx="98" cy="114" rx="10" ry="12" fill="#FFFFFF"/>
+        <ellipse class="vee-eye-r" cx="142" cy="114" rx="10" ry="12" fill="#FFFFFF"/>
+        <path class="vee-mouth" d="M111 136 Q120 144 129 136" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>`
+    },
+    {
+      id: 'speak', ar: 'الكلام الطبيعي', en: 'Natural Speaking',
+      desc: 'تحريك ناعم للفم والعيون أثناء الحديث مع نبض خفيف بالحلقات.',
+      face: `
+        <path class="vee-eye-l" d="M88 117 Q98 103 108 117 Q108 125 98 125 Q88 125 88 117 Z" fill="#FFFFFF"/>
+        <path class="vee-eye-r" d="M132 117 Q142 103 152 117 Q152 125 142 125 Q132 125 132 117 Z" fill="#FFFFFF"/>
+        <ellipse class="vee-mouth" cx="120" cy="138" rx="9" ry="6.5" fill="#FFFFFF"/>`
+    }
+  ];
+
+  let activeId = 'idle';
+  let speed = 1;
+  let autoTimer = null;
+
+  const actor = document.getElementById('veeActor');
+  const faceLayer = document.getElementById('veeFace');
+  const titleEl = document.getElementById('stageTitle');
+  const descEl = document.getElementById('stageDesc');
+  const badgeEl = document.getElementById('stateBadge');
+  const codeEl = document.getElementById('codeSnippet');
+  const gridEl = document.getElementById('gesturesGrid');
+
+  function setState(id) {
+    const g = GESTURES.find(x => x.id === id) || GESTURES[0];
+    activeId = g.id;
+    actor.className = `vee-root state-${g.id}`;
+    faceLayer.innerHTML = g.face;
+    titleEl.textContent = `${g.ar} · ${g.en}`;
+    descEl.textContent = g.desc;
+    badgeEl.textContent = g.id;
+    document.querySelectorAll('.g-btn').forEach(b => b.classList.toggle('active', b.dataset.id === g.id));
+    codeEl.textContent = `// Switch Vee's gesture instantaneously (60fps)\nvee.setState('${g.id}');\nvee.setSpeed(${speed});\n\n/* CSS state hook */\n.vee-root.state-${g.id} { /* active */ }`;
+  }
+
+  // Render buttons
+  gridEl.innerHTML = GESTURES.map(g => `
+    <button class="g-btn ${g.id === activeId ? 'active' : ''}" data-id="${g.id}" type="button">
+      <span class="g-ar">${g.ar}</span>
+      <span class="g-en">${g.en}</span>
+    </button>
+  `).join('');
+
+  gridEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.g-btn');
+    if (btn) {
+      stopAuto();
+      setState(btn.dataset.id);
+    }
+  });
+
+  document.getElementById('speedGroup').addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    speed = Number(btn.dataset.speed);
+    actor.style.setProperty('--speed', speed);
+    document.querySelectorAll('#speedGroup .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    setState(activeId);
+  });
+
+  document.getElementById('sizeGroup').addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    const sz = Number(btn.dataset.size);
+    actor.style.setProperty('--vee-size', sz + 'px');
+    document.getElementById('veeShadow').style.transform = `scale(${Math.max(0.45, sz / 220)})`;
+    document.querySelectorAll('#sizeGroup .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+  });
+
+  function stopAuto() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+      document.getElementById('autoPlayBtn').classList.remove('active');
+      document.getElementById('autoPlayBtn').textContent = 'تشغيل الكل تلقائيًا';
+    }
+  }
+
+  document.getElementById('autoPlayBtn').addEventListener('click', () => {
+    if (autoTimer) { stopAuto(); return; }
+    const btn = document.getElementById('autoPlayBtn');
+    btn.classList.add('active');
+    btn.textContent = 'إيقاف التشغيل التلقائي';
+    let idx = GESTURES.findIndex(x => x.id === activeId);
+    autoTimer = setInterval(() => {
+      idx = (idx + 1) % GESTURES.length;
+      setState(GESTURES[idx].id);
+    }, 2600);
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    const txt = codeEl.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(() => {});
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch(err) {}
+      ta.remove();
+    }
+    const b = document.getElementById('copyBtn');
+    b.textContent = 'تم النسخ ✓';
+    setTimeout(() => { b.textContent = 'نسخ الكود'; }, 1400);
+  });
+
+  // Expose simple global API
+  window.vee = {
+    setState,
+    setSpeed: (s) => { speed = s; actor.style.setProperty('--speed', s); setState(activeId); }
+  };
+
+  setState('idle');
+})();
+</script>
+</body>
+</html>

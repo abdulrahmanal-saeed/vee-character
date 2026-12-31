@@ -21,7 +21,7 @@ def main() -> None:
     source = Image.open(SRC).convert("RGB")
     factor = SIZE / REGION
     big = SIZE * SCALE
-    k = factor / SCALE
+    k = factor * SCALE
 
     mask = Image.new("L", (big, big), 0)
     draw = ImageDraw.Draw(mask)

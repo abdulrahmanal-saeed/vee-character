@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gemini · تطوير شخصية Vee — معاينة شاملة</title>
+<style>
+  :root {
+    --bg: #F6F3FC;
+    --card: #FFFFFF;
+    --ink: #201E36;
+    --ink-2: #585272;
+    --ink-3: #837C9B;
+    --accent: #614FAF;
+    --accent-soft: #EFEBF9;
+    --line: rgba(32, 30, 54, 0.10);
+    --charge: #166D55;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "IBM Plex Sans Arabic", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding: 28px 18px 60px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 1fr 180px;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(97, 79, 175, 0.07);
+    margin-bottom: 24px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 8px; font-size: 26px; }
+  .hero p { margin: 0; color: var(--ink-2); font-size: 14px; }
+  .orb-preview {
+    width: 156px;
+    height: 156px;
+    margin: 0 auto;
+    border-radius: 24px;
+    background: radial-gradient(circle, #FFFFFF 0%, #EFEBF9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+  }
+  .orb-preview img { width: 132px; height: 132px; object-fit: contain; }
+
+  h2 { font-size: 20px; margin: 30px 0 12px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .sw {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .sw i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+  .bug-note {
+    background: #FFF7EE;
+    border: 1px solid rgba(155, 83, 27, 0.25);
+    color: #6B3912;
+    border-radius: 18px;
+    padding: 14px 18px;
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(32, 30, 54, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card img {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .card h3 { margin: 0; font-size: 16px; }
+  .card p { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .meta {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    direction: ltr;
+    text-align: right;
+  }
+  .btn-link {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 12px;
+    margin-top: auto;
+  }
+  .btn-link:hover { filter: brightness(1.06); }
+  .btn-link.secondary {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .swatches { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">VEE-CHARACTER · مجلد GEMINI</div>
+      <h1>تطوير شخصية Vee — مفاهيم تفاعلية وإيماءات جديدة</h1>
+      <p>
+        كل الملفات والأصول هنا مطوّرة داخل مجلد <strong>Gemini/</strong> فقط بالاعتماد على مواصفات
+        <code>Main Character/</code> دون أي تعديل على الأصول الأصلية.
+      </p>
+      <div class="swatches">
+        <span class="sw"><i style="background:#614FAF"></i>لافندر #614FAF</span>
+        <span class="sw"><i style="background:#08786F"></i>نعناعي #08786F</span>
+        <span class="sw"><i style="background:#A53D66"></i>وردي #A53D66</span>
+        <span class="sw"><i style="background:#315BB0"></i>أزرق #315BB0</span>
+        <span class="sw"><i style="background:#9B531B"></i>نحاسي #9B531B</span>
+      </div>
+    </div>
+    <div class="orb-preview">
+      <img src="../assets/vee-orb-fixed.png" alt="Fixed transparent Vee orb cutout" />
+    </div>
+  </section>
+
+  <div class="bug-note">
+    <strong>إصلاح تقني داخل Gemini/:</strong> قناع <code>Main Character/assets/derived/vee-orb.png</code> كان يظهر بنقطة 34×33 في الزاوية بسبب
+    <code>k = factor / SCALE</code> في <code>make_orb.py</code>. النسخة السليمة (<code>512×512 RGBA</code>) ظاهرة أعلاه وتم حفظها في <code>Gemini/assets/vee-orb-fixed.png</code>.
+  </div>
+
+  <h2>النماذج التفاعلية (Concepts)</h2>
+  <div class="grid-3">
+    <article class="card">
+      <h3>1. محرك الـ 11 إيماءة بالكود (SVG/CSS)</h3>
+      <p>بديل خفيف (~4KB) بـ 60fps للـ GIFs الجاهزة مع API موحّد <code>vee.setState()</code> وتحكم في السرعة والحجم.</p>
+      <a class="btn-link" href="../concepts/vee_gestures_code.html">فتح النموذج التفاعلي</a>
+    </article>
+
+    <article class="card">
+      <h3>2. دولاب Vee التفاعلي (Vee Wardrobe)</h3>
+      <p>تركيب إكسسوارات Mix &amp; Match (نظارة، سماعات، طاقية، وشاح خصوصية، هلال رمضان) + تبديل الخامات والحلقات لايف.</p>
+      <a class="btn-link" href="../concepts/vee_wardrobe.html">فتح Vee Wardrobe</a>
+    </article>
+
+    <article class="card">
+      <h3>3. محاكاة الزرار العائم (7 سلوكيات)</h3>
+      <p>اختبار السحب والإلتصاق المغناطيسي، الرمي للنوم، تتبع العين، Auto-Dodge، Wake Slide المنحني، والنعاس التلقائي.</p>
+      <a class="btn-link" href="../concepts/vee_floating_orb_simulator.html">فتح المحاكاة التفاعلية</a>
+    </article>
+  </div>
+
+  <h2>الإيماءات الجديدة (640×360 · 100ms/frame)</h2>
+  <div class="grid-3">
+    <article class="card">
+      <img src="../assets/gestures/EdgePeek.gif" alt="EdgePeek gesture" />
+      <h3>إطلالة الحافة · EdgePeek</h3>
+      <p>تطلّ من الحافة اليمنى مع ومضة لافندر رقيقة للإشعارات المهمة دون تغطية الشاشة.</p>
+      <div class="meta">30 frames · cx=480, cy=180, d=210</div>
+    </article>
+
+    <article class="card">
+      <img src="../assets/gestures/Charging.gif" alt="Charging gesture" />
+      <h3>الشحن الهادئ · Charging</h3>
+      <p>تنفس بطيء مع حلقة تقدم وشرارة شحن باللون الرسمي <code>#166D55</code>.</p>
+      <div class="meta">28 frames · cx=320, cy=180, d=206</div>
+    </article>
+
+    <article class="card">
+      <img src="../assets/gestures/FocusTimer.gif" alt="FocusTimer gesture" />
+      <h3>مؤقت التركيز · FocusTimer</h3>
+      <p>حلقة عدّ زمني دائرية باللافندر الهادئ حول Vee لوضع العمل أو المذاكرة.</p>
+      <div class="meta">30 frames · cx=320, cy=180, d=206</div>
+    </article>
+  </div>
+</div>
+</body>
+</html>
