@@ -5,7 +5,7 @@
 | الفولدر | المحتوى |
 |---|---|
 | [Main Character](Main%20Character/README.md) | كل حاجة خاصة بشخصية **Vee**: الأصل الثابت، قناع الكرة العايمة، ١٠ إيماءات متحركة، المواصفات، وأداة توليد القناع |
-| `Claude Duet` | فولدر جاهز — لسه فاضي |
+| [Claude Duet](Claude%20Duet/README.md) | تطوير Claude: ريج فيكتور بطبقات، ١٥ إيماءة GIF جديدة، [دولاب Vee](Claude%20Duet/wardrobe/index.html) بـ٢١ قطعة و٤ ألوان للودان، [مختبر سلوكيات](Claude%20Duet/behaviors/index.html) + [معاينة](Claude%20Duet/preview/index.html) |
 | `Chatgpt Dot` | فولدر جاهز — لسه فاضي |
 | `Instinct` | فولدر جاهز — لسه فاضي |
 | `Open Code` | فولدر جاهز — لسه فاضي |
@@ -17,6 +17,7 @@
 - **صفحة الريبو:** <https://abdulrahmanal-saeed.github.io/vee-character/>
 - **معاينة Vee مباشرة:** <https://abdulrahmanal-saeed.github.io/vee-character/Main%20Character/>
 - **معاينة تطوير Gemini:** <https://abdulrahmanal-saeed.github.io/vee-character/Gemini/preview/>
+- **معاينة تطوير Claude Duet:** <https://abdulrahmanal-saeed.github.io/vee-character/Claude%20Duet/preview/> · [الدولاب](https://abdulrahmanal-saeed.github.io/vee-character/Claude%20Duet/wardrobe/) · [مختبر السلوكيات](https://abdulrahmanal-saeed.github.io/vee-character/Claude%20Duet/behaviors/)
 
 ## اللي جوه `Main Character`
 
