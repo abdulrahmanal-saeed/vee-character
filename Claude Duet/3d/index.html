@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vee 3D — Claude Duet</title>
+<style>
+  :root { --ink:#241a4d; --muted:#5d5480; --accent:#614FAF; --line:rgba(97,79,175,.16); }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif; color:var(--ink);
+    background:linear-gradient(180deg,#fffdf9,#f4efff 70%,#eee7ff); min-height:100vh; }
+  .wrap { max-width:1240px; margin:0 auto; padding:22px 16px 60px; }
+  .eyebrow { color:var(--accent); font-weight:700; font-size:13px; margin:0; }
+  h1 { font-size:clamp(28px,4.4vw,46px); margin:4px 0 6px; }
+  .lead { color:var(--muted); line-height:1.8; margin:0 0 14px; max-width:90ch; }
+  .studio { display:grid; grid-template-columns:minmax(300px,1.25fr) 1fr; gap:18px; }
+  @media (max-width:900px) { .studio { grid-template-columns:1fr; } }
+  .stage { position:relative; aspect-ratio:1/1; border-radius:26px; overflow:hidden;
+    background:radial-gradient(circle at 50% 38%, #ffffff 0%, #f1ecff 55%, #e2d9fb 100%); box-shadow:0 20px 50px rgba(64,46,140,.12); }
+  .stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; }
+  #fx { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  #loading { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:15px; }
+  .panel { background:rgba(255,255,255,.85); border:1px solid #fff; border-radius:22px; padding:14px 16px; box-shadow:0 10px 26px rgba(64,46,140,.07); }
+  .panel h3 { margin:12px 0 6px; font-size:14px; color:var(--muted); }
+  .panel h3:first-child { margin-top:0; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; }
+  button.chip { font:inherit; font-size:13px; font-weight:600; cursor:pointer; border:1px solid var(--line); background:#fff; padding:6px 11px; border-radius:999px; color:var(--ink); }
+  button.chip[aria-pressed="true"], button.chip.primary { background:var(--accent); color:#fff; border-color:transparent; }
+  .sw { width:28px; height:28px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px var(--line); cursor:pointer; padding:0; }
+  .sw[aria-pressed="true"] { box-shadow:0 0 0 3px var(--ink); }
+  .note { font-size:13px; color:var(--muted); line-height:1.7; margin:10px 0 0; }
+  footer { margin-top:26px; color:var(--muted); font-size:13px; line-height:1.8; }
+  a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Claude Duet · Vee 3D</p>
+  <h1>Vee بالـ3D</h1>
+  <p class="lead">Vee كموديل 3D حقيقي (<a href="vee.glb" download>vee.glb</a>): قشرة لافندر لامعة، شاشة داكنة وشها شغال لايف، ودان فضي ساتان، وحلقتين مداريتين. لفّها بالماوس أو بصباعك، غيّر تعبيرها، شغّل حركة، لبّسها من الدولاب، ونزّل الموديل باللبس اللي اخترته.</p>
+
+  <div class="studio">
+    <div class="stage" id="stage"><div id="loading">بيحمّل Vee…</div><svg id="fx"></svg></div>
+    <div class="panel">
+      <h3>التعبير</h3><div class="row" id="exprs"></div>
+      <h3>الحركات (نفس توقيت الـGIF: ٣ ثواني)</h3><div class="row" id="gests"></div>
+      <h3>الدولاب (حاجة واحدة في كل مكان)</h3><div class="row" id="accs"></div>
+      <h3>لون الودان</h3><div class="row" id="ears"></div>
+      <h3>لون القشرة</h3><div class="row" id="themes"></div>
+      <h3>الكاميرا والموديل</h3>
+      <div class="row">
+        <button class="chip" id="btnRotate" aria-pressed="false">لف تلقائي</button>
+        <button class="chip" id="btnFront">رجّعها قدامي</button>
+        <button class="chip" id="btnFollow" aria-pressed="true">تبص على الماوس</button>
+        <button class="chip primary" id="btnExport">نزّل الموديل باللبس ده (.glb)</button>
+      </div>
+      <p class="note" id="info">اسحب عشان تلف حوالين Vee، والعجلة للتقريب.</p>
+    </div>
+  </div>
+
+  <footer>
+    الموديل اتعمل بالكود من <code>tools/build_glb.py</code> بنفس مقاسات <code>Main Character</code> (القشرة، الشاشة، الودان، الحلقة)، والوش بيترسم كل لحظة من <code>rig/vee-rig.js</code>.
+    <br><a href="../preview/index.html">المعاينة</a> · <a href="../wardrobe/index.html">الدولاب</a> · <a href="../behaviors/index.html">مختبر السلوكيات</a> · <a href="README.md">دليل الـ3D</a>
+  </footer>
+</div>
+
+<script src="../rig/vee-rig.js"></script>
+<script src="vee-glb.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const V = window.VeeRig;
+const stage = document.getElementById('stage'), fxSvg = document.getElementById('fx');
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- renderer, camera, light
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+camera.position.set(0, 0.35, 6.4);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 3.5; controls.maxDistance = 11; controls.target.set(0, -0.05, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb9aee0, 0.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-2.5, 4, 3); scene.add(key);
+function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+// ---------------------------------------------------------------- state
+const S = { accent: V.SPEC.accent, ear: 'silver', expr: 'Idle', gesture: null, gStart: 0, worn: {}, follow: true, lookX: 0, lookY: 0, tx: 0, ty: 0 };
+let M = null; // model parts
+
+// ---------------------------------------------------------------- load vee.glb (embedded copy, so it also opens from disk)
+const b64 = window.VEE_GLB_B64;
+const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+new GLTFLoader().parse(bytes.buffer, '', gltf => {
+  const root = gltf.scene; scene.add(root);
+  const get = n => root.getObjectByName(n);
+  M = { root, body: get('body'), head: get('head'), shell: get('shell'), screen: get('screen'), earL: get('ear_L'), earR: get('ear_R'),
+    rings: [get('ring_1'), get('ring_2')], spins: [get('ring_1_spin'), get('ring_2_spin')], tubes: [get('ring_1_tube'), get('ring_2_tube')], slot: get('shell_slot') };
+  M.ringQ = M.rings.map(r => r.quaternion.clone()); M.spinQ = M.spins.map(s => s.rotation.y);
+  // live face: a canvas the rig draws on
+  M.canvas = document.createElement('canvas'); M.canvas.width = 1024; M.canvas.height = 756;
+  M.ctx = M.canvas.getContext('2d');
+  M.faceTex = new THREE.CanvasTexture(M.canvas); M.faceTex.flipY = false; M.faceTex.colorSpace = THREE.SRGBColorSpace; M.faceTex.anisotropy = 4;
+  M.screen.material.map = M.faceTex; M.screen.material.toneMapped = false; M.screen.material.needsUpdate = true;
+  for (const t of M.tubes) { t.material = t.material.clone(); t.material.toneMapped = false; }
+  M.tubes[1].material = M.tubes[0].material;
+  // ear materials (the same four as KHR_materials_variants in vee.glb)
+  M.earMats = {
+    silver: new THREE.MeshPhysicalMaterial({ color: 0xD9D9E2, metalness: 1, roughness: 0.28 }),
+    gold: new THREE.MeshPhysicalMaterial({ color: 0xC9A453, metalness: 1, roughness: 0.55 }),
+    copper: new THREE.MeshPhysicalMaterial({ color: 0xC0703F, metalness: 1, roughness: 0.35 }),
+    ice: new THREE.MeshPhysicalMaterial({ color: 0xDFF3FF, metalness: 0, roughness: 0.05, transmission: 0.85, thickness: 0.3, ior: 1.45, transparent: true })
+  };
+  buildWardrobe();
+  setAccent(S.accent); setEar(S.ear);
+  $('loading').remove();
+}, err => { $('loading').textContent = 'مقدرتش أحمّل الموديل: ' + err; });
+
+// ---------------------------------------------------------------- face texture from the rig
+let faceBusy = false, faceKey = '';
+function drawFace(p) {
+  if (!M || faceBusy) return;
+  const fp = Object.assign({}, p, { x: 0, y: 0, tilt: 0, sx: 1, sy: 1, lookX: 0, lookY: 0, spin: null, accent: S.accent });
+  fp.acc = Object.values(S.worn).concat(p.acc || []).filter(a => V.ACCESSORIES[a] && V.ACCESSORIES[a].slot === 'face');
+  const svg = V.render(fp, { id: 'tex', layers: ['screen', 'face', 'acc'], viewBox: '271 331 458 338', width: 1024, height: 756 });
+  if (svg === faceKey) return; faceKey = svg;
+  faceBusy = true;
+  const img = new Image();
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); // same-origin blob keeps the canvas usable by WebGL
+  img.onload = () => { M.ctx.clearRect(0, 0, 1024, 756); M.ctx.drawImage(img, 0, 0, 1024, 756); M.faceTex.needsUpdate = true; URL.revokeObjectURL(url); faceBusy = false; };
+  img.onerror = () => { URL.revokeObjectURL(url); faceBusy = false; };
+  img.src = url;
+}
+
+// ---------------------------------------------------------------- 3D wardrobe
+function stripes(a, b, n, vertical) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? b : a; if (vertical) g.fillRect(i * 256 / n, 0, 256 / n + 1, 256); else g.fillRect(0, i * 256 / n, 256, 256 / n + 1); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+function knit(base, line) { // little V stitches: a soft wool look against the glass shine
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, 128, 128); g.strokeStyle = line; g.lineWidth = 5; g.lineCap = 'round';
+  for (let y = 0; y < 128; y += 16) for (let x = 0; x < 128; x += 16) { g.beginPath(); g.moveTo(x + 2, y + 2); g.lineTo(x + 8, y + 13); g.lineTo(x + 14, y + 2); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 4); return t;
+}
+const W3 = {};
+function buildWardrobe() {
+  const mat = o => new THREE.MeshStandardMaterial(o);
+  const add = (id, slot, title, obj, parent) => { obj.visible = false; obj.name = 'acc_' + id; (parent || M.head).add(obj); W3[id] = { slot, title, obj }; };
+  { // beanie
+    const g = new THREE.Group(), m = mat({ map: knit('#E9A23B', '#C9822A'), roughness: 0.95 });
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(1.045, 48, 24, 0, Math.PI * 2, 0, 0.93), m));
+    const band = new THREE.Mesh(new THREE.TorusGeometry(1.045 * Math.sin(0.93), 0.085, 16, 64), mat({ map: knit('#C9822A', '#A86A1E'), roughness: 1 }));
+    band.rotation.x = Math.PI / 2; band.position.y = 1.045 * Math.cos(0.93); g.add(band);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), mat({ color: 0xFFF7EA, roughness: 1 })); pom.position.y = 1.1; g.add(pom);
+    add('beanie', 'head', 'طاقية صوف', g);
+  }
+  { // party hat
+    const g = new THREE.Group();
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.75, 40), mat({ map: stripes('#FFB84D', '#8C7BD6', 8, false), roughness: 0.6 }));
+    cone.position.y = 0.375; g.add(cone);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 12), mat({ color: 0xFF6FA8, roughness: 0.8 })); pom.position.y = 0.78; g.add(pom);
+    g.position.set(0.12, 0.92, 0.05); g.rotation.z = -0.22; add('partyhat', 'head', 'قبعة الحفلة', g);
+  }
+  { // Eid crown
+    const g = new THREE.Group(), gold = mat({ color: 0xF2C14E, metalness: 1, roughness: 0.3 });
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.47, 0.2, 48, 1, true), gold); ring.material.side = THREE.DoubleSide; g.add(ring);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; const s = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.22, 12), gold); s.position.set(0.43 * Math.cos(a), 0.2, 0.43 * Math.sin(a)); g.add(s);
+      const gem = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), mat({ color: i % 2 ? 0xFF6FA8 : 0x7CC6FE, roughness: 0.1 })); gem.position.set(0.455 * Math.cos(a), 0, 0.455 * Math.sin(a)); g.add(gem); }
+    g.position.y = 0.92; g.rotation.z = -0.1; add('crown', 'head', 'تاج العيد', g);
+  }
+  { // night cap
+    const g = new THREE.Group(), blue = mat({ color: 0x4C3F8F, roughness: 0.9 });
+    const geo = new THREE.ConeGeometry(0.62, 1.05, 48); geo.translate(0, 0.525, 0);
+    const cone = new THREE.Mesh(geo, blue); cone.rotation.z = -0.75; g.add(cone);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.09, 16, 64), mat({ color: 0xE7E1FA, roughness: 1 })); band.rotation.x = Math.PI / 2; g.add(band);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 14), mat({ color: 0xE7E1FA, roughness: 1 })); pom.position.set(1.05 * Math.sin(0.75), 1.05 * Math.cos(0.75), 0); g.add(pom);
+    g.position.y = 0.77; add('nightcap', 'head', 'طاقية النوم', g);
+  }
+  { // music headphones (pulse with the beat)
+    const g = new THREE.Group(), dark = mat({ color: 0x2b2840, roughness: 0.35, metalness: 0.3 });
+    const band = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.06, 16, 64, Math.PI), dark); g.add(band);
+    g.userData.cups = [];
+    for (const s of [-1, 1]) { const cup = new THREE.Group();
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.2, 40), dark); c.rotation.z = Math.PI / 2; cup.add(c);
+      const glow = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.025, 10, 48), new THREE.MeshBasicMaterial({ color: 0xB9AEE8, toneMapped: false })); glow.rotation.y = Math.PI / 2; glow.position.x = s * 0.105; cup.add(glow);
+      cup.position.x = s * 1.07; g.add(cup); g.userData.cups.push(cup); }
+    add('headphones', 'ears', 'سماعة مزيكا', g);
+  }
+  { // earmuffs
+    const g = new THREE.Group(), fluff = mat({ color: 0xFFF4F8, roughness: 1 });
+    const band = new THREE.Mesh(new THREE.TorusGeometry(1.08, 0.05, 12, 64, Math.PI), mat({ color: 0xF28AB2, roughness: 0.7 })); g.add(band);
+    for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.33, 32, 20), fluff); m.scale.set(0.6, 1, 0.95); m.position.x = s * 1.06; g.add(m); }
+    add('earmuffs', 'ears', 'غطا ودان', g);
+  }
+  { // scarf
+    const g = new THREE.Group(), m = mat({ map: stripes('#D9534F', '#F7E3C4', 14, true), roughness: 0.9 });
+    m.map.repeat.set(1, 1);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.12, 20, 72), m); ring.rotation.x = Math.PI / 2; g.add(ring);
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.58, 0.06), mat({ color: 0xC64541, roughness: 0.9 })); tail.position.set(0.38, -0.32, 0.8); tail.rotation.set(-0.35, 0, 0.18); g.add(tail);
+    g.position.y = -0.55; add('scarf', 'body', 'كوفية', g);
+  }
+  // face items are drawn on the live screen (glasses, clear sunglasses, privacy visor)
+  for (const id of ['glasses', 'sunglasses', 'visor']) W3[id] = { slot: 'face', title: V.ACCESSORIES[id].title_ar, obj: null };
+  drawAccButtons();
+}
+function wear(id) {
+  const it = W3[id], cur = S.worn[it.slot];
+  for (const [k, w] of Object.entries(W3)) if (w.slot === it.slot && w.obj) w.obj.visible = false;
+  S.worn[it.slot] = cur === id ? null : id;
+  if (S.worn[it.slot] && it.obj) it.obj.visible = true;
+  document.querySelectorAll('#accs button').forEach(b => b.setAttribute('aria-pressed', Object.values(S.worn).includes(b.dataset.id)));
+  $('info').textContent = (S.worn[it.slot] ? 'Vee لبست: ' : 'اتقلعت: ') + it.title;
+  S.hop = performance.now();
+}
+
+// ---------------------------------------------------------------- UI
+function chips(el, items, fn) {
+  const box = $(el); box.innerHTML = '';
+  items.forEach(([id, label]) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = label; b.dataset.id = id; b.setAttribute('aria-pressed', 'false'); b.onclick = () => fn(id, b); box.appendChild(b); });
+}
+chips('exprs', Object.entries(V.EXPRESSIONS).map(([k, e]) => [k, e.title_ar]), id => { S.expr = id; S.gesture = null; mark('exprs', id); mark('gests', null); });
+mark('exprs', 'Idle');
+chips('gests', Object.entries(V.GESTURES).map(([k, g]) => [k, g.title_ar]), id => { S.gesture = id; S.gStart = performance.now(); mark('gests', id); $('info').textContent = V.GESTURES[id].desc_ar; });
+function drawAccButtons() { chips('accs', Object.entries(W3).map(([k, w]) => [k, w.title]), id => wear(id)); }
+function mark(el, id) { document.querySelectorAll('#' + el + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id)); }
+const EAR_AR = { silver: 'فضي ساتان', gold: 'ذهبي مطفي', copper: 'نحاسي دافي', ice: 'زجاج ثلجي' };
+chips('ears', Object.entries(EAR_AR), id => setEar(id)); mark('ears', 'silver');
+function setEar(id) { S.ear = id; mark('ears', id); if (M) { M.earL.material = M.earMats[id]; M.earR.material = M.earMats[id]; } }
+Object.entries(V.SPEC.themes).forEach(([k, hex]) => {
+  const b = document.createElement('button'); b.className = 'sw'; b.style.background = hex; b.dataset.hex = hex; b.title = k;
+  b.onclick = () => setAccent(hex); $('themes').appendChild(b);
+});
+function setAccent(hex) {
+  S.accent = hex; document.documentElement.style.setProperty('--accent', hex);
+  document.querySelectorAll('#themes .sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.hex === hex));
+  if (M) { M.shell.material.color.set(V.mix(hex, '#ffffff', 0.55)); M.slot.material.color.set(V.mix(hex, '#ffffff', 0.75)); faceKey = ''; }
+}
+$('btnRotate').onclick = function () { controls.autoRotate = !controls.autoRotate; this.setAttribute('aria-pressed', controls.autoRotate); };
+$('btnFront').onclick = () => { camera.position.set(0, 0.35, 6.4); controls.target.set(0, -0.05, 0); controls.update(); };
+$('btnFollow').onclick = function () { S.follow = !S.follow; this.setAttribute('aria-pressed', S.follow); };
+stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); S.tx = ((e.clientX - r.left) / r.width - 0.5) * 2; S.ty = ((e.clientY - r.top) / r.height - 0.5) * 2; });
+stage.addEventListener('pointerleave', () => { S.tx = 0; S.ty = 0; });
+$('btnExport').onclick = () => {
+  if (!M) return;
+  new GLTFExporter().parse(M.root, res => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([res], { type: 'model/gltf-binary' }));
+    a.download = 'vee-' + (Object.values(S.worn).filter(Boolean).join('-') || 'base') + '.glb'; a.click();
+    $('info').textContent = 'نزل الموديل باللبس والوش اللي على الشاشة دلوقتي.';
+  }, err => { $('info').textContent = 'التصدير فشل: ' + err; }, { binary: true });
+};
+
+// ---------------------------------------------------------------- particles overlay (zzz, hearts, notes, stars…) from the rig
+const tmpV = new THREE.Vector3();
+function overlay(p) {
+  const r = stage.getBoundingClientRect();
+  tmpV.set(0, 0, 0); M.root.localToWorld(tmpV); tmpV.project(camera);
+  const cx = (tmpV.x + 1) / 2 * r.width, cy = (1 - tmpV.y) / 2 * r.height;
+  const dist = camera.position.distanceTo(controls.target);
+  const rpx = r.height / 2 / (dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  const s = 300 / rpx;
+  const vb = `${500 - cx * s} ${500 - cy * s} ${r.width * s} ${r.height * s}`;
+  const svg = V.render(Object.assign({}, p, { accent: S.accent }), { id: 'ov', layers: ['fx'], viewBox: vb });
+  fxSvg.setAttribute('viewBox', vb); fxSvg.innerHTML = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+}
+
+// ---------------------------------------------------------------- frame
+const Z = new THREE.Vector3(0, 0, 1), qz = new THREE.Quaternion();
+let lastFace = 0, lastFx = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  controls.update();
+  if (M) {
+    const sec = now / 1000;
+    let p;
+    if (S.gesture) {
+      const t = (now - S.gStart) / 3000;
+      if (t >= 1) { S.gesture = null; mark('gests', null); p = V.idleAt(sec); }
+      else p = V.GESTURES[S.gesture].at(t);
+    } else {
+      const base = V.EXPRESSIONS[S.expr].pose;
+      p = Object.assign(V.idleAt(sec), base, { fx: Object.assign({}, base.fx || {}) });
+      if (p.fx.zzz != null) p.fx.zzz = (sec / 3) % 1;
+      if (p.fx.battery != null) { p.fx.battery = (sec / 6) % 1; p.fx.batteryPulse = sec; }
+      if (p.fx.waves != null) p.fx.wavesPhase = sec;
+    }
+    p = V.pose(p);
+    const hop = S.hop ? Math.max(0, 1 - (now - S.hop) / 600) : 0;
+    if (hop > 0) { p.y -= Math.sin(hop * Math.PI) * 35; if (!S.gesture && S.expr === 'Idle') { p.eye = 'happy'; p.mouth = 'grin'; } }
+    // eyes follow the pointer when nothing else moves the head
+    S.lookX += ((S.follow ? S.tx : 0) - S.lookX) * 0.08; S.lookY += ((S.follow ? S.ty : 0) - S.lookY) * 0.08;
+    const lx = p.lookX + (S.gesture ? 0 : S.lookX * 0.6), ly = p.lookY + (S.gesture ? 0 : S.lookY * 0.4);
+    // body: bob, tilt, squash (rig units: 300 = shell radius)
+    M.body.position.set(p.x / 300, -p.y / 300, 0);
+    M.body.rotation.z = -THREE.MathUtils.degToRad(p.tilt);
+    M.body.scale.set(p.sx, p.sy, p.sx);
+    // head: look and spin
+    M.head.rotation.y = p.spin != null ? p.spin * Math.PI * 2 : lx * 0.5;
+    M.head.rotation.x = ly * 0.35;
+    // rings: tilt, size, glow, colour, the light dot
+    M.rings.forEach((r, i) => { r.quaternion.copy(qz.setFromAxisAngle(Z, -THREE.MathUtils.degToRad(p.ringTilt)).multiply(M.ringQ[i])); r.scale.setScalar(p.ringScale); });
+    M.spins.forEach((s, i) => { s.rotation.y = M.spinQ[i] - p.ringPhase * Math.PI * 2; });
+    const rc = p.ringColor || V.mix(S.accent, '#ffffff', 0.78);
+    M.tubes[0].material.color.set(rc); M.tubes[0].material.opacity = Math.min(1, 0.45 + 0.45 * p.ringGlow);
+    // wardrobe pieces a gesture or expression asks for (e.g. glasses while searching, nightcap when sleepy)
+    const want = new Set((p.acc || []).filter(a => W3[a] && W3[a].obj));
+    for (const [k, w] of Object.entries(W3)) if (w.obj) w.obj.visible = S.worn[w.slot] === k || want.has(k);
+    if (W3.headphones && W3.headphones.obj.visible) { const b = 1 + 0.08 * (p.beat || Math.pow(Math.abs(Math.cos(sec * Math.PI * 1.7)), 8)); W3.headphones.obj.userData.cups.forEach(c => c.scale.setScalar(b)); }
+    if (now - lastFace > 60) { lastFace = now; drawFace(p); }
+    if (now - lastFx > 50) { lastFx = now; overlay(p); }
+  }
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

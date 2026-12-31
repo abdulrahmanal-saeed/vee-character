@@ -8,6 +8,12 @@
 
 ![Vee: الوش من الكود فوق الريندر الأصلي](concepts/01-screen-face-on-original.png)
 
+## جديد: Vee بالـ3D — [`3d/index.html`](3d/index.html)
+
+موديل 3D حقيقي (`3d/vee.glb`) بنفس التصميم: قشرة لافندر لامعة، شاشة وشها شغال لايف (١٢ تعبير، رمش، و١٥ حركة)، ودان بـ٤ ألوان، وحلقتين مداريتين. والصفحة فيها لف بالماوس، ودولاب 3D (طاقية صوف، قبعة حفلة، تاج، طاقية نوم، سماعة، غطا ودان، كوفية + النضارات على الشاشة)، وزرار تنزّل بيه الموديل باللبس. التفاصيل في [`3d/README.md`](3d/README.md).
+
+[![Vee 3D](3d/preview.png)](3d/index.html)
+
 ## جديد: كيت Rive — [`rive/`](rive/README.md)
 
 Vee جاهزة للاستيراد في Rive: ١٠ ملفات SVG بطبقات بأسماء واضحة (الجسم، الشاشة، ٨ عيون، ٨ أفواه، ٤ ألوان للودان، الدولاب لكل مكان، والمؤثرات)، وقيم كل حركة من الـ١٥ فريم بفريم، ومواصفات الـState Machine كاملة، ودليل بالعربي خطوة بخطوة لحد ما تطلّع ملف `vee.riv`.
@@ -241,11 +247,13 @@ Claude Duet/
   wardrobe/index.html             دولاب Vee التفاعلي
   behaviors/index.html            مختبر السلوكيات (الميل، الصوت، الهزّة، الحدف، الطقس، الدوستين)
   rive/                           كيت Rive: svg/ بطبقات، animations/ قيم الحركات، state-machine.json، ودليل
+  3d/                             vee.glb، صفحة Three.js، textures، ودليل
   wardrobe/wardrobe.js            رسم الدولاب، أماكن القطع، والأطقم الجاهزة
   wardrobe/item-boxes.js          مقاسات القطع (بيتولّد من tools/render.js)
   tools/render.js                 يولّد الـGIF والصور من الريج
   tools/size_audit.py             يولّد مراجعة المقاس
   tools/rive_kit.js               يولّد كيت Rive من الريج
+  tools/textures_3d.js · build_glb.py · preview_3d.py   يولّدوا الـ3D
 ```
 
 ## إزاي تعاين الشغل
