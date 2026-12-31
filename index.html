@@ -5,168 +5,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vee — Character Design</title>
 <style>
-  :root {
-    --ink: #241a4d;
-    --muted: #5d5480;
-    --accent: #614FAF;
-    --accent-soft: #ede8ff;
-    --paper: #fff9f2;
-    --line: rgba(97, 79, 175, .16);
-  }
-  * { box-sizing: border-box; }
+  :root { --ink:#241a4d; --muted:#5d5480; --accent:#614FAF; --soft:#ede8ff; --line:rgba(97,79,175,.16); }
+  * { box-sizing:border-box; }
   body {
-    margin: 0;
-    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
-    color: var(--ink);
-    background: radial-gradient(1100px 600px at 85% -10%, #e9e2ff 0%, transparent 60%),
-                radial-gradient(900px 520px at 5% 20%, #f3ecff 0%, transparent 55%),
-                linear-gradient(180deg, #fffdf9, #f6f0ff 70%, #efe7ff);
-    min-height: 100vh;
+    margin:0; font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif; color:var(--ink);
+    background:radial-gradient(1100px 600px at 85% -10%, #e9e2ff 0%, transparent 60%),
+               radial-gradient(900px 520px at 5% 20%, #f3ecff 0%, transparent 55%),
+               linear-gradient(180deg, #fffdf9, #f6f0ff 70%, #efe7ff);
+    min-height:100vh;
   }
-  a { color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
-  header { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; padding: 18px 0 30px; }
-  .hero-art {
-    width: 190px; height: 190px; flex: 0 0 auto; border-radius: 50%;
-    display: grid; place-items: center;
-    background: radial-gradient(circle at 50% 45%, #fff 0%, #efeaff 52%, transparent 72%);
-    box-shadow: 0 20px 60px rgba(97, 79, 175, .18);
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1120px; margin:0 auto; padding:44px 20px 64px; }
+  .eyebrow { font-size:13px; letter-spacing:.04em; color:var(--accent); font-weight:700; margin:0 0 6px; }
+  h1 { font-size:clamp(34px, 5vw, 54px); line-height:1.05; margin:0 0 12px; }
+  .lead { font-size:18px; line-height:1.85; color:var(--muted); margin:0 0 30px; max-width:64ch; }
+  h2 { font-size:24px; margin:0 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:16px; }
+  .card {
+    display:flex; flex-direction:column; border-radius:26px; overflow:hidden;
+    background:rgba(255,255,255,.8); border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 14px 34px rgba(64,46,140,.08); transition:transform .18s ease, box-shadow .18s ease;
   }
-  .hero-art img { width: 92%; height: 92%; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(65, 44, 150, .25)); }
-  .hero-copy { flex: 1 1 420px; }
-  .eyebrow { font-size: 13px; letter-spacing: .04em; color: var(--accent); font-weight: 700; margin: 0 0 6px; }
-  h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; margin: 0 0 12px; }
-  .lead { font-size: 18px; line-height: 1.85; color: var(--muted); margin: 0 0 20px; max-width: 62ch; }
-  .links { display: flex; gap: 10px; flex-wrap: wrap; }
-  .chip {
-    display: inline-block; text-decoration: none; font-weight: 700; font-size: 14px;
-    padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line);
-    background: rgba(255,255,255,.7); backdrop-filter: blur(6px);
-  }
-  .chip.primary { background: var(--accent); color: #fff; border-color: transparent; box-shadow: 0 10px 24px rgba(97,79,175,.28); }
-  h2 { font-size: 26px; margin: 38px 0 16px; }
-  .sub { color: var(--muted); margin: -8px 0 18px; line-height: 1.8; }
-  .showcase { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
-  @media (max-width: 820px) { .showcase { grid-template-columns: 1fr; } }
-  .panel {
-    border-radius: 26px; background: rgba(255,255,255,.74); border: 1px solid rgba(255,255,255,.9);
-    box-shadow: 0 16px 40px rgba(64, 46, 140, .08); overflow: hidden;
-  }
-  .still { display: grid; place-items: center; padding: 18px; background: linear-gradient(160deg, #fff9f2, #ece5ff); }
-  .still img { width: 100%; max-width: 470px; border-radius: 20px; display: block; }
-  .panel-body { padding: 20px 22px 24px; }
-  .panel-body h3 { margin: 0 0 6px; font-size: 21px; }
-  .panel-body p { margin: 0; color: var(--muted); line-height: 1.8; font-size: 15px; }
-  .orb-stage { display: grid; place-items: center; padding: 20px; background:
-      repeating-conic-gradient(#f4f0ff 0% 25%, #ffffff 0% 50%) 50% / 26px 26px; }
-  .orb-stage img { width: 84%; max-width: 250px; filter: drop-shadow(0 12px 18px rgba(65,44,150,.22)); }
-  .swatches { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-  .swatch { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px 5px 8px; }
-  .swatch i { width: 22px; height: 22px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.1); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 20px; }
-  .card { border-radius: 24px; background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 12px 30px rgba(64,46,140,.08); overflow: hidden; display: flex; flex-direction: column; }
-  .card .frame { aspect-ratio: 16 / 9; background: linear-gradient(160deg, #fff8ef, #f0eaff); display: grid; place-items: center; overflow: hidden; }
-  .card .frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .card .meta { padding: 14px 16px 16px; }
-  .card .title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 18px; }
-  .card .title span { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; }
-  .card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.7; }
-  .card code { font-size: 12px; color: #6a5da0; direction: ltr; display: inline-block; font-family: ui-monospace, Consolas, monospace; }
-  .note { margin-top: 28px; border-radius: 22px; padding: 18px 20px; background: #fff; border: 1px dashed rgba(97,79,175,.35); color: var(--muted); line-height: 1.9; font-size: 14.5px; }
-  footer { margin-top: 34px; color: var(--muted); font-size: 13px; text-align: center; line-height: 1.9; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 22px 44px rgba(64,46,140,.14); }
+  .thumb { aspect-ratio:16/10; display:grid; place-items:center; position:relative; overflow:hidden;
+    background:linear-gradient(160deg,#fff9f2,#eee7ff); }
+  .thumb img { width:100%; height:100%; object-fit:contain; padding:8px; }
+  .thumb.orb img { width:62%; height:62%; padding:0; filter:drop-shadow(0 12px 18px rgba(65,44,150,.22)); }
+  .thumb.placeholder { background:linear-gradient(160deg,#faf7ff,#ebe4ff); }
+  .thumb.placeholder span { font-size:42px; font-weight:800; color:#a99bd8; letter-spacing:.02em; }
+  .body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .body h3 { margin:0; font-size:20px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .badge { font-size:11px; font-weight:700; color:var(--accent); background:var(--soft); border-radius:999px; padding:3px 10px; white-space:nowrap; }
+  .body p { margin:0; font-size:14px; line-height:1.75; color:var(--muted); }
+  .body .link { margin-top:auto; padding-top:10px; font-size:13.5px; font-weight:700; color:var(--accent); }
+  .main { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1.1fr; }
+  @media (max-width:760px){ .main { grid-template-columns:1fr; } }
+  .main .thumb { aspect-ratio:auto; min-height:230px; }
+  .main .thumb.orb img { width:80%; max-width:240px; height:auto; }
+  .main .body { padding:24px 26px; justify-content:center; }
+  .main .body h3 { font-size:26px; }
+  .main .body p { font-size:15.5px; }
+  footer { margin-top:34px; color:var(--muted); font-size:13px; text-align:center; line-height:1.9; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="hero-art"><img src="assets/derived/vee-orb.png" alt="Vee floating orb"></div>
-    <div class="hero-copy">
-      <p class="eyebrow">CHARACTER DESIGN REPOSITORY</p>
-      <h1>Vee</h1>
-      <p class="lead">روبت كروي لامع بشاشة داكنة وعينين متوهجتين. هنا أصول تصميم الشخصية: الشكل الثابت، قناع الكرة العايمة، ١٠ إيماءات متحركة، ومواصفات تساعد على تطوير شكلها وحركتها وملابسها.</p>
-      <div class="links">
-        <a class="chip primary" href="character-spec.md">مواصفات الشخصية</a>
-        <a class="chip" href="character.json">character.json</a>
-        <a class="chip" href="README.md">README</a>
-      </div>
-    </div>
-  </header>
+  <p class="eyebrow">CHARACTER DESIGN REPOSITORY</p>
+  <h1>Vee — Design</h1>
+  <p class="lead">ريبو تصميم الشخصيات والأعمال البصرية. كل فولدر مستقل بذاته: <strong>Main Character</strong> فيه كل حاجة خاصة بشخصية Vee، وباقي الفولدرات جاهزة للأعمال الجاية.</p>
 
-  <h2>الشكل الأساسي والكرة العايمة</h2>
-  <div class="showcase">
-    <div class="panel">
-      <div class="still"><img src="assets/base/vee.png" alt="Vee base still, 1600x1600"></div>
-      <div class="panel-body">
-        <h3>vee.png <span style="font-size:13px;color:var(--muted);font-weight:400">— 1600×1600 PNG</span></h3>
-        <p>الشكل الكامل الثابت (Idle) وأصل اشتقاق قناع الكرة العايمة.</p>
-        <div class="swatches">
-          <span class="swatch"><i style="background:#614FAF"></i>لافندر #614FAF</span>
-          <span class="swatch"><i style="background:#08786F"></i>نعناعي #08786F</span>
-          <span class="swatch"><i style="background:#A53D66"></i>وردي #A53D66</span>
-          <span class="swatch"><i style="background:#315BB0"></i>أزرق #315BB0</span>
-          <span class="swatch"><i style="background:#9B531B"></i>نحاسي #9B531B</span>
-        </div>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="orb-stage"><img src="assets/derived/vee-orb.png" alt="Vee floating orb cutout, transparent"></div>
-      <div class="panel-body">
-        <h3>vee-orb.png <span style="font-size:13px;color:var(--muted);font-weight:400">— 512×512 RGBA</span></h3>
-        <p>قناع الكرة العايمة بخلفية شفافة، مشتق من الشكل الكامل بـ <code>tools/make_orb.py</code>. للألوان: شاشة الوجه <code>#201E36</code> وتوهج العين <code>#E6E4FF</code>.</p>
-      </div>
-    </div>
-  </div>
-
-  <h2>الإيماءات العشرة</h2>
-  <p class="sub">كلها GIF بمقاس 640×360، ٣٠ فريم × 100ms (٣ ثوانٍ للدورة)، تكرار لا نهائي.</p>
+  <h2>الفولدرات</h2>
   <div class="grid">
-    <article class="card">
-      <div class="frame"><img src="assets/gestures/Listening.gif" alt="Listening"></div>
-      <div class="meta"><h3 class="title">الإنصات <span>Listening</span></h3><p>أثناء إنصات Vee للمستخدم.</p><code>Listening.gif</code></div>
-    </article>
-    <article class="card">
-      <div class="frame"><img src="assets/gestures/Thinking.gif" alt="Thinking"></div>
-      <div class="meta"><h3 class="title">التفكير <span>Thinking</span></h3><p>أثناء معالجة الطلب.</p><code>Thinking.gif</code></div>
-    </article>
-    <article class="card">
-      <div class="frame"><img src="assets/gestures/Speaking.gif" alt="Speaking"></div>
-      <div class="meta"><h3 class="title">الكلام <span>Speaking</span></h3><p>أثناء نطق الرد.</p><code>Speaking.gif</code></div>
-    </article>
-    <article class="card">
-      <div class="frame"><img src="assets/gestures/Wink.gif" alt="Wink"></div>
-      <div class="meta"><h3 class="title">التأكيد <span>Wink</span></h3><p>تأكيد أو غمزة.</p><code>Wink.gif</code></div>
-    </article>
-    <article class="card">
-      <div class="frame"><img src="assets/gestures/Delight.gif" alt="Delight"></div>
-      <div class="meta"><h3 class="title">الاحتفال <span>Delight</span></h3><p>نجاح أو سعادة.</p><code>Delight.gif</code></div>
-    </article>
-    <article class="card">
-      <div class="frame"><img src="assets/gestures/Confused.gif" alt="Confused"></div>
-      <div class="meta"><h3 class="title">عدم الفهم <span>Confused</span></h3><p>طلب غير واضح.</p><code>Confused.gif</code></div>
-    </article>
-    <article class="card">
-      <div class="frame"><img src="assets/gestures/Shield.gif" alt="Shield"></div>
-      <div class="meta"><h3 class="title">الحماية <span>Shield</span></h3><p>الخصوصية والحماية.</p><code>Shield.gif</code></div>
-    </article>
-    <article class="card">
-      <div class="frame"><img src="assets/gestures/Alert.gif" alt="Alert"></div>
-      <div class="meta"><h3 class="title">التنبيه <span>Alert</span></h3><p>تنبيه أو انتباه.</p><code>Alert.gif</code></div>
-    </article>
-    <article class="card">
-      <div class="frame"><img src="assets/gestures/Surprised.gif" alt="Surprised"></div>
-      <div class="meta"><h3 class="title">المفاجأة <span>Surprised</span></h3><p>إيقاظ أو مفاجأة.</p><code>Surprised.gif</code></div>
-    </article>
-    <article class="card">
-      <div class="frame"><img src="assets/gestures/Sleepy.gif" alt="Sleepy"></div>
-      <div class="meta"><h3 class="title">النعاس <span>Sleepy</span></h3><p>نعاس.</p><code>Sleepy.gif</code></div>
-    </article>
+    <a class="card main" href="Main%20Character/index.html">
+      <div class="thumb orb"><img src="Main%20Character/assets/derived/vee-orb.png" alt="Vee"></div>
+      <div class="body">
+        <h3>Main Character <span class="badge">Vee — جاهز</span></h3>
+        <p>الشكل الكامل الثابت (1600×1600)، قناع الكرة العايمة (512×512)، ١٠ إيماءات متحركة (GIF)، مواصفات الشخصية، وملف بيانات يقرأه أي كود.</p>
+        <span class="link">افتح معاينة Vee ←</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://github.com/abdulrahmanal-saeed/vee-character/tree/main/Claude%20Duet">
+      <div class="thumb placeholder"><span>CD</span></div>
+      <div class="body"><h3>Claude Duet <span class="badge">لسه فاضي</span></h3><p>فولدر جاهز للأعمال الجاية.</p></div>
+    </a>
+    <a class="card" href="https://github.com/abdulrahmanal-saeed/vee-character/tree/main/Chatgpt%20Dot">
+      <div class="thumb placeholder"><span>CD</span></div>
+      <div class="body"><h3>Chatgpt Dot <span class="badge">لسه فاضي</span></h3><p>فولدر جاهز للأعمال الجاية.</p></div>
+    </a>
+    <a class="card" href="https://github.com/abdulrahmanal-saeed/vee-character/tree/main/Instinct">
+      <div class="thumb placeholder"><span>IN</span></div>
+      <div class="body"><h3>Instinct <span class="badge">لسه فاضي</span></h3><p>فولدر جاهز للأعمال الجاية.</p></div>
+    </a>
+    <a class="card" href="https://github.com/abdulrahmanal-saeed/vee-character/tree/main/Open%20Code">
+      <div class="thumb placeholder"><span>OC</span></div>
+      <div class="body"><h3>Open Code <span class="badge">لسه فاضي</span></h3><p>فولدر جاهز للأعمال الجاية.</p></div>
+    </a>
   </div>
 
-  <div class="note">
-    <strong>للتطوير:</strong> الملفات الحالية فريمات جاهزة (GIF/PNG) مش مصدر طبقات. لتطوير ملابس أو تحريك جسم أو إيماءات جديدة بسهولة، الاتجاه الأفضل هو مصدر تصميم بطبقات/ريج (Rive أو Live2D أو 3D) بأجزاء منفصلة، مع الاحتفاظ بالأصول الحالية كمرجع بصري. التفاصيل في <a href="character-spec.md">character-spec.md</a>.
-  </div>
-
-  <footer>Vee Character Design · تصميم الشخصية فقط، من غير كود التطبيق · 2026</footer>
+  <footer>Vee Character Design · تصميم فقط، من غير كود التطبيق · 2026</footer>
 </div>
 </body>
 </html>
