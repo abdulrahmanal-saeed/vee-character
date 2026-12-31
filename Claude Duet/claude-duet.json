@@ -1,7 +1,7 @@
 {
   "name": "Vee — Claude Duet concepts",
   "author": "Claude (Anthropic) via Claude Duet",
-  "version": "0.1",
+  "version": "0.2",
   "updated": "2026-12-31",
   "based_on": "Main Character/character.json v0.5 (assets quoted read-only, not modified)",
   "rig": {
@@ -301,47 +301,122 @@
     "nightcap": {
       "slot": "head",
       "title_ar": "طاقية النوم",
-      "when_ar": "وضع النوم بعد منتصف الليل"
+      "when_ar": "وضع النوم بعد منتصف الليل",
+      "behind_body": false
     },
     "partyhat": {
       "slot": "head",
       "title_ar": "قبعة الحفلة",
-      "when_ar": "عيد ميلاد / رأس السنة"
+      "when_ar": "عيد ميلاد / رأس السنة",
+      "behind_body": false
     },
     "grad": {
       "slot": "head",
       "title_ar": "قبعة التخرج",
-      "when_ar": "وضع التعلم / إنجاز كورس"
+      "when_ar": "وضع التعلم / إنجاز كورس",
+      "behind_body": false
     },
     "cap": {
       "slot": "head",
       "title_ar": "كاب الشمس",
-      "when_ar": "طقس مشمس / خروج"
+      "when_ar": "طقس مشمس / خروج",
+      "behind_body": false
     },
     "headset": {
       "slot": "head",
       "title_ar": "سماعة المكالمات",
-      "when_ar": "أثناء مكالمة أو وضع الاجتماع"
+      "when_ar": "أثناء مكالمة أو وضع الاجتماع",
+      "behind_body": false
     },
     "scarf": {
       "slot": "body",
       "title_ar": "كوفية الشتا",
-      "when_ar": "طقس بارد"
+      "when_ar": "طقس بارد",
+      "behind_body": false
     },
     "lantern": {
       "slot": "charm",
       "title_ar": "فانوس رمضان",
-      "when_ar": "رمضان والعيد — يتعلق في الحلقة المدارية"
+      "when_ar": "رمضان والعيد — يتعلق في الحلقة المدارية",
+      "behind_body": false
     },
     "glasses": {
       "slot": "face",
       "title_ar": "نضارة القراءة",
-      "when_ar": "وضع القراءة / الملخصات"
+      "when_ar": "وضع القراءة / الملخصات",
+      "behind_body": false
     },
     "visor": {
       "slot": "face",
       "title_ar": "قناع الخصوصية",
-      "when_ar": "وضع الحماية — Vee مش بتسمع ولا بتشوف"
+      "when_ar": "وضع الحماية — Vee مش بتسمع ولا بتشوف",
+      "behind_body": false
+    },
+    "beanie": {
+      "slot": "head",
+      "title_ar": "طاقية صوف",
+      "when_ar": "برد / الشتا",
+      "behind_body": false
+    },
+    "flowercrown": {
+      "slot": "head",
+      "title_ar": "تاج ورد",
+      "when_ar": "الربيع / يوم حلو",
+      "behind_body": false
+    },
+    "crown": {
+      "slot": "head",
+      "title_ar": "تاج العيد",
+      "when_ar": "يوم العيد / إنجاز كبير",
+      "behind_body": false
+    },
+    "sunglasses": {
+      "slot": "face",
+      "title_ar": "نضارة شمس",
+      "when_ar": "صيف / شمس قوية",
+      "behind_body": false
+    },
+    "earmuffs": {
+      "slot": "ears",
+      "title_ar": "غطا ودان",
+      "when_ar": "برد شديد / وضع الهدوء",
+      "behind_body": false
+    },
+    "headphones": {
+      "slot": "ears",
+      "title_ar": "سماعة مزيكا",
+      "when_ar": "بتشغل مزيكا أو بودكاست",
+      "behind_body": false
+    },
+    "bowtie": {
+      "slot": "body",
+      "title_ar": "بيبيونة",
+      "when_ar": "حفلة / مناسبة شيك",
+      "behind_body": false
+    },
+    "suit": {
+      "slot": "body",
+      "title_ar": "بدلة الاجتماعات",
+      "when_ar": "اجتماع / وضع الشغل",
+      "behind_body": false
+    },
+    "cape": {
+      "slot": "body",
+      "title_ar": "عباية/كاب",
+      "when_ar": "رمضان / ليلة مميزة",
+      "behind_body": true
+    },
+    "umbrella": {
+      "slot": "charm",
+      "title_ar": "شمسية",
+      "when_ar": "مطر",
+      "behind_body": false
+    },
+    "balloon": {
+      "slot": "charm",
+      "title_ar": "بالونة",
+      "when_ar": "عيد ميلاد / خبر حلو",
+      "behind_body": false
     }
   },
   "themes_proposed": [
@@ -357,5 +432,271 @@
       "hex": "#8C86A8",
       "use_ar": "هادي ومحايد للشغل"
     }
-  ]
+  ],
+  "wardrobe": {
+    "page": "wardrobe/index.html",
+    "code": "wardrobe/wardrobe.js",
+    "slots": [
+      {
+        "id": "head",
+        "title_ar": "الراس"
+      },
+      {
+        "id": "ears",
+        "title_ar": "الودان"
+      },
+      {
+        "id": "face",
+        "title_ar": "الوش"
+      },
+      {
+        "id": "body",
+        "title_ar": "الجسم"
+      },
+      {
+        "id": "charm",
+        "title_ar": "تعليقة"
+      }
+    ],
+    "rule": "one item per slot; the same item again takes it off",
+    "places": [
+      {
+        "id": "nightcap",
+        "place": "shelf"
+      },
+      {
+        "id": "partyhat",
+        "place": "shelf"
+      },
+      {
+        "id": "grad",
+        "place": "shelf"
+      },
+      {
+        "id": "cap",
+        "place": "shelf"
+      },
+      {
+        "id": "beanie",
+        "place": "shelf"
+      },
+      {
+        "id": "flowercrown",
+        "place": "shelf"
+      },
+      {
+        "id": "crown",
+        "place": "shelf"
+      },
+      {
+        "id": "headset",
+        "place": "shelf"
+      },
+      {
+        "id": "earmuffs",
+        "place": "cubby"
+      },
+      {
+        "id": "headphones",
+        "place": "cubby"
+      },
+      {
+        "id": "scarf",
+        "place": "hanger"
+      },
+      {
+        "id": "bowtie",
+        "place": "hanger"
+      },
+      {
+        "id": "suit",
+        "place": "hanger"
+      },
+      {
+        "id": "cape",
+        "place": "hanger"
+      },
+      {
+        "id": "glasses",
+        "place": "drawer"
+      },
+      {
+        "id": "sunglasses",
+        "place": "drawer"
+      },
+      {
+        "id": "visor",
+        "place": "drawer"
+      },
+      {
+        "id": "lantern",
+        "place": "hook"
+      },
+      {
+        "id": "umbrella",
+        "place": "hook"
+      },
+      {
+        "id": "balloon",
+        "place": "hook"
+      }
+    ],
+    "looks": {
+      "sleep": {
+        "title_ar": "النوم",
+        "when_ar": "بعد منتصف الليل",
+        "items": [
+          "nightcap"
+        ],
+        "pose": {
+          "eye": "closed",
+          "screenDim": 0.35,
+          "ringGlow": 0.5,
+          "mouth": "small"
+        }
+      },
+      "winter": {
+        "title_ar": "الشتا",
+        "when_ar": "الحرارة أقل من ١٥°",
+        "items": [
+          "beanie",
+          "scarf",
+          "earmuffs"
+        ],
+        "pose": {
+          "eye": "happy",
+          "mouth": "grin"
+        }
+      },
+      "meeting": {
+        "title_ar": "الاجتماع",
+        "when_ar": "في الكالندر اجتماع دلوقتي",
+        "items": [
+          "suit",
+          "glasses",
+          "headset"
+        ],
+        "pose": {
+          "mouth": "smile"
+        }
+      },
+      "summer": {
+        "title_ar": "الصيف",
+        "when_ar": "مشمس وحر",
+        "items": [
+          "cap",
+          "sunglasses"
+        ],
+        "pose": {
+          "mouth": "grin"
+        }
+      },
+      "party": {
+        "title_ar": "الحفلة",
+        "when_ar": "عيد ميلاد / رأس السنة",
+        "items": [
+          "partyhat",
+          "bowtie",
+          "balloon"
+        ],
+        "pose": {
+          "eye": "star",
+          "mouth": "open",
+          "mouthOpen": 0.6
+        }
+      },
+      "ramadan": {
+        "title_ar": "رمضان",
+        "when_ar": "من أول رمضان",
+        "items": [
+          "cape",
+          "lantern"
+        ],
+        "pose": {
+          "eye": "happy",
+          "mouth": "smile"
+        }
+      },
+      "eid": {
+        "title_ar": "العيد",
+        "when_ar": "يوم العيد",
+        "items": [
+          "crown",
+          "bowtie",
+          "lantern"
+        ],
+        "pose": {
+          "eye": "happy",
+          "mouth": "grin"
+        }
+      },
+      "music": {
+        "title_ar": "المزيكا",
+        "when_ar": "بتشغل مزيكا",
+        "items": [
+          "headphones",
+          "sunglasses"
+        ],
+        "pose": {
+          "mouth": "grin",
+          "tilt": 6
+        }
+      },
+      "rain": {
+        "title_ar": "المطر",
+        "when_ar": "الطقس بيقول مطر",
+        "items": [
+          "umbrella",
+          "scarf"
+        ],
+        "pose": {
+          "mouth": "small"
+        }
+      },
+      "spring": {
+        "title_ar": "الربيع",
+        "when_ar": "يوم حلو",
+        "items": [
+          "flowercrown"
+        ],
+        "pose": {
+          "eye": "happy",
+          "mouth": "grin",
+          "fx": {
+            "blush": 0.7
+          }
+        }
+      },
+      "graduation": {
+        "title_ar": "التخرج",
+        "when_ar": "خلصت كورس / هدف",
+        "items": [
+          "grad",
+          "bowtie"
+        ],
+        "pose": {
+          "eye": "happy",
+          "mouth": "grin"
+        }
+      },
+      "privacy": {
+        "title_ar": "الخصوصية",
+        "when_ar": "المايك والكاميرا مقفولين",
+        "items": [
+          "visor"
+        ],
+        "pose": {
+          "mouth": "flat"
+        }
+      }
+    },
+    "saved_look_format": {
+      "accent": "#614FAF",
+      "worn": {
+        "head": "beanie",
+        "ears": "earmuffs",
+        "body": "scarf"
+      }
+    }
+  }
 }

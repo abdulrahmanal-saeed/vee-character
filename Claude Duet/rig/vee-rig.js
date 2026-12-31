@@ -166,6 +166,15 @@
     }
   }
 
+  /** Where an ear sits for a pose (used by the ears and by ear accessories). */
+  function earPos(p, side) {
+    const s = side === 'L' ? -1 : 1;
+    const toward = s * p.lookX > 0; // ear on the side the face turns to
+    const k = toward ? 1 - 0.45 * Math.abs(p.lookX) : 1;
+    const cx = C.x + s * EAR.dx * (toward ? 1 + 0.06 * Math.abs(p.lookX) : 1 - 0.12 * Math.abs(p.lookX)) + p.lookX * 24;
+    return { cx, cy: C.y + p.lookY * 20, k, s };
+  }
+
   // ---------------------------------------------------------------- accessories
   // Each accessory: { id, slot, title_ar, draw(p, ids) -> svg }. slot: head | face | body | charm
   // Drawn in body space (they move with the shell), face accessories in screen space.
@@ -265,6 +274,130 @@
           <rect x="${C.x - 205}" y="${EYE.y - 62}" width="410" height="124" rx="62" fill="none" stroke="${mix(p.accent, '#ffffff', 0.55)}" stroke-width="6"/>
           <path d="M${C.x - 22},${EYE.y - 4} v-12 a22,22 0 0 1 44,0 v12" fill="none" stroke="${SPEC.eye}" stroke-width="8"/>
           <rect x="${C.x - 30}" y="${EYE.y - 6}" width="60" height="44" rx="10" fill="${SPEC.eye}"/>
+        </g>`
+    },
+    // ------------------------------------------------ wardrobe additions
+    beanie: {
+      slot: 'head', title_ar: 'طاقية صوف', when_ar: 'برد / الشتا',
+      draw: () => `<g>
+          <path d="M262,342 C255,182 380,140 500,140 C620,140 745,182 738,342 Z" fill="#E9A23B"/>
+          <path d="M330,200 C360,180 400,170 430,166 M570,166 C600,170 640,180 670,200" fill="none" stroke="#F6C66B" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+          <path d="M248,318 C360,288 640,288 752,318 L748,374 C640,344 360,344 252,374 Z" fill="#C9822A"/>
+          ${[290, 340, 390, 440, 490, 540, 590, 640, 690].map(x => `<path d="M${x},${312 - Math.abs(500 - x) * 0.02} v46" stroke="#A86A1E" stroke-width="6" stroke-linecap="round" opacity=".6"/>`).join('')}
+          <circle cx="500" cy="138" r="46" fill="#FFF7EA"/><circle cx="486" cy="124" r="14" fill="#fff"/>
+        </g>`
+    },
+    flowercrown: {
+      slot: 'head', title_ar: 'تاج ورد', when_ar: 'الربيع / يوم حلو',
+      draw: () => {
+        let g = '';
+        const cols = ['#FF8FB8', '#FFD166', '#ffffff', '#C3A6FF', '#FF8FB8', '#FFD166', '#ffffff'];
+        for (let i = 0; i < 7; i++) {
+          const a = (-150 + i * 20) * Math.PI / 180, x = 500 + 312 * Math.cos(a), y = 515 + 312 * Math.sin(a);
+          g += `<ellipse cx="${f(x - 22)}" cy="${f(y + 14)}" rx="18" ry="8" transform="rotate(-30 ${f(x - 22)} ${f(y + 14)})" fill="#6BBF8A"/>`;
+          for (let k = 0; k < 5; k++) {
+            const b = k * 72 * Math.PI / 180;
+            g += `<circle cx="${f(x + 15 * Math.cos(b))}" cy="${f(y + 15 * Math.sin(b))}" r="13" fill="${cols[i]}"/>`;
+          }
+          g += `<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="#F4A259"/>`;
+        }
+        return `<g>${g}</g>`;
+      }
+    },
+    crown: {
+      slot: 'head', title_ar: 'تاج العيد', when_ar: 'يوم العيد / إنجاز كبير',
+      draw: () => `<g transform="rotate(-8 500 170)">
+          <path d="M390,222 L376,110 L444,160 L500,84 L556,160 L624,110 L610,222 Z" fill="#F2C14E"/>
+          <path d="M390,222 L376,110 L444,160 L500,84 L556,160 L624,110 L610,222 Z" fill="none" stroke="#C9962B" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="386" y="200" width="228" height="34" rx="10" fill="#D9A836"/>
+          <circle cx="500" cy="217" r="11" fill="#FF6FA8"/><circle cx="445" cy="217" r="8" fill="#7CC6FE"/><circle cx="555" cy="217" r="8" fill="#7CC6FE"/>
+          <circle cx="376" cy="110" r="10" fill="#FFF1B8"/><circle cx="500" cy="84" r="12" fill="#FFF1B8"/><circle cx="624" cy="110" r="10" fill="#FFF1B8"/>
+        </g>`
+    },
+    sunglasses: {
+      slot: 'face', title_ar: 'نضارة شمس', when_ar: 'صيف / شمس قوية',
+      draw: (p, ids) => `<g>
+          <defs><linearGradient id="${ids}lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3f9e"/><stop offset=".55" stop-color="#2a1d52"/><stop offset="1" stop-color="#e26aa0"/></linearGradient></defs>
+          <path d="M${C.x - 36},${EYE.y - 22} Q${C.x},${EYE.y - 40} ${C.x + 36},${EYE.y - 22}" fill="none" stroke="#1a1828" stroke-width="12"/>
+          <rect x="${C.x - EYE.dx - 72}" y="${EYE.y - 50}" width="144" height="104" rx="46" fill="url(#${ids}lens)"/>
+          <rect x="${C.x + EYE.dx - 72}" y="${EYE.y - 50}" width="144" height="104" rx="46" fill="url(#${ids}lens)"/>
+          <rect x="${C.x - EYE.dx - 72}" y="${EYE.y - 50}" width="144" height="104" rx="46" fill="none" stroke="#F2C14E" stroke-width="6"/>
+          <rect x="${C.x + EYE.dx - 72}" y="${EYE.y - 50}" width="144" height="104" rx="46" fill="none" stroke="#F2C14E" stroke-width="6"/>
+          <path d="M${C.x - EYE.dx - 44},${EYE.y - 22} l40,-14 M${C.x + EYE.dx - 44},${EYE.y - 22} l40,-14" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+        </g>`
+    },
+    earmuffs: {
+      slot: 'ears', title_ar: 'غطا ودان', when_ar: 'برد شديد / وضع الهدوء',
+      draw: p => {
+        const L = earPos(p, 'L'), R = earPos(p, 'R');
+        const cup = e => `<ellipse cx="${f(e.cx)}" cy="${f(e.cy)}" rx="${f((EAR.rx + 30) * e.k)}" ry="${EAR.ry - 6}" fill="#FFF4F8"/>
+          <ellipse cx="${f(e.cx)}" cy="${f(e.cy)}" rx="${f((EAR.rx + 30) * e.k)}" ry="${EAR.ry - 6}" fill="none" stroke="#F7B6CF" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>`;
+        return `<g><path d="M${f(L.cx)},${f(L.cy - 100)} C${f(L.cx)},140 ${f(R.cx)},140 ${f(R.cx)},${f(R.cy - 100)}" fill="none" stroke="#F28AB2" stroke-width="22" stroke-linecap="round"/>${cup(L)}${cup(R)}</g>`;
+      }
+    },
+    headphones: {
+      slot: 'ears', title_ar: 'سماعة مزيكا', when_ar: 'بتشغل مزيكا أو بودكاست',
+      draw: p => {
+        const L = earPos(p, 'L'), R = earPos(p, 'R');
+        const cup = e => `<rect x="${f(e.cx - (EAR.rx + 22) * e.k)}" y="${f(e.cy - 112)}" width="${f(2 * (EAR.rx + 22) * e.k)}" height="224" rx="${f(40 * e.k)}" fill="#2b2840"/>
+          <rect x="${f(e.cx - (EAR.rx + 6) * e.k)}" y="${f(e.cy - 90)}" width="${f(2 * (EAR.rx + 6) * e.k)}" height="180" rx="${f(32 * e.k)}" fill="none" stroke="${mix(p.accent, '#ffffff', 0.35)}" stroke-width="8"/>`;
+        return `<g><path d="M${f(L.cx)},${f(L.cy - 110)} C${f(L.cx - 10)},120 ${f(R.cx + 10)},120 ${f(R.cx)},${f(R.cy - 110)}" fill="none" stroke="#2b2840" stroke-width="30" stroke-linecap="round"/>
+          <path d="M${f(L.cx + 30)},${f(L.cy - 150)} C${f(L.cx + 40)},170 ${f(R.cx - 40)},170 ${f(R.cx - 30)},${f(R.cy - 150)}" fill="none" stroke="${mix(p.accent, '#ffffff', 0.35)}" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+          ${cup(L)}${cup(R)}</g>`;
+      }
+    },
+    bowtie: {
+      slot: 'body', title_ar: 'بيبيونة', when_ar: 'حفلة / مناسبة شيك',
+      draw: () => `<g transform="translate(500 724)">
+          <path d="M-14,-8 L-92,-46 C-104,-20 -104,20 -92,46 L-14,8 Z" fill="#D94F70"/>
+          <path d="M14,-8 L92,-46 C104,-20 104,20 92,46 L14,8 Z" fill="#D94F70"/>
+          <path d="M-70,-24 L-70,24 M70,-24 L70,24" stroke="#B83B5C" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+          <rect x="-20" y="-24" width="40" height="48" rx="12" fill="#B83B5C"/>
+        </g>`
+    },
+    suit: {
+      slot: 'body', title_ar: 'بدلة الاجتماعات', when_ar: 'اجتماع / وضع الشغل',
+      draw: (p, ids) => `<g clip-path="url(#${ids}shellClip)">
+          <path d="M180,690 L420,684 L500,820 L580,684 L820,690 L820,860 L180,860 Z" fill="#2E3555"/>
+          <path d="M420,684 L500,820 L580,684 Z" fill="#F7F6FB"/>
+          <path d="M486,690 L514,690 L522,716 L512,790 L500,804 L488,790 L478,716 Z" fill="#C64541"/>
+          <path d="M420,684 L470,760 L440,790 Z M580,684 L530,760 L560,790 Z" fill="#232944"/>
+          <circle cx="600" cy="790" r="9" fill="#E9C46A"/>
+          <path d="M640,740 l34,0" stroke="#F7F6FB" stroke-width="8" stroke-linecap="round"/>
+        </g>`
+    },
+    cape: {
+      slot: 'body', title_ar: 'عباية/كاب', when_ar: 'رمضان / ليلة مميزة',
+      drawBehind: p => {
+        const a = mix(p.accent, '#140f2e', 0.55), b = mix(p.accent, '#140f2e', 0.3);
+        return `<g>
+          <path d="M240,560 C190,700 150,840 118,960 Q220,930 300,968 Q400,930 500,972 Q600,930 700,968 Q780,930 882,960 C850,840 810,700 760,560 Z" fill="${a}"/>
+          <path d="M300,968 Q400,930 500,972 Q600,930 700,968" fill="none" stroke="#F2C14E" stroke-width="10"/>
+          <path d="M118,960 Q220,930 300,968 M700,968 Q780,930 882,960" fill="none" stroke="#F2C14E" stroke-width="10"/>
+          <path d="M330,640 C300,760 280,860 300,960 M670,640 C700,760 720,860 700,960" fill="none" stroke="${b}" stroke-width="12" opacity=".7"/>
+        </g>`;
+      },
+      draw: () => `<g>
+          <path d="M226,620 C330,700 670,700 774,620" fill="none" stroke="#F2C14E" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="500" cy="682" r="22" fill="#F2C14E"/><circle cx="500" cy="682" r="10" fill="#C9962B"/>
+        </g>`
+    },
+    umbrella: {
+      slot: 'charm', title_ar: 'شمسية', when_ar: 'مطر',
+      draw: () => `<g transform="translate(150 0) rotate(-12 690 150)">
+          <path d="M470,190 A220,130 0 0 1 910,190 Q873,168 836,190 Q799,168 763,190 Q726,168 690,190 Q653,168 617,190 Q580,168 543,190 Q507,168 470,190 Z" fill="#5BC0EB"/>
+          <path d="M690,60 Q640,120 617,190 M690,60 Q740,120 763,190" fill="none" stroke="#3A9BC8" stroke-width="6"/>
+          <path d="M690,60 L690,40" stroke="#2b2840" stroke-width="8" stroke-linecap="round"/>
+          <path d="M690,190 L690,430 a26,26 0 0 1 -52,0" fill="none" stroke="#2b2840" stroke-width="10" stroke-linecap="round"/>
+        </g>`
+    },
+    balloon: {
+      slot: 'charm', title_ar: 'بالونة', when_ar: 'عيد ميلاد / خبر حلو',
+      draw: () => `<g>
+          <path d="M884,468 C920,400 860,330 905,250" fill="none" stroke="#8a84a8" stroke-width="4"/>
+          <ellipse cx="910" cy="160" rx="72" ry="88" fill="#FF6FA8"/>
+          <path d="M900,246 l10,-6 l10,6 Z" fill="#E0558F"/>
+          <ellipse cx="886" cy="124" rx="16" ry="26" fill="#fff" opacity=".55" transform="rotate(-20 886 124)"/>
         </g>`
     }
   };
@@ -408,19 +541,21 @@
     const bodyT = `translate(${f(p.x)} ${f(p.y)}) rotate(${f(p.tilt)} ${C.x} ${C.y}) translate(${C.x} ${C.y}) scale(${f(p.sx)} ${f(p.sy)}) translate(${-C.x} ${-C.y})`;
     let body = '';
 
+    // accessories that sit behind the body (cape)
+    if (on('acc')) {
+      for (const a of p.acc) {
+        const acc = ACCESSORIES[a];
+        if (acc && acc.drawBehind) body += `<g id="${ids}A-${a}-back">${acc.drawBehind(p, ids)}</g>`;
+      }
+    }
     // ring back
     if (on('ring')) {
       body += `<g id="${ids}L-ring-back" opacity="${f(0.45 * p.ringGlow)}">` +
         RINGS.map(r => `<path d="${ringArc(r, p.ringTilt, false)}" fill="none" stroke="${ringCol}" stroke-width="4"/>`).join('') + `</g>`;
     }
     // ears (behind the shell edge, follow the look direction)
-    const earDX = p.lookX * 60;
     const ear = (side) => {
-      const s = side === 'L' ? -1 : 1;
-      const toward = s * p.lookX > 0; // ear on the side the face turns to
-      const k = toward ? 1 - 0.45 * Math.abs(p.lookX) : 1;
-      const cx = C.x + s * EAR.dx * (toward ? 1 + 0.06 * Math.abs(p.lookX) : 1 - 0.12 * Math.abs(p.lookX)) + earDX * 0.4;
-      const cy = C.y + p.lookY * 20;
+      const { cx, cy, k, s } = earPos(p, side);
       return `<g id="${ids}L-ear-${side}">
         <ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(EAR.rx * k)}" ry="${EAR.ry}" fill="url(#${ids}silver)"/>
         <ellipse cx="${f(cx + s * 10 * k)}" cy="${f(cy)}" rx="${f(EAR.rx * 0.55 * k)}" ry="${f(EAR.ry * 0.78)}" fill="none" stroke="#9c9ca8" stroke-width="4" opacity=".7"/>
@@ -441,7 +576,7 @@
     if (on('ears')) body += ear('L') + ear('R');
 
     // screen + face
-    if (on('screen') || on('face')) {
+    if (on('screen') || on('face') || on('acc')) {
       const sdx = p.lookX * 72, sdy = p.lookY * 52;
       const ssx = 1 - 0.12 * Math.abs(p.lookX), ssy = 1 - 0.1 * Math.abs(p.lookY);
       const sT = `translate(${f(C.x + sdx)} ${f(SCREEN.cy + sdy)}) scale(${f(ssx)} ${f(ssy)}) translate(${-C.x} ${-SCREEN.cy})`;
@@ -463,11 +598,11 @@
         face += screenFx(p, ids);
         face += `</g>`;
         scr += `<g clip-path="url(#${ids}screenClip)">${face}</g>`;
-        // face accessories (glasses, visor) ride on the screen
-        for (const a of p.acc) {
-          const acc = ACCESSORIES[a];
-          if (acc && acc.slot === 'face' && on('acc')) scr += `<g id="${ids}A-${a}" transform="translate(${f(p.lookX * 26)} ${f(p.lookY * 20)})">${acc.draw(p)}</g>`;
-        }
+      }
+      // face accessories (glasses, visor) ride on the screen
+      if (on('acc')) for (const a of p.acc) {
+        const acc = ACCESSORIES[a];
+        if (acc && acc.slot === 'face') scr += `<g id="${ids}A-${a}" transform="translate(${f(p.lookX * 26)} ${f(p.lookY * 20)})">${acc.draw(p, ids)}</g>`;
       }
       if (on('screen')) {
         scr += `<path d="M${C.x - 170},${SCREEN.cy - 118} Q${C.x - 120},${SCREEN.cy - 150} ${C.x - 20},${SCREEN.cy - 146}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".14"/>`;
@@ -510,7 +645,7 @@
     if (on('acc')) {
       for (const a of p.acc) {
         const acc = ACCESSORIES[a];
-        if (acc && acc.slot !== 'face') body += `<g id="${ids}A-${a}">${acc.draw(p)}</g>`;
+        if (acc && acc.slot !== 'face' && acc.draw) body += `<g id="${ids}A-${a}">${acc.draw(p, ids)}</g>`;
       }
     }
 
@@ -648,7 +783,7 @@
   return {
     SPEC, ACCESSORIES, EXPRESSIONS, GESTURES,
     LAYERS: ['shadow', 'ring', 'ears', 'shell', 'screen', 'face', 'highlight', 'acc', 'fx'],
-    defaultPose, pose, render, idleAt, gestureViewBox, mix,
+    defaultPose, pose, render, idleAt, gestureViewBox, mix, earPos,
     GESTURE_FRAME: { width: 640, height: 360, frames: 30, frame_ms: 100, face_cx: 320, face_cy: 180, face_diameter: 200 }
   };
 });
