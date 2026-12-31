@@ -63,6 +63,118 @@
         "diameter": 208,
         "source_height": 360
       }
+    },
+    {
+      "id": "HelloWave",
+      "title_ar": "التحية",
+      "description_ar": "تميل يمينًا ويسارًا وتلوّح بحلقة ضوئية؛ تحية واحدة عند بدء الجلسة.",
+      "file": "assets/gestures/HelloWave.gif",
+      "frames": 30,
+      "duration_ms": 100,
+      "loop": true,
+      "pose": {
+        "cx": 320,
+        "cy": 180,
+        "diameter": 208,
+        "source_height": 360
+      },
+      "playback_hint": "loop for preview; trigger once for transient states"
+    },
+    {
+      "id": "YesNod",
+      "title_ar": "الإيماء بالموافقة",
+      "description_ar": "هزتان رأسيّتان خفيفتان مع ابتسامة؛ إقرار مفهوم لا يعني تنفيذ أمر.",
+      "file": "assets/gestures/YesNod.gif",
+      "frames": 30,
+      "duration_ms": 100,
+      "loop": true,
+      "pose": {
+        "cx": 320,
+        "cy": 180,
+        "diameter": 208,
+        "source_height": 360
+      },
+      "playback_hint": "loop for preview; trigger once for transient states"
+    },
+    {
+      "id": "NoShake",
+      "title_ar": "هزّ الرأس بالرفض",
+      "description_ar": "هزتان أفقيّتان مع ميل طفيف وفم محايد؛ عند رفض أو تعذّر الطلب.",
+      "file": "assets/gestures/NoShake.gif",
+      "frames": 30,
+      "duration_ms": 100,
+      "loop": true,
+      "pose": {
+        "cx": 320,
+        "cy": 180,
+        "diameter": 208,
+        "source_height": 360
+      },
+      "playback_hint": "loop for preview; trigger once for transient states"
+    },
+    {
+      "id": "Giggle",
+      "title_ar": "الضحكة",
+      "description_ar": "تضيق العينان ويتسع الفم مع ارتدادات صغيرة؛ رد مرح من غير مبالغة.",
+      "file": "assets/gestures/Giggle.gif",
+      "frames": 30,
+      "duration_ms": 100,
+      "loop": true,
+      "pose": {
+        "cx": 320,
+        "cy": 180,
+        "diameter": 208,
+        "source_height": 360
+      },
+      "playback_hint": "loop for preview; trigger once for transient states"
+    },
+    {
+      "id": "HeartThanks",
+      "title_ar": "الامتنان",
+      "description_ar": "ميل ودود ونبضة قلب ووجنتان لطيفتان؛ شكر بعد تفاعل إيجابي.",
+      "file": "assets/gestures/HeartThanks.gif",
+      "frames": 30,
+      "duration_ms": 100,
+      "loop": true,
+      "pose": {
+        "cx": 320,
+        "cy": 180,
+        "diameter": 208,
+        "source_height": 360
+      },
+      "playback_hint": "loop for preview; trigger once for transient states"
+    },
+    {
+      "id": "CuriousGaze",
+      "title_ar": "النظر حولها",
+      "description_ar": "نظرات يمينًا ويسارًا وحركة رأس دقيقة؛ انتظار أو استكشاف بصري بدون ادعاء تتبع المستخدم.",
+      "file": "assets/gestures/CuriousGaze.gif",
+      "frames": 30,
+      "duration_ms": 100,
+      "loop": true,
+      "pose": {
+        "cx": 320,
+        "cy": 180,
+        "diameter": 208,
+        "source_height": 360
+      },
+      "playback_hint": "loop only while appropriate"
+    },
+    {
+      "id": "CalmBreath",
+      "title_ar": "تنفّس هادئ",
+      "description_ar": "طفو وتنفس خفيفان وإغماضة قصيرة؛ حركة Idle اختيارية منخفضة الإزعاج.",
+      "file": "assets/gestures/CalmBreath.gif",
+      "frames": 30,
+      "duration_ms": 100,
+      "loop": true,
+      "pose": {
+        "cx": 320,
+        "cy": 180,
+        "diameter": 208,
+        "source_height": 360
+      },
+      "playback_hint": "loop only while appropriate"
     }
   ]
 }
