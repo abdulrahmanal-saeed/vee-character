@@ -8,6 +8,12 @@
 
 ![Vee: الوش من الكود فوق الريندر الأصلي](concepts/01-screen-face-on-original.png)
 
+## جديد: كيت Rive — [`rive/`](rive/README.md)
+
+Vee جاهزة للاستيراد في Rive: ١٠ ملفات SVG بطبقات بأسماء واضحة (الجسم، الشاشة، ٨ عيون، ٨ أفواه، ٤ ألوان للودان، الدولاب لكل مكان، والمؤثرات)، وقيم كل حركة من الـ١٥ فريم بفريم، ومواصفات الـState Machine كاملة، ودليل بالعربي خطوة بخطوة لحد ما تطلّع ملف `vee.riv`.
+
+[![أجزاء كيت Rive](rive/kit-overview.png)](rive/README.md)
+
 ## جديد: ٩ حركات جديدة + مختبر السلوكيات
 
 **٩ إيماءات زيادة** (مختلفة عن العشرة الأصليين والستة الأولانيين)، كلها 640×360، 30 فريم × 100ms، مركز الوش `(320, 180)` والقطر `200`:
@@ -234,10 +240,12 @@ Claude Duet/
   preview/index.html              المعاينة الحية
   wardrobe/index.html             دولاب Vee التفاعلي
   behaviors/index.html            مختبر السلوكيات (الميل، الصوت، الهزّة، الحدف، الطقس، الدوستين)
+  rive/                           كيت Rive: svg/ بطبقات، animations/ قيم الحركات، state-machine.json، ودليل
   wardrobe/wardrobe.js            رسم الدولاب، أماكن القطع، والأطقم الجاهزة
   wardrobe/item-boxes.js          مقاسات القطع (بيتولّد من tools/render.js)
   tools/render.js                 يولّد الـGIF والصور من الريج
   tools/size_audit.py             يولّد مراجعة المقاس
+  tools/rive_kit.js               يولّد كيت Rive من الريج
 ```
 
 ## إزاي تعاين الشغل

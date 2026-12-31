@@ -1014,6 +1014,8 @@
     SPEC, ACCESSORIES, EXPRESSIONS, GESTURES,
     LAYERS: ['shadow', 'ring', 'ears', 'shell', 'screen', 'face', 'highlight', 'acc', 'fx'],
     defaultPose, pose, render, idleAt, gestureViewBox, mix, earPos,
-    GESTURE_FRAME: { width: 640, height: 360, frames: 30, frame_ms: 100, face_cx: 320, face_cy: 180, face_diameter: 200 }
+    GESTURE_FRAME: { width: 640, height: 360, frames: 30, frame_ms: 100, face_cx: 320, face_cy: 180, face_diameter: 200 },
+    // building blocks, used by tools/rive_kit.js to export clean layers for Rive
+    _parts: { eyeShape, mouthShape, particles, screenFx, ellipsePoint, ringArc, RINGS, C, EYE, MOUTH, SCREEN, EAR }
   };
 });

@@ -1,0 +1,737 @@
+{
+ "Idle": {
+  "title_ar": "هادية",
+  "body": {
+   "x": 0,
+   "y": 0,
+   "rotation": 0,
+   "scaleX": 1,
+   "scaleY": 1
+  },
+  "screen": {
+   "x": 0,
+   "y": 0,
+   "scaleX": 1,
+   "scaleY": 1,
+   "visible": true
+  },
+  "face": {
+   "x": 0,
+   "y": 0,
+   "opacity": 1
+  },
+  "eyeL": {
+   "solo": "oval",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeR": {
+   "solo": "oval",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "smile",
+   "open": 0,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 1,
+   "cometAngle": 0,
+   "color": null
+  },
+  "fx": {}
+ },
+ "Happy": {
+  "title_ar": "مبسوطة",
+  "body": {
+   "x": 0,
+   "y": 0,
+   "rotation": 0,
+   "scaleX": 1,
+   "scaleY": 1
+  },
+  "screen": {
+   "x": 0,
+   "y": 0,
+   "scaleX": 1,
+   "scaleY": 1,
+   "visible": true
+  },
+  "face": {
+   "x": 0,
+   "y": 0,
+   "opacity": 1
+  },
+  "eyeL": {
+   "solo": "happy",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeR": {
+   "solo": "happy",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "grin",
+   "open": 0,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 1,
+   "cometAngle": 0,
+   "color": null
+  },
+  "fx": {}
+ },
+ "Wink": {
+  "title_ar": "غمزة",
+  "body": {
+   "x": 0,
+   "y": 0,
+   "rotation": -6,
+   "scaleX": 1,
+   "scaleY": 1
+  },
+  "screen": {
+   "x": 0,
+   "y": 0,
+   "scaleX": 1,
+   "scaleY": 1,
+   "visible": true
+  },
+  "face": {
+   "x": 0,
+   "y": 0,
+   "opacity": 1
+  },
+  "eyeL": {
+   "solo": "oval",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeR": {
+   "solo": "closed",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "grin",
+   "open": 0,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 1,
+   "cometAngle": 0,
+   "color": null
+  },
+  "fx": {}
+ },
+ "Curious": {
+  "title_ar": "فضولية",
+  "body": {
+   "x": 0,
+   "y": 0,
+   "rotation": 10,
+   "scaleX": 1,
+   "scaleY": 1
+  },
+  "screen": {
+   "x": 25.2,
+   "y": 0,
+   "scaleX": 0.96,
+   "scaleY": 1,
+   "visible": true
+  },
+  "face": {
+   "x": 9.1,
+   "y": 0,
+   "opacity": 1
+  },
+  "eyeL": {
+   "solo": "oval",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeR": {
+   "solo": "oval",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": -0.35
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "small",
+   "open": 0,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 19.82,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 14.11,
+    "scaleX": 0.84,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 1,
+   "cometAngle": 0,
+   "color": null
+  },
+  "fx": {}
+ },
+ "Worried": {
+  "title_ar": "قلقانة",
+  "body": {
+   "x": 0,
+   "y": 0,
+   "rotation": 0,
+   "scaleX": 1,
+   "scaleY": 1
+  },
+  "screen": {
+   "x": 0,
+   "y": 7.8,
+   "scaleX": 1,
+   "scaleY": 0.99,
+   "visible": true
+  },
+  "face": {
+   "x": 0,
+   "y": 3,
+   "opacity": 1
+  },
+  "eyeL": {
+   "solo": "oval",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0.45
+  },
+  "eyeR": {
+   "solo": "oval",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0.45
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "wavy",
+   "open": 0,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 1,
+   "cometAngle": 0,
+   "color": null
+  },
+  "fx": {}
+ },
+ "Surprised": {
+  "title_ar": "متفاجئة",
+  "body": {
+   "x": 0,
+   "y": -10,
+   "rotation": 0,
+   "scaleX": 0.97,
+   "scaleY": 1.04
+  },
+  "screen": {
+   "x": 0,
+   "y": 0,
+   "scaleX": 1,
+   "scaleY": 1,
+   "visible": true
+  },
+  "face": {
+   "x": 0,
+   "y": 0,
+   "opacity": 1
+  },
+  "eyeL": {
+   "solo": "wide",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeR": {
+   "solo": "wide",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "o",
+   "open": 0,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 1,
+   "cometAngle": 0,
+   "color": null
+  },
+  "fx": {}
+ },
+ "Focus": {
+  "title_ar": "تركيز",
+  "body": {
+   "x": 0,
+   "y": 0,
+   "rotation": 0,
+   "scaleX": 1,
+   "scaleY": 1
+  },
+  "screen": {
+   "x": 0,
+   "y": 0,
+   "scaleX": 1,
+   "scaleY": 1,
+   "visible": true
+  },
+  "face": {
+   "x": 0,
+   "y": 0,
+   "opacity": 0.92
+  },
+  "eyeL": {
+   "solo": "line",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeR": {
+   "solo": "line",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "flat",
+   "open": 0,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 0.5,
+   "cometAngle": 0,
+   "color": null
+  },
+  "fx": {},
+  "wardrobe": [
+   "glasses"
+  ]
+ },
+ "Love": {
+  "title_ar": "امتنان",
+  "body": {
+   "x": 0,
+   "y": 0,
+   "rotation": 0,
+   "scaleX": 1,
+   "scaleY": 1
+  },
+  "screen": {
+   "x": 0,
+   "y": 0,
+   "scaleX": 1,
+   "scaleY": 1,
+   "visible": true
+  },
+  "face": {
+   "x": 0,
+   "y": 0,
+   "opacity": 1
+  },
+  "eyeL": {
+   "solo": "heart",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeR": {
+   "solo": "heart",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "grin",
+   "open": 0,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 1,
+   "cometAngle": 0,
+   "color": null
+  },
+  "fx": {
+   "blush": 1
+  }
+ },
+ "StarStruck": {
+  "title_ar": "منبهرة",
+  "body": {
+   "x": 0,
+   "y": 0,
+   "rotation": 0,
+   "scaleX": 1,
+   "scaleY": 1
+  },
+  "screen": {
+   "x": 0,
+   "y": 0,
+   "scaleX": 1,
+   "scaleY": 1,
+   "visible": true
+  },
+  "face": {
+   "x": 0,
+   "y": 0,
+   "opacity": 1
+  },
+  "eyeL": {
+   "solo": "star",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeR": {
+   "solo": "star",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "open",
+   "open": 0.6,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 1,
+   "cometAngle": 0,
+   "color": null
+  },
+  "fx": {}
+ },
+ "Sleepy": {
+  "title_ar": "نعسانة",
+  "body": {
+   "x": 0,
+   "y": 0,
+   "rotation": 0,
+   "scaleX": 1,
+   "scaleY": 1
+  },
+  "screen": {
+   "x": 0,
+   "y": 0,
+   "scaleX": 1,
+   "scaleY": 1,
+   "visible": true
+  },
+  "face": {
+   "x": 0,
+   "y": 0,
+   "opacity": 0.78
+  },
+  "eyeL": {
+   "solo": "closed",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeR": {
+   "solo": "closed",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "small",
+   "open": 0,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 0.5,
+   "cometAngle": 0,
+   "color": null
+  },
+  "fx": {
+   "zzz": 0.2
+  },
+  "wardrobe": [
+   "nightcap"
+  ]
+ },
+ "Charging": {
+  "title_ar": "بتشحن",
+  "body": {
+   "x": 0,
+   "y": 0,
+   "rotation": 0,
+   "scaleX": 1,
+   "scaleY": 1
+  },
+  "screen": {
+   "x": 0,
+   "y": 0,
+   "scaleX": 1,
+   "scaleY": 1,
+   "visible": true
+  },
+  "face": {
+   "x": 0,
+   "y": 0,
+   "opacity": 1
+  },
+  "eyeL": {
+   "solo": "closed",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeR": {
+   "solo": "closed",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "smile",
+   "open": 0,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 0,
+    "scaleX": 1,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 1,
+   "cometAngle": 0,
+   "color": "#7CF5C8"
+  },
+  "fx": {
+   "battery": 0.7
+  }
+ },
+ "Listening": {
+  "title_ar": "بتسمع",
+  "body": {
+   "x": 0,
+   "y": 0,
+   "rotation": 6,
+   "scaleX": 1,
+   "scaleY": 1
+  },
+  "screen": {
+   "x": 21.6,
+   "y": 0,
+   "scaleX": 0.96,
+   "scaleY": 1,
+   "visible": true
+  },
+  "face": {
+   "x": 7.8,
+   "y": 0,
+   "opacity": 1
+  },
+  "eyeL": {
+   "solo": "oval",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeR": {
+   "solo": "oval",
+   "scale": 1,
+   "scaleY": 1,
+   "lid": 0
+  },
+  "eyeSpiralRotation": 0,
+  "mouth": {
+   "solo": "small",
+   "open": 0,
+   "scaleX": 1
+  },
+  "ears": {
+   "L": {
+    "x": 16.99,
+    "scaleX": 1,
+    "front": true
+   },
+   "R": {
+    "x": 12.1,
+    "scaleX": 0.87,
+    "front": true
+   }
+  },
+  "rings": {
+   "rotation": 0,
+   "scale": 1,
+   "opacity": 1,
+   "cometAngle": 0,
+   "color": null
+  },
+  "fx": {
+   "waves": 1,
+   "wavesPhase": 0.2
+  }
+ }
+}

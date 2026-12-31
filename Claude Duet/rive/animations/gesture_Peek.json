@@ -1,0 +1,1847 @@
+{
+ "name": "Peek",
+ "title_ar": "البصبصة",
+ "role_ar": "إشعار جديد وصل — Vee بتبص عليه بفضول",
+ "description_ar": "تميل على جنب كأنها بتبص من ورا حيطة، عيونها تضيق بفضول، ترمش، وبعدين تتعدل وتبتسم.",
+ "fps_in_gif": 10,
+ "duration_ms": 3000,
+ "loop": true,
+ "rive_timeline": {
+  "name": "gesture_Peek",
+  "duration_s": 3,
+  "keys_every_s": 0.1,
+  "interpolation": "cubic for x/y/rotation/scale, hold for solo"
+ },
+ "frames": [
+  {
+   "frame": 0,
+   "time_ms": 0,
+   "body": {
+    "x": 0,
+    "y": 0,
+    "rotation": 0,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 0,
+    "y": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 0,
+    "y": 0,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 0,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 1,
+   "time_ms": 100,
+   "body": {
+    "x": 0,
+    "y": 1.25,
+    "rotation": 0,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 0,
+    "y": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 0,
+    "y": 0,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 12,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 2,
+   "time_ms": 200,
+   "body": {
+    "x": 1.65,
+    "y": 2.44,
+    "rotation": 0.91,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 2.53,
+    "y": -0.21,
+    "scaleX": 1,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 0.91,
+    "y": -0.08,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": -0.01
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": -0.01
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 1.99,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 1.42,
+     "scaleX": 0.98,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 24,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 3,
+   "time_ms": 300,
+   "body": {
+    "x": 9.88,
+    "y": 3.53,
+    "rotation": 5.43,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 15.11,
+    "y": -1.28,
+    "scaleX": 0.97,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 5.46,
+    "y": -0.49,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.98,
+    "scaleY": 1,
+    "lid": -0.06
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.98,
+    "scaleY": 1,
+    "lid": -0.06
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 11.89,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 8.46,
+     "scaleX": 0.91,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 36,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 4,
+   "time_ms": 400,
+   "body": {
+    "x": 17.91,
+    "y": 4.46,
+    "rotation": 9.85,
+    "scaleX": 1,
+    "scaleY": 1.01
+   },
+   "screen": {
+    "x": 27.4,
+    "y": -2.33,
+    "scaleX": 0.95,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 9.9,
+    "y": -0.9,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.96,
+    "scaleY": 1,
+    "lid": -0.11
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.96,
+    "scaleY": 1,
+    "lid": -0.11
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 21.56,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 15.35,
+     "scaleX": 0.83,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 48,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 5,
+   "time_ms": 500,
+   "body": {
+    "x": 25.61,
+    "y": 5.2,
+    "rotation": 14.08,
+    "scaleX": 1,
+    "scaleY": 1.01
+   },
+   "screen": {
+    "x": 39.18,
+    "y": -3.33,
+    "scaleX": 0.93,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 14.15,
+    "y": -1.28,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.94,
+    "scaleY": 1,
+    "lid": -0.16
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.94,
+    "scaleY": 1,
+    "lid": -0.16
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 30.82,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 21.94,
+     "scaleX": 0.76,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 60,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 6,
+   "time_ms": 600,
+   "body": {
+    "x": 32.82,
+    "y": 5.71,
+    "rotation": 18.05,
+    "scaleX": 1,
+    "scaleY": 1.01
+   },
+   "screen": {
+    "x": 50.21,
+    "y": -4.27,
+    "scaleX": 0.92,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 18.13,
+    "y": -1.64,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.92,
+    "scaleY": 1,
+    "lid": -0.21
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.92,
+    "scaleY": 1,
+    "lid": -0.21
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 39.5,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 28.12,
+     "scaleX": 0.69,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 72,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 7,
+   "time_ms": 700,
+   "body": {
+    "x": 39.41,
+    "y": 5.97,
+    "rotation": 21.67,
+    "scaleX": 1,
+    "scaleY": 1.01
+   },
+   "screen": {
+    "x": 60.29,
+    "y": -5.12,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 21.77,
+    "y": -1.97,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 47.43,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 33.76,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 84,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 8,
+   "time_ms": 800,
+   "body": {
+    "x": 40,
+    "y": 5.97,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 1.01
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 96,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 9,
+   "time_ms": 900,
+   "body": {
+    "x": 40,
+    "y": 5.71,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 1.01
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 108,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 10,
+   "time_ms": 1000,
+   "body": {
+    "x": 40,
+    "y": 5.2,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 1.01
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 120,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 11,
+   "time_ms": 1100,
+   "body": {
+    "x": 40,
+    "y": 4.46,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 1.01
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 132,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 12,
+   "time_ms": 1200,
+   "body": {
+    "x": 40,
+    "y": 3.53,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 144,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 13,
+   "time_ms": 1300,
+   "body": {
+    "x": 40,
+    "y": 2.44,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 0.36,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 0.36,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 156,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 14,
+   "time_ms": 1400,
+   "body": {
+    "x": 40,
+    "y": 1.25,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 0.36,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 0.36,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 168,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 15,
+   "time_ms": 1500,
+   "body": {
+    "x": 40,
+    "y": 0,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 180,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 16,
+   "time_ms": 1600,
+   "body": {
+    "x": 40,
+    "y": -1.25,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 192,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 17,
+   "time_ms": 1700,
+   "body": {
+    "x": 40,
+    "y": -2.44,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 204,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 18,
+   "time_ms": 1800,
+   "body": {
+    "x": 40,
+    "y": -3.53,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 216,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 19,
+   "time_ms": 1900,
+   "body": {
+    "x": 40,
+    "y": -4.46,
+    "rotation": 22,
+    "scaleX": 1,
+    "scaleY": 0.99
+   },
+   "screen": {
+    "x": 61.2,
+    "y": -5.2,
+    "scaleX": 0.9,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 22.1,
+    "y": -2,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.9,
+    "scaleY": 1,
+    "lid": -0.25
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 48.14,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 34.27,
+     "scaleX": 0.62,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 228,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 20,
+   "time_ms": 2000,
+   "body": {
+    "x": 35.53,
+    "y": -5.2,
+    "rotation": 19.54,
+    "scaleX": 1,
+    "scaleY": 0.99
+   },
+   "screen": {
+    "x": 54.37,
+    "y": -4.62,
+    "scaleX": 0.91,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 19.63,
+    "y": -1.78,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.91,
+    "scaleY": 1,
+    "lid": -0.22
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.91,
+    "scaleY": 1,
+    "lid": -0.22
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 42.77,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 30.45,
+     "scaleX": 0.66,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 240,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 21,
+   "time_ms": 2100,
+   "body": {
+    "x": 28.56,
+    "y": -5.71,
+    "rotation": 15.71,
+    "scaleX": 1,
+    "scaleY": 0.99
+   },
+   "screen": {
+    "x": 43.69,
+    "y": -3.71,
+    "scaleX": 0.93,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 15.78,
+    "y": -1.43,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.93,
+    "scaleY": 1,
+    "lid": -0.18
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.93,
+    "scaleY": 1,
+    "lid": -0.18
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 34.37,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 24.47,
+     "scaleX": 0.73,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 252,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 22,
+   "time_ms": 2200,
+   "body": {
+    "x": 21.04,
+    "y": -5.97,
+    "rotation": 11.57,
+    "scaleX": 1,
+    "scaleY": 0.99
+   },
+   "screen": {
+    "x": 32.19,
+    "y": -2.73,
+    "scaleX": 0.95,
+    "scaleY": 0.99,
+    "visible": true
+   },
+   "face": {
+    "x": 11.62,
+    "y": -1.05,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.95,
+    "scaleY": 1,
+    "lid": -0.13
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.95,
+    "scaleY": 1,
+    "lid": -0.13
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "small",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 25.32,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 18.03,
+     "scaleX": 0.8,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 264,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 23,
+   "time_ms": 2300,
+   "body": {
+    "x": 13.12,
+    "y": -5.97,
+    "rotation": 7.22,
+    "scaleX": 1,
+    "scaleY": 0.99
+   },
+   "screen": {
+    "x": 20.07,
+    "y": -1.71,
+    "scaleX": 0.97,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 7.25,
+    "y": -0.66,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.97,
+    "scaleY": 1,
+    "lid": -0.08
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.97,
+    "scaleY": 1,
+    "lid": -0.08
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 15.79,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 11.24,
+     "scaleX": 0.87,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 276,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 24,
+   "time_ms": 2400,
+   "body": {
+    "x": 4.95,
+    "y": -5.71,
+    "rotation": 2.73,
+    "scaleX": 1,
+    "scaleY": 0.99
+   },
+   "screen": {
+    "x": 7.58,
+    "y": -0.64,
+    "scaleX": 0.99,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 2.74,
+    "y": -0.25,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 0.99,
+    "scaleY": 1,
+    "lid": -0.03
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 0.99,
+    "scaleY": 1,
+    "lid": -0.03
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 5.96,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 4.25,
+     "scaleX": 0.95,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 288,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 25,
+   "time_ms": 2500,
+   "body": {
+    "x": 0,
+    "y": -5.2,
+    "rotation": 0,
+    "scaleX": 1,
+    "scaleY": 0.99
+   },
+   "screen": {
+    "x": 0,
+    "y": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 0,
+    "y": 0,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "oval",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeR": {
+    "solo": "oval",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 300,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 26,
+   "time_ms": 2600,
+   "body": {
+    "x": 0,
+    "y": -4.46,
+    "rotation": 0,
+    "scaleX": 1,
+    "scaleY": 0.99
+   },
+   "screen": {
+    "x": 0,
+    "y": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 0,
+    "y": 0,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "happy",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeR": {
+    "solo": "happy",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 312,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 27,
+   "time_ms": 2700,
+   "body": {
+    "x": 0,
+    "y": -3.53,
+    "rotation": 0,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 0,
+    "y": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 0,
+    "y": 0,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "happy",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeR": {
+    "solo": "happy",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 324,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 28,
+   "time_ms": 2800,
+   "body": {
+    "x": 0,
+    "y": -2.44,
+    "rotation": 0,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 0,
+    "y": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 0,
+    "y": 0,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "happy",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeR": {
+    "solo": "happy",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 336,
+    "color": null
+   },
+   "fx": {}
+  },
+  {
+   "frame": 29,
+   "time_ms": 2900,
+   "body": {
+    "x": 0,
+    "y": -1.25,
+    "rotation": 0,
+    "scaleX": 1,
+    "scaleY": 1
+   },
+   "screen": {
+    "x": 0,
+    "y": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "visible": true
+   },
+   "face": {
+    "x": 0,
+    "y": 0,
+    "opacity": 1
+   },
+   "eyeL": {
+    "solo": "happy",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeR": {
+    "solo": "happy",
+    "scale": 1,
+    "scaleY": 1,
+    "lid": 0
+   },
+   "eyeSpiralRotation": 0,
+   "mouth": {
+    "solo": "smile",
+    "open": 0,
+    "scaleX": 1
+   },
+   "ears": {
+    "L": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    },
+    "R": {
+     "x": 0,
+     "scaleX": 1,
+     "front": true
+    }
+   },
+   "rings": {
+    "rotation": 0,
+    "scale": 1,
+    "opacity": 1,
+    "cometAngle": 348,
+    "color": null
+   },
+   "fx": {}
+  }
+ ]
+}

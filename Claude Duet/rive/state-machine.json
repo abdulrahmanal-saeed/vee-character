@@ -1,0 +1,445 @@
+{
+  "artboard": {
+    "name": "Vee",
+    "width": 1000,
+    "height": 1000,
+    "origin": [
+      500,
+      500
+    ],
+    "note_ar": "كل الملفات في rive/svg على نفس الأرتبورد ونفس الإحداثيات"
+  },
+  "state_machine": "VeeMachine",
+  "inputs": [
+    {
+      "name": "mood",
+      "type": "number",
+      "default": 0,
+      "values": {
+        "0": "Idle",
+        "1": "Listening",
+        "2": "Thinking",
+        "3": "Speaking",
+        "4": "Wink",
+        "5": "Delight",
+        "6": "Confused",
+        "7": "Shield",
+        "8": "Alert",
+        "9": "Surprised",
+        "10": "Sleepy"
+      },
+      "note_ar": "نفس المشاعر العشرة في Main Character + Idle"
+    },
+    {
+      "name": "expression",
+      "type": "number",
+      "default": 0,
+      "values": {
+        "0": "Idle",
+        "1": "Happy",
+        "2": "Wink",
+        "3": "Curious",
+        "4": "Worried",
+        "5": "Surprised",
+        "6": "Focus",
+        "7": "Love",
+        "8": "StarStruck",
+        "9": "Sleepy",
+        "10": "Charging",
+        "11": "Listening"
+      },
+      "note_ar": "تعبير ثابت فوق المود (0 = من غير)"
+    },
+    {
+      "name": "g_Charging",
+      "type": "trigger",
+      "note_ar": "الشحن — لما الموبايل يتوصل بالشاحن"
+    },
+    {
+      "name": "g_Summoned",
+      "type": "trigger",
+      "note_ar": "النداء — لما المستخدم يقول \"Hey Vee\" أو يضغط زرارها"
+    },
+    {
+      "name": "g_Nod",
+      "type": "trigger",
+      "note_ar": "الموافقة — تمام / اتنفذ — بديل أوضح للغمزة لما الأمر يخلص"
+    },
+    {
+      "name": "g_Shake",
+      "type": "trigger",
+      "note_ar": "الاعتذار — مقدرتش أنفذ / مش متاح دلوقتي"
+    },
+    {
+      "name": "g_Searching",
+      "type": "trigger",
+      "note_ar": "البحث — بتدوّر في الملفات / النت / الإشعارات"
+    },
+    {
+      "name": "g_Thanks",
+      "type": "trigger",
+      "note_ar": "الامتنان — لما المستخدم يقول شكرًا أو يمدحها"
+    },
+    {
+      "name": "g_WakeUp",
+      "type": "trigger",
+      "note_ar": "الصحيان — أول ما الموبايل يتفتح الصبح، أو بعد هزّة تصحّيها"
+    },
+    {
+      "name": "g_Dizzy",
+      "type": "trigger",
+      "note_ar": "الدوخة — لما المستخدم يحدفها من طرف الشاشة للطرف التاني أو يهز الموبايل جامد"
+    },
+    {
+      "name": "g_Giggle",
+      "type": "trigger",
+      "note_ar": "الضحك — نكتة، أو رد ظريف من المستخدم"
+    },
+    {
+      "name": "g_Peek",
+      "type": "trigger",
+      "note_ar": "البصبصة — إشعار جديد وصل — Vee بتبص عليه بفضول"
+    },
+    {
+      "name": "g_Spin",
+      "type": "trigger",
+      "note_ar": "اللفة — احتفال كبير: هدف اتحقق، أو أول مرة تلبس طقم جديد"
+    },
+    {
+      "name": "g_Shy",
+      "type": "trigger",
+      "note_ar": "الكسوف — لما المستخدم يمدحها جامد أو يقولها بحبك"
+    },
+    {
+      "name": "g_Dance",
+      "type": "trigger",
+      "note_ar": "الرقص — وأنت بتشغل مزيكا (ولو لابسة السماعة بتنبض مع الإيقاع)"
+    },
+    {
+      "name": "g_LowBattery",
+      "type": "trigger",
+      "note_ar": "البطارية الضعيفة — البطارية أقل من ١٥٪"
+    },
+    {
+      "name": "g_Waiting",
+      "type": "trigger",
+      "note_ar": "الانتظار — مستنية رد المستخدم أو تأكيده"
+    },
+    {
+      "name": "tiltX",
+      "type": "number",
+      "range": [
+        -100,
+        100
+      ],
+      "default": 0,
+      "note_ar": "الميل يمين/شمال (الجيروسكوب)"
+    },
+    {
+      "name": "tiltY",
+      "type": "number",
+      "range": [
+        -100,
+        100
+      ],
+      "default": 0,
+      "note_ar": "الميل قدام/ورا"
+    },
+    {
+      "name": "voiceLevel",
+      "type": "number",
+      "range": [
+        0,
+        100
+      ],
+      "default": 0,
+      "note_ar": "شدة الصوت"
+    },
+    {
+      "name": "sleepy",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "battery",
+      "type": "number",
+      "range": [
+        0,
+        100
+      ],
+      "default": 100,
+      "note_ar": "لشاشة البطارية في Charging و LowBattery"
+    },
+    {
+      "name": "beat",
+      "type": "number",
+      "range": [
+        0,
+        100
+      ],
+      "default": 0,
+      "note_ar": "نبض المزيكا للسماعة"
+    },
+    {
+      "name": "weather",
+      "type": "number",
+      "default": 0,
+      "values": {
+        "0": "none",
+        "1": "sun",
+        "2": "rain",
+        "3": "cloud",
+        "4": "night"
+      }
+    },
+    {
+      "name": "earStyle",
+      "type": "number",
+      "default": 0,
+      "values": {
+        "0": "silver",
+        "1": "gold",
+        "2": "copper",
+        "3": "ice"
+      }
+    },
+    {
+      "name": "acc_head",
+      "type": "number",
+      "default": 0,
+      "values": {
+        "0": "none",
+        "1": "nightcap",
+        "2": "partyhat",
+        "3": "grad",
+        "4": "cap",
+        "5": "headset",
+        "6": "hoodie",
+        "7": "beanie",
+        "8": "flowercrown",
+        "9": "crown"
+      }
+    },
+    {
+      "name": "acc_ears",
+      "type": "number",
+      "default": 0,
+      "values": {
+        "0": "none",
+        "1": "earmuffs",
+        "2": "headphones"
+      }
+    },
+    {
+      "name": "acc_face",
+      "type": "number",
+      "default": 0,
+      "values": {
+        "0": "none",
+        "1": "glasses",
+        "2": "visor",
+        "3": "sunglasses"
+      }
+    },
+    {
+      "name": "acc_body",
+      "type": "number",
+      "default": 0,
+      "values": {
+        "0": "none",
+        "1": "scarf",
+        "2": "bowtie",
+        "3": "suit",
+        "4": "cape"
+      }
+    },
+    {
+      "name": "acc_charm",
+      "type": "number",
+      "default": 0,
+      "values": {
+        "0": "none",
+        "1": "lantern",
+        "2": "umbrella",
+        "3": "balloon"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "name": "Base",
+      "states": [
+        "Idle (loop, animations/idle.json)",
+        "Listening (loop)",
+        "Thinking (loop)",
+        "Speaking (loop)",
+        "Wink (loop)",
+        "Delight (loop)",
+        "Confused (loop)",
+        "Shield (loop)",
+        "Alert (loop)",
+        "Surprised (loop)",
+        "Sleepy (loop)"
+      ],
+      "transitions": "Any State → <mood> when mood == n; duration 200ms; Sleepy also when sleepy == true",
+      "note_ar": "المود الأساسي. الحركات اللي في Main Character تتعمل timelines هنا (مرجعها الـGIF العشرة)."
+    },
+    {
+      "name": "Gesture",
+      "states": [
+        "Empty",
+        "gesture_Charging (one-shot, 3 s)",
+        "gesture_Summoned (one-shot, 3 s)",
+        "gesture_Nod (one-shot, 3 s)",
+        "gesture_Shake (one-shot, 3 s)",
+        "gesture_Searching (one-shot, 3 s)",
+        "gesture_Thanks (one-shot, 3 s)",
+        "gesture_WakeUp (one-shot, 3 s)",
+        "gesture_Dizzy (one-shot, 3 s)",
+        "gesture_Giggle (one-shot, 3 s)",
+        "gesture_Peek (one-shot, 3 s)",
+        "gesture_Spin (one-shot, 3 s)",
+        "gesture_Shy (one-shot, 3 s)",
+        "gesture_Dance (one-shot, 3 s)",
+        "gesture_LowBattery (one-shot, 3 s)",
+        "gesture_Waiting (one-shot, 3 s)"
+      ],
+      "transitions": "Empty → gesture_X on trigger g_X (duration 0); gesture_X → Empty on exit time 100% (duration 250ms)",
+      "note_ar": "طبقة فوق Base. الإيماءة بتغطي المود وترجع له لوحدها."
+    },
+    {
+      "name": "Expression",
+      "states": [
+        "None",
+        "Idle",
+        "Happy",
+        "Wink",
+        "Curious",
+        "Worried",
+        "Surprised",
+        "Focus",
+        "Love",
+        "StarStruck",
+        "Sleepy",
+        "Charging",
+        "Listening"
+      ],
+      "transitions": "Any State → <expression> when expression == n; 150ms"
+    },
+    {
+      "name": "Look",
+      "states": [
+        "LookBlend (2D additive: look_left/look_right by tiltX, look_up/look_down by tiltY)"
+      ],
+      "note_ar": "لو الـ2D blend مش متاح: طبقتين 1D، واحدة لـ tiltX وواحدة لـ tiltY. الحلقة بتاخد rotation = −tiltX × 0.18°"
+    },
+    {
+      "name": "Voice",
+      "states": [
+        "VoiceBlend (1D: voice_0 → voice_100 by voiceLevel)"
+      ],
+      "note_ar": "additive على الفم والحلقات بس"
+    },
+    {
+      "name": "Blink",
+      "states": [
+        "blink loop (6 s, blinks at 2.1 s and 5.0 s)"
+      ],
+      "note_ar": "ممكن تتوقف في Sleepy"
+    },
+    {
+      "name": "Weather",
+      "states": [
+        "none",
+        "sun",
+        "rain",
+        "cloud",
+        "night"
+      ],
+      "transitions": "Any State → state when weather == n; 600ms"
+    },
+    {
+      "name": "Ears",
+      "states": [
+        "silver",
+        "gold",
+        "copper",
+        "ice"
+      ],
+      "transitions": "when earStyle == n; 0ms (Solo switch)"
+    },
+    {
+      "name": "Wardrobe_head",
+      "states": [
+        "none",
+        "nightcap",
+        "partyhat",
+        "grad",
+        "cap",
+        "headset",
+        "hoodie",
+        "beanie",
+        "flowercrown",
+        "crown"
+      ],
+      "transitions": "when acc_head == n; 150ms (fade + small pop)"
+    },
+    {
+      "name": "Wardrobe_ears",
+      "states": [
+        "none",
+        "earmuffs",
+        "headphones"
+      ],
+      "transitions": "when acc_ears == n; 150ms (fade + small pop)"
+    },
+    {
+      "name": "Wardrobe_face",
+      "states": [
+        "none",
+        "glasses",
+        "visor",
+        "sunglasses"
+      ],
+      "transitions": "when acc_face == n; 150ms (fade + small pop)"
+    },
+    {
+      "name": "Wardrobe_body",
+      "states": [
+        "none",
+        "scarf",
+        "bowtie",
+        "suit",
+        "cape"
+      ],
+      "transitions": "when acc_body == n; 150ms (fade + small pop)"
+    },
+    {
+      "name": "Wardrobe_charm",
+      "states": [
+        "none",
+        "lantern",
+        "umbrella",
+        "balloon"
+      ],
+      "transitions": "when acc_charm == n; 150ms (fade + small pop)"
+    }
+  ],
+  "timings": {
+    "gesture_frame_ms": 100,
+    "gesture_frames": 30,
+    "gesture_duration_s": 3,
+    "rive_fps": 60,
+    "face_centre_in_640x360": [
+      320,
+      180
+    ],
+    "face_diameter_px": 200
+  },
+  "rules_ar": [
+    "حاجة واحدة في كل slot للدولاب، و0 = مفيش.",
+    "نضارة القراءة تتلبس لوحدها في g_Searching والتعبير Focus (التطبيق يحط acc_face).",
+    "الإيماءة لازم ترجع لنفس وضع البداية في آخر فريم عشان التكرار.",
+    "ممنوع أي إكسسوار يغطي العينين غير قناع الخصوصية."
+  ]
+}
