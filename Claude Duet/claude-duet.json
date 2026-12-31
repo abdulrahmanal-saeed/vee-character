@@ -1,0 +1,361 @@
+{
+  "name": "Vee — Claude Duet concepts",
+  "author": "Claude (Anthropic) via Claude Duet",
+  "version": "0.1",
+  "updated": "2026-12-31",
+  "based_on": "Main Character/character.json v0.5 (assets quoted read-only, not modified)",
+  "rig": {
+    "file": "rig/vee-rig.js",
+    "static_svg": "rig/vee-rig.svg",
+    "world": {
+      "viewBox": "0 0 1000 1000",
+      "shell_center": [
+        500,
+        500
+      ],
+      "shell_radius": 300
+    },
+    "layers": [
+      "shadow",
+      "ring",
+      "ears",
+      "shell",
+      "screen",
+      "face",
+      "highlight",
+      "acc",
+      "fx"
+    ],
+    "mapping_to_original": {
+      "scale": 1.4233333333333333,
+      "offset": 88.33333333333337,
+      "note": "rig world -> Main Character 1600x1600 canvas"
+    }
+  },
+  "gesture_frame": {
+    "width": 640,
+    "height": 360,
+    "frames": 30,
+    "frame_ms": 100,
+    "face_cx": 320,
+    "face_cy": 180,
+    "face_diameter": 200
+  },
+  "poses_note": "Same meaning as Main Character poses: anchor (cx, cy, diameter) in the 640x360 frame. All new gestures share one anchor; motion_px is how far the body moves vertically during the loop.",
+  "poses": {
+    "Charging": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -2,
+        "y_max": 2
+      }
+    },
+    "Summoned": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -13.8,
+        "y_max": 5.9
+      }
+    },
+    "Nod": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -1.3,
+        "y_max": 5.9
+      }
+    },
+    "Shake": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -2,
+        "y_max": 2
+      }
+    },
+    "Searching": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -2,
+        "y_max": 2
+      }
+    },
+    "Thanks": {
+      "cx": 320,
+      "cy": 180,
+      "diameter": 200,
+      "source_height": 360,
+      "animated": true,
+      "motion_px": {
+        "y_min": -2,
+        "y_max": 2
+      }
+    }
+  },
+  "gestures": [
+    {
+      "id": "Charging",
+      "title_ar": "الشحن",
+      "role_ar": "لما الموبايل يتوصل بالشاحن",
+      "description_ar": "Vee مغمضة ومرتاحة، بطارية على الشاشة بتتملى، والحلقة المدارية بتنوّر أخضر ونقطة ضوء بتلف حواليها.",
+      "file": "assets/gestures/Charging.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Summoned",
+      "title_ar": "النداء",
+      "role_ar": "لما المستخدم يقول \"Hey Vee\" أو يضغط زرارها",
+      "description_ar": "Vee سرحانة وباصة لتحت، موجات صوت توصل لودنها، تفوق بنطة صغيرة، تلف ناحية اللي بينادي وتبتسم.",
+      "file": "assets/gestures/Summoned.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Nod",
+      "title_ar": "الموافقة",
+      "role_ar": "تمام / اتنفذ — بديل أوضح للغمزة لما الأمر يخلص",
+      "description_ar": "إيماءتين بالراس لتحت ولفوق بعيون فرحانة، وبعدها علامة صح صغيرة تظهر جنبها.",
+      "file": "assets/gestures/Nod.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Shake",
+      "title_ar": "الاعتذار",
+      "role_ar": "مقدرتش أنفذ / مش متاح دلوقتي",
+      "description_ar": "تهز راسها يمين وشمال بلطف بعيون قلقانة وفم متموج، وبعدها ترجع لنص ابتسامة.",
+      "file": "assets/gestures/Shake.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Searching",
+      "title_ar": "البحث",
+      "role_ar": "بتدوّر في الملفات / النت / الإشعارات",
+      "description_ar": "خط مسح بيعدي على الشاشة، العيون بتبص يمين وشمال وفوق، النقطة المضيئة بتلف أسرع، وفي الآخر \"لقيتها\" بلمعة.",
+      "file": "assets/gestures/Searching.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    {
+      "id": "Thanks",
+      "title_ar": "الامتنان",
+      "role_ar": "لما المستخدم يقول شكرًا أو يمدحها",
+      "description_ar": "العيون تصغر وتتحول لقلوب، خدود وردي خفيف، قلوب صغيرة تطلع لفوق، وتتمايل يمين وشمال.",
+      "file": "assets/gestures/Thanks.gif",
+      "width": 640,
+      "height": 360,
+      "frames": 30,
+      "frame_duration_ms": 100,
+      "loop": true
+    }
+  ],
+  "expressions": {
+    "Idle": {
+      "title_ar": "هادية",
+      "pose": {}
+    },
+    "Happy": {
+      "title_ar": "مبسوطة",
+      "pose": {
+        "eye": "happy",
+        "mouth": "grin"
+      }
+    },
+    "Wink": {
+      "title_ar": "غمزة",
+      "pose": {
+        "eyeR": "closed",
+        "mouth": "grin",
+        "tilt": -6
+      }
+    },
+    "Curious": {
+      "title_ar": "فضولية",
+      "pose": {
+        "tilt": 10,
+        "lookX": 0.35,
+        "lid": 0,
+        "lidR": -0.35,
+        "mouth": "small"
+      }
+    },
+    "Worried": {
+      "title_ar": "قلقانة",
+      "pose": {
+        "lid": 0.45,
+        "mouth": "wavy",
+        "lookY": 0.15
+      }
+    },
+    "Surprised": {
+      "title_ar": "متفاجئة",
+      "pose": {
+        "eye": "wide",
+        "mouth": "o",
+        "sy": 1.04,
+        "sx": 0.97,
+        "y": -10
+      }
+    },
+    "Focus": {
+      "title_ar": "تركيز",
+      "pose": {
+        "eye": "line",
+        "mouth": "flat",
+        "ringGlow": 0.5,
+        "screenDim": 0.15
+      }
+    },
+    "Love": {
+      "title_ar": "امتنان",
+      "pose": {
+        "eye": "heart",
+        "mouth": "grin",
+        "fx": {
+          "blush": 1
+        }
+      }
+    },
+    "StarStruck": {
+      "title_ar": "منبهرة",
+      "pose": {
+        "eye": "star",
+        "mouth": "open",
+        "mouthOpen": 0.6
+      }
+    },
+    "Sleepy": {
+      "title_ar": "نعسانة",
+      "pose": {
+        "eye": "closed",
+        "mouth": "small",
+        "screenDim": 0.4,
+        "ringGlow": 0.5,
+        "acc": [
+          "nightcap"
+        ],
+        "fx": {
+          "zzz": 0.2
+        }
+      }
+    },
+    "Charging": {
+      "title_ar": "بتشحن",
+      "pose": {
+        "eye": "closed",
+        "fx": {
+          "battery": 0.7
+        },
+        "ringColor": "#7CF5C8"
+      }
+    },
+    "Listening": {
+      "title_ar": "بتسمع",
+      "pose": {
+        "lookX": 0.3,
+        "tilt": 6,
+        "mouth": "small",
+        "fx": {
+          "waves": 1,
+          "wavesPhase": 0.2
+        }
+      }
+    }
+  },
+  "accessories": {
+    "nightcap": {
+      "slot": "head",
+      "title_ar": "طاقية النوم",
+      "when_ar": "وضع النوم بعد منتصف الليل"
+    },
+    "partyhat": {
+      "slot": "head",
+      "title_ar": "قبعة الحفلة",
+      "when_ar": "عيد ميلاد / رأس السنة"
+    },
+    "grad": {
+      "slot": "head",
+      "title_ar": "قبعة التخرج",
+      "when_ar": "وضع التعلم / إنجاز كورس"
+    },
+    "cap": {
+      "slot": "head",
+      "title_ar": "كاب الشمس",
+      "when_ar": "طقس مشمس / خروج"
+    },
+    "headset": {
+      "slot": "head",
+      "title_ar": "سماعة المكالمات",
+      "when_ar": "أثناء مكالمة أو وضع الاجتماع"
+    },
+    "scarf": {
+      "slot": "body",
+      "title_ar": "كوفية الشتا",
+      "when_ar": "طقس بارد"
+    },
+    "lantern": {
+      "slot": "charm",
+      "title_ar": "فانوس رمضان",
+      "when_ar": "رمضان والعيد — يتعلق في الحلقة المدارية"
+    },
+    "glasses": {
+      "slot": "face",
+      "title_ar": "نضارة القراءة",
+      "when_ar": "وضع القراءة / الملخصات"
+    },
+    "visor": {
+      "slot": "face",
+      "title_ar": "قناع الخصوصية",
+      "when_ar": "وضع الحماية — Vee مش بتسمع ولا بتشوف"
+    }
+  },
+  "themes_proposed": [
+    {
+      "id": "graphite",
+      "name_ar": "جرافيت",
+      "hex": "#4A4E5C",
+      "use_ar": "الوضع الليلي"
+    },
+    {
+      "id": "pearl",
+      "name_ar": "لؤلؤي",
+      "hex": "#8C86A8",
+      "use_ar": "هادي ومحايد للشغل"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vee — Claude Duet</title>
+<style>
+  :root { --ink:#241a4d; --muted:#5d5480; --accent:#614FAF; --line:rgba(97,79,175,.16); }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif; color:var(--ink);
+    background: radial-gradient(1000px 520px at 85% -10%, #e9e2ff 0%, transparent 60%), linear-gradient(180deg,#fffdf9,#f4efff 70%,#eee7ff); min-height:100vh; }
+  .wrap { max-width:1180px; margin:0 auto; padding:28px 18px 70px; }
+  h1 { font-size:clamp(30px,4.6vw,50px); margin:4px 0 8px; }
+  h2 { font-size:24px; margin:40px 0 10px; }
+  .eyebrow { color:var(--accent); font-weight:700; font-size:13px; letter-spacing:.04em; margin:0; }
+  .lead, .sub { color:var(--muted); line-height:1.85; margin:0 0 14px; max-width:75ch; }
+  .panel { background:rgba(255,255,255,.78); border:1px solid #fff; border-radius:24px; box-shadow:0 16px 40px rgba(64,46,140,.08); }
+  .studio { display:grid; grid-template-columns: minmax(280px, 1.1fr) 1fr; gap:18px; }
+  @media (max-width: 860px) { .studio { grid-template-columns: 1fr; } }
+  #stage { aspect-ratio:1/1; display:grid; place-items:center; border-radius:24px;
+    background: radial-gradient(circle at 50% 42%, #fff 0%, #efeaff 60%, #e7e0fb 100%); overflow:hidden; }
+  #stage svg { width:100%; height:100%; display:block; }
+  .controls { padding:18px 20px; }
+  .controls h3 { margin:16px 0 8px; font-size:15px; color:var(--muted); }
+  .controls h3:first-child { margin-top:0; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; }
+  button.chip { font:inherit; font-size:14px; font-weight:600; cursor:pointer; border:1px solid var(--line); background:#fff;
+    padding:8px 13px; border-radius:999px; color:var(--ink); }
+  button.chip[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:transparent; }
+  .sw { width:34px; height:34px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px var(--line); cursor:pointer; padding:0; }
+  .sw[aria-pressed="true"] { box-shadow:0 0 0 3px var(--ink); }
+  input[type=color] { width:44px; height:34px; border:none; background:none; padding:0; cursor:pointer; }
+  .note { font-size:13px; color:var(--muted); line-height:1.7; margin:10px 0 0; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:14px; }
+  .card { padding:12px; }
+  .card img { width:100%; border-radius:14px; display:block; background:#f1f0f4; }
+  .card h4 { margin:10px 4px 4px; font-size:17px; }
+  .card p { margin:0 4px; color:var(--muted); font-size:14px; line-height:1.7; }
+  .card code { font-size:12px; direction:ltr; display:inline-block; }
+  figure { margin:0 0 14px; padding:12px; }
+  figure img { width:100%; border-radius:14px; display:block; }
+  figcaption { color:var(--muted); font-size:14px; line-height:1.7; padding:8px 4px 0; }
+  .compare { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .compare img, .compare .svgbox { width:100%; aspect-ratio:1/1; border-radius:18px; background:#fff; display:block; }
+  .compare .svgbox svg { width:100%; height:100%; }
+  footer { margin-top:44px; color:var(--muted); font-size:13px; line-height:1.8; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Claude Duet · Vee concepts v0.1</p>
+  <h1>Vee — الشاشة هي الوش</h1>
+  <p class="lead">معاينة حية لريج Vee الفيكتور: كل جزء طبقة لوحده (القشرة، الشاشة، العينين والفم، الأذنين، الحلقة المدارية، الإكسسوارات). جرّب الألوان والتعبيرات والإيماءات الجديدة، وحرّك الماوس أو صباعك فوق Vee عشان تبص ناحيتك.</p>
+
+  <section class="studio">
+    <div class="panel" style="padding:12px"><div id="stage" aria-label="Vee live"></div></div>
+    <div class="panel controls">
+      <h3>اللون</h3>
+      <div class="row" id="themes"></div>
+      <h3>التعبير</h3>
+      <div class="row" id="exprs"></div>
+      <h3>إيماءة جديدة (نفس توقيت الـGIF: 30 فريم × 100ms)</h3>
+      <div class="row" id="gests"></div>
+      <h3>الإكسسوارات (واحد بس في كل مكان: راس / وش / جسم / تعليقة)</h3>
+      <div class="row" id="accs"></div>
+      <p class="note" id="caption">Idle — Vee بتتنفس وبترمش والنقطة بتلف على الحلقة.</p>
+    </div>
+  </section>
+
+  <h2>الإيماءات الجديدة (GIF)</h2>
+  <p class="sub">كلها 640×360، 30 فريم × 100ms، مركز الوش <code dir="ltr">(320, 180)</code> والقطر المرجعي <code dir="ltr">200</code> — نفس قواعد Main Character.</p>
+  <div class="grid" id="gifs"></div>
+
+  <h2>الأصل جنب الريج</h2>
+  <div class="compare">
+    <div class="panel" style="padding:10px"><img src="../../Main%20Character/assets/base/vee.png" alt="Vee original"><p class="note">الأصل — <code>Main Character/assets/base/vee.png</code></p></div>
+    <div class="panel" style="padding:10px"><div class="svgbox" id="vecbox"></div><p class="note">ترجمة فيكتور بطبقات — <code>rig/vee-rig.svg</code></p></div>
+  </div>
+
+  <h2>الكونسبتات</h2>
+  <figure class="panel"><img src="../concepts/01-screen-face-on-original.png" alt=""><figcaption>١. الوش من الكود فوق الريندر الأصلي: نفس قشرة Vee بالظبط، والشاشة بتعرض تعبيرات غير محدودة.</figcaption></figure>
+  <figure class="panel"><img src="../concepts/02-layered-rig.png" alt=""><figcaption>٢. الطبقات مفصولة: ظل · حلقة · قشرة · أذنين · شاشة · ملامح · لمعة · إكسسوار · الشكل الكامل.</figcaption></figure>
+  <figure class="panel"><img src="../concepts/03-face-language.png" alt=""><figcaption>٣. لغة الوش: هادية، مبسوطة، غمزة، فضولية / قلقانة، متفاجئة، تركيز، امتنان / منبهرة، نعسانة، بتشحن، بتسمع.</figcaption></figure>
+  <figure class="panel"><img src="../concepts/04-wardrobe.png" alt=""><figcaption>٤. خزانة Vee: طاقية نوم، قبعة حفلة، قبعة تخرج / كاب، سماعة مكالمات، كوفية / فانوس رمضان، نضارة قراءة، قناع الخصوصية.</figcaption></figure>
+  <figure class="panel"><img src="../concepts/05-themes.png" alt=""><figcaption>٥. الألوان كطبقة مش فلتر: الخمسة الحاليين + جرافيت ولؤلؤي (مقترحين).</figcaption></figure>
+  <figure class="panel"><img src="../concepts/07-size-audit.png" alt=""><figcaption>٦. مراجعة المقاس: قطر الوش في الإيماءات الحالية من 180 لـ 269 (فرق 49%)، والـThinking بيطلع برا الإطار لما يتظبط. الإيماءات الجديدة كلها 200.</figcaption></figure>
+
+  <footer>
+    اتعمل بـ Claude (Anthropic) في فولدر <code>Claude Duet</code>. المقاسات والألوان مأخوذة من <code>Main Character</code> (قراءة بس، من غير تعديل).
+    مصدر واحد لكل حاجة هنا: <code>rig/vee-rig.js</code>.
+  </footer>
+</div>
+
+<script src="../rig/vee-rig.js"></script>
+<script>
+(function () {
+  const V = window.VeeRig;
+  const stage = document.getElementById('stage');
+  const caption = document.getElementById('caption');
+  const state = { accent: V.SPEC.accent, expr: 'Idle', gesture: null, gStart: 0, acc: {}, lookX: 0, lookY: 0, tx: 0, ty: 0 };
+
+  const names_ar = { lavender:'لافندر', mint:'نعناعي', pink:'وردي', blue:'أزرق', copper:'نحاسي', graphite:'جرافيت (مقترح)', pearl:'لؤلؤي (مقترح)' };
+  const themes = document.getElementById('themes');
+  Object.entries(V.SPEC.themes).forEach(([id, hex]) => {
+    const b = document.createElement('button'); b.className = 'sw'; b.style.background = hex; b.title = names_ar[id] || id;
+    b.setAttribute('aria-pressed', hex === state.accent); b.onclick = () => setAccent(hex); themes.appendChild(b);
+  });
+  const pick = document.createElement('input'); pick.type = 'color'; pick.value = state.accent; pick.title = 'لون مخصص';
+  pick.oninput = () => setAccent(pick.value); themes.appendChild(pick);
+  function setAccent(hex) {
+    state.accent = hex; pick.value = hex;
+    themes.querySelectorAll('.sw').forEach(s => s.setAttribute('aria-pressed', s.style.background && rgbHex(s.style.background) === hex.toLowerCase()));
+    document.documentElement.style.setProperty('--accent', hex);
+    drawStatic();
+  }
+  function rgbHex(rgb) { const m = rgb.match(/\d+/g); return m ? '#' + m.slice(0, 3).map(n => (+n).toString(16).padStart(2, '0')).join('') : rgb; }
+
+  function chips(el, items, onClick) {
+    const box = document.getElementById(el);
+    items.forEach(([id, label]) => {
+      const b = document.createElement('button'); b.className = 'chip'; b.textContent = label; b.dataset.id = id;
+      b.setAttribute('aria-pressed', 'false'); b.onclick = () => onClick(id, b, box); box.appendChild(b);
+    });
+    return box;
+  }
+  const exprBox = chips('exprs', Object.entries(V.EXPRESSIONS).map(([k, v]) => [k, v.title_ar]), (id, b, box) => {
+    state.expr = id; state.gesture = null; mark(box, id); mark(gestBox, null);
+    caption.textContent = id + ' — ' + V.EXPRESSIONS[id].title_ar;
+  });
+  mark(exprBox, 'Idle');
+  const gestBox = chips('gests', Object.entries(V.GESTURES).map(([k, v]) => [k, v.title_ar]), (id, b, box) => {
+    state.gesture = id; state.gStart = performance.now(); mark(box, id); mark(exprBox, null);
+    caption.textContent = V.GESTURES[id].title_ar + ' — ' + V.GESTURES[id].desc_ar;
+  });
+  chips('accs', Object.entries(V.ACCESSORIES).map(([k, v]) => [k, v.title_ar]), (id, b, box) => {
+    const slot = V.ACCESSORIES[id].slot;
+    state.acc[slot] = state.acc[slot] === id ? null : id;
+    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', Object.values(state.acc).includes(x.dataset.id)));
+    caption.textContent = V.ACCESSORIES[id].title_ar + ' — ' + V.ACCESSORIES[id].when_ar;
+  });
+  function mark(box, id) { box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === id)); }
+
+  // eyes follow the pointer
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    state.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2.2));
+    state.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2.2));
+  });
+  stage.addEventListener('pointerleave', () => { state.tx = 0; state.ty = 0; });
+
+  let last = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (now - last < 33) return; last = now;
+    state.lookX += (state.tx - state.lookX) * 0.12; state.lookY += (state.ty - state.lookY) * 0.12;
+    let p;
+    const acc = Object.values(state.acc).filter(Boolean);
+    if (state.gesture) {
+      const g = V.GESTURES[state.gesture];
+      const t = (((now - state.gStart) / 100) % 30) / 30; // 30 frames x 100ms, like the GIF
+      p = g.at(t);
+    } else {
+      const sec = now / 1000;
+      const base = V.EXPRESSIONS[state.expr].pose;
+      p = Object.assign({}, V.idleAt(sec), base, { fx: Object.assign({}, base.fx || {}) });
+      if (!base.lookX) p.lookX = state.lookX * 0.8;
+      if (!base.lookY) p.lookY = state.lookY * 0.6;
+      if (base.openL != null || base.eye === 'closed') { p.openL = base.openL || 1; p.openR = base.openR || 1; }
+      if (p.fx.zzz != null) p.fx.zzz = (sec / 3) % 1;
+      if (p.fx.waves != null) p.fx.wavesPhase = sec;
+      if (p.fx.battery != null) { p.fx.battery = (sec / 6) % 1; p.fx.batteryPulse = sec; }
+    }
+    p.accent = state.accent;
+    p.acc = (p.acc || []).concat(acc.filter(a => !(p.acc || []).includes(a)));
+    stage.innerHTML = V.render(p, { id: 'live' });
+  }
+  requestAnimationFrame(frame);
+
+  function drawStatic() { document.getElementById('vecbox').innerHTML = V.render({ accent: state.accent }, { id: 'vec' }); }
+  drawStatic();
+
+  const gifs = document.getElementById('gifs');
+  const spec = V.GESTURE_FRAME;
+  Object.entries(V.GESTURES).forEach(([id, g]) => {
+    const d = document.createElement('div'); d.className = 'panel card';
+    d.innerHTML = `<img src="../assets/gestures/${id}.gif" alt="${id}" loading="lazy">
+      <h4>${g.title_ar} <code>${id}.gif</code></h4><p>${g.desc_ar}</p>
+      <p><b>الاستخدام:</b> ${g.role_ar}</p>
+      <p><code>cx=${spec.face_cx} cy=${spec.face_cy} d=${spec.face_diameter}</code></p>`;
+    gifs.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
