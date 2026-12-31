@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instinct — Vee character study</title>
+<style>
+  :root{
+    --ink:#241a4d; --muted:#5d5480; --accent:#614FAF; --soft:#ede8ff;
+    --line:rgba(97,79,175,.16); --dark:#16142a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif; color:var(--ink);
+    background:
+      radial-gradient(1100px 600px at 88% -10%, #e9e2ff 0%, transparent 60%),
+      radial-gradient(900px 520px at 4% 20%, #f3ecff 0%, transparent 55%),
+      linear-gradient(180deg,#fffdf9,#f7f2ff 70%,#efe8ff);
+    min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:34px 20px 64px}
+  header{display:flex; gap:30px; align-items:center; flex-wrap:wrap; padding:14px 0 26px}
+  .hero{width:200px; height:200px; flex:0 0 auto; display:grid; place-items:center;
+    background:radial-gradient(circle at 50% 45%, #fff 0%, #efeaff 54%, transparent 74%);
+    border-radius:50%; box-shadow:0 20px 60px rgba(97,79,175,.18)}
+  .hero img{width:94%; filter:drop-shadow(0 14px 22px rgba(65,44,150,.25))}
+  .eyebrow{font-size:13px; letter-spacing:.04em; color:var(--accent); font-weight:700; margin:0 0 6px}
+  h1{font-size:clamp(32px,5vw,52px); line-height:1.05; margin:0 0 12px}
+  .lead{font-size:17.5px; line-height:1.85; color:var(--muted); margin:0 0 18px; max-width:64ch}
+  .chips{display:flex; gap:10px; flex-wrap:wrap}
+  .chip{text-decoration:none; font-weight:700; font-size:14px; padding:10px 16px; border-radius:999px;
+    border:1px solid var(--line); background:rgba(255,255,255,.72)}
+  .chip.primary{background:var(--accent); color:#fff; border-color:transparent; box-shadow:0 10px 24px rgba(97,79,175,.28)}
+  h2{font-size:26px; margin:38px 0 8px}
+  .sub{color:var(--muted); margin:0 0 18px; line-height:1.8; font-size:15px}
+  .panel{background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.95); border-radius:26px;
+    box-shadow:0 16px 40px rgba(64,46,140,.08); padding:20px 22px}
+  .panel.dark{background:var(--dark); border-color:#2b2748}
+  .rowlabel{font-size:13px; font-weight:700; color:var(--accent); margin-bottom:12px}
+  .panel.dark .rowlabel{color:#b9a9f2}
+  .sizes{display:grid; grid-template-columns:repeat(6,1fr); gap:12px; align-items:end}
+  .cell{display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center}
+  .slot{height:230px; display:flex; align-items:flex-end; justify-content:center}
+  .px{font-size:14px; font-weight:800}
+  .note{font-size:12px; line-height:1.6; color:var(--muted); min-height:46px}
+  .panel.dark .px{color:#efeaff}
+  .panel.dark .note{color:#a9a2c9}
+  .states{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:16px}
+  .scard{background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.95); border-radius:22px;
+    box-shadow:0 14px 34px rgba(64,46,140,.08); padding:12px 12px 14px}
+  .stage{background:linear-gradient(160deg,#fff9f2,#ece5ff); border-radius:14px; overflow:hidden; height:130px;
+    display:grid; place-items:center}
+  .stage img{width:100%; display:block}
+  .scard h3{font-size:16px; margin:10px 0 2px}
+  .scard .en{font-size:11px; color:var(--accent); font-weight:700; direction:ltr; text-align:right}
+  .scard p{font-size:12.5px; line-height:1.65; color:var(--muted); margin:6px 0 0}
+  .gcards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px}
+  .gcard{background:rgba(255,255,255,.84); border:1px solid rgba(255,255,255,.95); border-radius:24px;
+    box-shadow:0 14px 34px rgba(64,46,140,.08); padding:14px 14px 16px; display:flex; flex-direction:column}
+  .gcard h3{font-size:20px; margin:0}
+  .gcard .en{font-size:11px; font-weight:700; color:var(--accent); letter-spacing:.05em; direction:ltr; text-align:right; margin:2px 0 10px}
+  .gstage{background:linear-gradient(160deg,#fff9f2,#ece5ff); border-radius:14px; overflow:hidden; margin-bottom:10px}
+  .gstage img{width:100%; display:block}
+  .gcard p{font-size:13px; line-height:1.75; color:var(--muted); margin:0 0 8px}
+  .meta{margin-top:auto; background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 10px;
+    font-size:11.5px; color:var(--muted); line-height:1.7}
+  .meta span{direction:ltr; display:inline-block; font-weight:700; color:var(--accent)}
+  .findings{display:grid; gap:12px; margin-top:14px}
+  .finding{background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px 16px; font-size:14px; line-height:1.85; color:var(--muted)}
+  .finding b{color:var(--ink)}
+  .ideas{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:16px}
+  .idea{background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.95); border-radius:20px; padding:14px 16px}
+  .idea h4{margin:0 0 6px; font-size:16px}
+  .idea p{margin:0; font-size:13.5px; line-height:1.8; color:var(--muted)}
+  .idea .why{color:var(--accent); font-weight:700}
+  figure{margin:12px 0 0; display:grid; grid-template-columns:300px 1fr; gap:18px; align-items:center;
+    background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.95); border-radius:20px; padding:12px}
+  figure img{width:100%; border-radius:12px; display:block; border:1px solid var(--line)}
+  figcaption{font-size:13.5px; color:var(--muted); line-height:1.85}
+  figcaption b{display:block; color:var(--ink); font-size:15px; margin-bottom:4px}
+  figcaption a{color:var(--accent); font-weight:700; text-decoration:none}
+  footer{margin-top:34px; color:var(--muted); font-size:13px; text-align:center; line-height:1.9}
+  @media (max-width:900px){ .sizes,.states,.gcards,.ideas{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hero"><img src="../assets/derived/vee-orb-fixed.png" alt="Vee بشفافية حقيقية"></div>
+    <div style="flex:1 1 420px">
+      <p class="eyebrow">INSTINCT · VEE CHARACTER STUDY</p>
+      <h1>Vee مش صورة، Vee حالة</h1>
+      <p class="lead">قراءة للأصول الحالية، رؤية، ٥ أفكار بالأولوية، و٣ إيماءات جديدة. الفولدر ده شغل Instinct على شخصية Vee — من غير أي تعديل على Main Character.</p>
+      <div class="chips">
+        <a class="chip primary" href="../README.md">اقرا الدراسة كاملة</a>
+        <a class="chip" href="../gestures.json">gestures.json</a>
+        <a class="chip" href="https://github.com/abdulrahmanal-saeed/vee-character/tree/main/Instinct">الفولدر على GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <h2>تلات حاجات في الأصول الحالية</h2>
+  <div class="findings">
+    <div class="finding"><b>١. قناع الكرة العايمة فاضي.</b> <span style="direction:ltr; display:inline-block">vee-orb.png</span> فيه ٥٨٠ بكسل مشفّر من ٢٦٢٬١٤٤، كله في مربع ٣٤×٣٤ في الركن. السبب في <span style="direction:ltr; display:inline-block">make_orb.py</span>: الماسك بيترسم بمقياس <span style="direction:ltr; display:inline-block">1/SCALE</span> من مقياس المنطقة، فدايرة القشرة بتطلع ~٢٧ بكسل بدل ٨٥٤.</div>
+    <div class="finding"><b>٢. الإيماءات خلفيتها مش شفافة، ولونها مش ثابت.</b> كل GIF جايب خلفيته معاه، ولون الركن بيتحرك بين <span style="direction:ltr; display:inline-block">223</span> و<span style="direction:ltr; display:inline-block">254</span> حسب الإيماءة — يعني مستطيل على أي سطح مش أبيض، ووميض لما الحالة تتغير.</div>
+    <div class="finding"><b>٣. الحلقة بتقطع الوش.</b> الخط الرفيع بيعدي قدام العينين في الشكل الثابت وفي أغلب الإيماءات. عند 256 دي لمسة، عند 40dp دي خربشة.</div>
+  </div>
+
+  <h2>الحجم</h2>
+  <p class="sub">Vee من 256 لـ16. من 40 وفوق صورة، تحت 24 علامة مرسومة — لأن الصورة المصغّرة بتتحول طين.</p>
+  <div class="panel">
+    <div class="rowlabel">سطح فاتح</div>
+    <div class="sizes">
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-orb-fixed.png" width="240"></div><div class="px">256</div><div class="note">كل حاجة</div></div>
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-orb-fixed.png" width="128"></div><div class="px">128</div><div class="note">من غير لمعة</div></div>
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-orb-fixed.png" width="64"></div><div class="px">64</div><div class="note">الأذنين بتقصر</div></div>
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-orb-fixed.png" width="40"></div><div class="px">40</div><div class="note">شاشة + عينين + ابتسامة</div></div>
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-mark.png" width="24"></div><div class="px">24</div><div class="note">علامة</div></div>
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-mark.png" width="16"></div><div class="px">16</div><div class="note">نقطتين</div></div>
+    </div>
+  </div>
+  <div class="panel dark" style="margin-top:14px">
+    <div class="rowlabel">سطح غامق — شاشة القفل والدارك مود</div>
+    <div class="sizes">
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-orb-fixed.png" width="240"></div><div class="px">256</div><div class="note">مفيش مستطيل أبيض</div></div>
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-orb-fixed.png" width="128"></div><div class="px">128</div><div class="note">الحلقات لسه مقروءة</div></div>
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-orb-fixed.png" width="64"></div><div class="px">64</div><div class="note">الوش أوضح على الغامق</div></div>
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-orb-fixed.png" width="40"></div><div class="px">40</div><div class="note">الشاشة بتدوب</div></div>
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-mark.png" width="24"></div><div class="px">24</div><div class="note">نفس العلامة</div></div>
+      <div class="cell"><div class="slot"><img src="../assets/derived/vee-mark-mono.png" width="16"></div><div class="px">16</div><div class="note">لون واحد للحالة</div></div>
+    </div>
+  </div>
+
+  <h2>الحلقات = الحالة</h2>
+  <p class="sub">الحلقة أسرع إشارة للحالة، وأهم حاجة إنها بتفضل مقروءة عند 24dp لأنها مش وش.</p>
+  <div class="states">
+    <div class="scard"><div class="stage"><img src="../assets/concepts/state-idle.png"></div><h3>هادیة</h3><div class="en">IDLE</div><p>ساكنة، لمعة كل ٤ ثواني.</p></div>
+    <div class="scard"><div class="stage"><img src="../assets/concepts/state-listening.png"></div><h3>بتسمع</h3><div class="en">LISTENING</div><p>بتنوّر وبتلف مع الصوت.</p></div>
+    <div class="scard"><div class="stage"><img src="../assets/concepts/state-thinking.png"></div><h3>بتفكر</h3><div class="en">THINKING</div><p>بتتقرّب وتسرّع.</p></div>
+    <div class="scard"><div class="stage"><img src="../assets/concepts/state-speaking.png"></div><h3>بتتكلم</h3><div class="en">SPEAKING</div><p>بتنپض للخارج مع كل جملة.</p></div>
+    <div class="scard"><div class="stage"><img src="../assets/concepts/state-executing.png"></div><h3>بتنفّذ</h3><div class="en">EXECUTING</div><p>شرارة بتلف = تقدّم.</p></div>
+  </div>
+
+  <h2>تلات حالات ناقصة</h2>
+  <p class="sub">العشرة الحاليين بيغطوا المشاعر، مش بيغطوا الشغل. دول التلاتة اللي التطبيق محتاجهم — كل واحدة 640×360، ٣٠ فريم، ١٠٠ms، حلقة لا نهائية.</p>
+  <div class="gcards">
+    <div class="gcard"><h3>بتنفّذ</h3><div class="en">EXECUTING</div>
+      <div class="gstage"><img src="../assets/gestures/Executing.gif" alt="Executing"></div>
+      <p>مهمة طويلة شغالة. الشرارة اللي بتلف على الحلقة هي التقدّم، مش تفكير.</p>
+      <div class="meta"><span>cx 320 cy 178</span> · قطر <span>240</span></div></div>
+    <div class="gcard"><h3>بتسأل</h3><div class="en">ASKING</div>
+      <div class="gstage"><img src="../assets/gestures/Asking.gif" alt="Asking"></div>
+      <p>مستنية موافقتك. العين مش بتكبر خالص — الحواجب بس، عشان ما تبقاش Surprised.</p>
+      <div class="meta"><span>cx 320 cy 178</span> · قطر <span>240</span></div></div>
+    <div class="gcard"><h3>ما حصلش</h3><div class="en">FAILED</div>
+      <div class="gstage"><img src="../assets/gestures/Failed.gif" alt="Failed"></div>
+      <p>حلقة واحدة باهتة، لون أقل تشبّع، الجسم بينزل. مفيش علامة تعجب ولا أحمر.</p>
+      <div class="meta"><span>cx 320 cy 178</span> · قطر <span>240</span></div></div>
+  </div>
+
+  <h2>الخمس أفكار</h2>
+  <div class="ideas">
+    <div class="idea"><h4>١. شفافية حقيقية</h4><p>كل أصل يتصدّر RGBA بماسك صح. <span class="why">مش تحسين — شرط:</span> من غيرها Vee مش قادرة تقعد على أي سطح غامق.</p></div>
+    <div class="idea"><h4>٢. الحلقات = الحالة</h4><p>ستة سلوكيات للحلقة بدل شكل ثابت، والحلقة تتحرك ورا الجسم مش قدام الوش.</p></div>
+    <div class="idea"><h4>٣. نظام مقاسات + علامة</h4><p>قواعد لكل مقاس، وعلامة مرسومة تحت 24. <span class="why">الصورة مش بتصغّر لوحدها.</span></p></div>
+    <div class="idea"><h4>٤. حالات للشغل</h4><p>Executing / Asking / Failed — التلاتة اللي التطبيق بيحتاجهم ومش موجودين.</p></div>
+    <div class="idea"><h4>٥. حركة الجسم</h4><p>تنفّس ٤ ثواني وميل بسيط بـ transforms، ولون واحد لكل حالة. أرخص إحساس بالحياة.</p></div>
+    <div class="idea"><h4>اللي بيفضل ثابت</h4><p>نفس الكرة، نفس الشاشة الداكنة، نفس العينين، نفس الأذنين، نفس الحلقتين. مفيش وش جديد ولا رموز.</p></div>
+  </div>
+
+  <h2>الشيتات</h2>
+  <figure><a href="../assets/concepts/instinct-01-size.png"><img src="../assets/concepts/instinct-01-size.png" alt="شيت المقاسات"></a>
+    <figcaption><b>٠١ — المقاسات</b>Vee من 256 لـ16 على سطح فاتح وغامق، وقاعدة كل مقاس، والأصل الحالي مقابل المصلّح. <a href="../assets/concepts/instinct-01-size.png">افتح بالحجم الكامل</a></figcaption></figure>
+  <figure><a href="../assets/concepts/instinct-02-rings.png"><img src="../assets/concepts/instinct-02-rings.png" alt="شيت الحلقات"></a>
+    <figcaption><b>٠٢ — الحلقات</b>خمس حالات للحلقة على الفاتح والغامق، وتلات قواعد: الحلقة ما تعديش قدام الوش، حركة واحدة في المرة، والحلقات ما تختفيش غير في Failed. <a href="../assets/concepts/instinct-02-rings.png">افتح بالحجم الكامل</a></figcaption></figure>
+  <figure><a href="../assets/concepts/instinct-03-gestures.png"><img src="../assets/concepts/instinct-03-gestures.png" alt="شيت الإيماءات"></a>
+    <figcaption><b>٠٣ — الإيماءات</b>Executing / Asking / Failed بفريماتهم، وبيانات كل واحدة، والفرق بينها وبين أقرب إيماءة موجودة. <a href="../assets/concepts/instinct-03-gestures.png">افتح بالحجم الكامل</a></figcaption></figure>
+
+  <footer>
+    Instinct · Vee character study · ٢٠٢٦<br>
+    أصول Main Character اتقرأت للعرض بس ومصدرها مذكور في الـREADME · الإيماءات رسم توضيحي مبني على مواصفاتها، مش رندر 3D نهائي
+  </footer>
+</div>
+</body>
+</html>
