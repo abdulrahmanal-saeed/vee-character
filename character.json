@@ -1,0 +1,67 @@
+{
+  "name": "Vee",
+  "repo": "vee-character",
+  "version": "0.5",
+  "updated": "2026-12-31",
+  "description": "Vee character design assets: base still, floating orb cutout, and 10 animated gestures.",
+  "base": {
+    "file": "assets/base/vee.png",
+    "width": 1600,
+    "height": 1600,
+    "mode": "RGB",
+    "notes": "Full front pose; used as the Idle face and as the source for the floating orb."
+  },
+  "orb": {
+    "file": "assets/derived/vee-orb.png",
+    "size": 512,
+    "source_region": { "x": 304, "y": 304, "size": 992 },
+    "mask": {
+      "canvas": 1600,
+      "circle": { "cx": 800, "cy": 800, "r": 427 },
+      "earpieces": [
+        { "left": 338, "top": 606, "right": 492, "bottom": 994 },
+        { "left": 1108, "top": 606, "right": 1262, "bottom": 994 }
+      ]
+    },
+    "generator": "tools/make_orb.py"
+  },
+  "colors": {
+    "default_accent": "#614FAF",
+    "themes": [
+      { "id": "lavender", "name_ar": "لافندر", "hex": "#614FAF", "default": true },
+      { "id": "mint", "name_ar": "نعناعي", "hex": "#08786F" },
+      { "id": "pink", "name_ar": "وردي", "hex": "#A53D66" },
+      { "id": "blue", "name_ar": "أزرق", "hex": "#315BB0" },
+      { "id": "copper", "name_ar": "نحاسي", "hex": "#9B531B" }
+    ],
+    "face_screen_dark": "#201E36",
+    "eye_glow": "#E6E4FF",
+    "charge_bolt_green": "#166D55"
+  },
+  "poses_note": "Normalization anchors (cx, cy, diameter) in frame pixel space. Animated gestures use a 640x360 frame; Idle uses the 1600x1600 still. The app crops around this pose so the character keeps a consistent on-screen size.",
+  "poses": {
+    "Idle":      { "cx": 800,   "cy": 800,   "diameter": 856,   "source_height": 1600, "animated": false },
+    "Alert":     { "cx": 319.5, "cy": 170,   "diameter": 198,   "source_height": 360,  "animated": true },
+    "Confused":  { "cx": 313,   "cy": 178,   "diameter": 208,   "source_height": 360,  "animated": true },
+    "Delight":   { "cx": 320,   "cy": 184,   "diameter": 180,   "source_height": 360,  "animated": true },
+    "Listening": { "cx": 315.5, "cy": 175,   "diameter": 192.5, "source_height": 360,  "animated": true },
+    "Shield":    { "cx": 321.5, "cy": 179.5, "diameter": 210,   "source_height": 360,  "animated": true },
+    "Sleepy":    { "cx": 319.5, "cy": 181.5, "diameter": 199,   "source_height": 360,  "animated": true },
+    "Speaking":  { "cx": 318.5, "cy": 182.5, "diameter": 237,   "source_height": 360,  "animated": true },
+    "Surprised": { "cx": 318.5, "cy": 175,   "diameter": 194,   "source_height": 360,  "animated": true },
+    "Thinking":  { "cx": 320.5, "cy": 182,   "diameter": 269,   "source_height": 360,  "animated": true },
+    "Wink":      { "cx": 320,   "cy": 172,   "diameter": 193,   "source_height": 360,  "animated": true }
+  },
+  "gestures": [
+    { "id": "Listening", "title_ar": "الإنصات",    "role": "أثناء إنصات Vee للمستخدم",     "file": "assets/gestures/Listening.gif", "width": 640, "height": 360, "frames": 30, "frame_duration_ms": 100, "loop": true },
+    { "id": "Thinking",  "title_ar": "التفكير",    "role": "أثناء معالجة الطلب",           "file": "assets/gestures/Thinking.gif",  "width": 640, "height": 360, "frames": 30, "frame_duration_ms": 100, "loop": true },
+    { "id": "Speaking",  "title_ar": "الكلام",     "role": "أثناء نطق الرد",               "file": "assets/gestures/Speaking.gif",  "width": 640, "height": 360, "frames": 30, "frame_duration_ms": 100, "loop": true },
+    { "id": "Wink",      "title_ar": "التأكيد",    "role": "تأكيد أو غمزة",                "file": "assets/gestures/Wink.gif",      "width": 640, "height": 360, "frames": 30, "frame_duration_ms": 100, "loop": true },
+    { "id": "Delight",   "title_ar": "الاحتفال",   "role": "نجاح أو سعادة",                "file": "assets/gestures/Delight.gif",   "width": 640, "height": 360, "frames": 30, "frame_duration_ms": 100, "loop": true },
+    { "id": "Confused",  "title_ar": "عدم الفهم",  "role": "طلب غير واضح",                 "file": "assets/gestures/Confused.gif",  "width": 640, "height": 360, "frames": 30, "frame_duration_ms": 100, "loop": true },
+    { "id": "Shield",    "title_ar": "الحماية",    "role": "الخصوصية والحماية",            "file": "assets/gestures/Shield.gif",    "width": 640, "height": 360, "frames": 30, "frame_duration_ms": 100, "loop": true },
+    { "id": "Alert",     "title_ar": "التنبيه",    "role": "تنبيه أو انتباه",              "file": "assets/gestures/Alert.gif",     "width": 640, "height": 360, "frames": 30, "frame_duration_ms": 100, "loop": true },
+    { "id": "Surprised", "title_ar": "المفاجأة",   "role": "إيقاظ أو مفاجأة",              "file": "assets/gestures/Surprised.gif", "width": 640, "height": 360, "frames": 30, "frame_duration_ms": 100, "loop": true },
+    { "id": "Sleepy",    "title_ar": "النعاس",     "role": "نعاس",                         "file": "assets/gestures/Sleepy.gif",    "width": 640, "height": 360, "frames": 30, "frame_duration_ms": 100, "loop": true }
+  ]
+}
